@@ -1393,7 +1393,7 @@ body.stay-tour-live .gc-launcher { opacity: 0; visibility: hidden; pointer-event
         </div>
         <div class="rc-ctas">
           <button class="rc-details-btn" onclick="openModal('standard')">Details</button>
-          <a href="booking.html?room=standard" class="rc-book" id="book-standard">
+          <a href="booking/?room=standard" class="rc-book" id="book-standard">
             <span>Book Now</span><span class="rc-book-arrow">→</span>
           </a>
         </div>
@@ -1451,7 +1451,7 @@ body.stay-tour-live .gc-launcher { opacity: 0; visibility: hidden; pointer-event
         </div>
         <div class="rc-ctas">
           <button class="rc-details-btn" onclick="openModal('king')">Details</button>
-          <a href="booking.html?room=king" class="rc-book" id="book-king">
+          <a href="booking/?room=king" class="rc-book" id="book-king">
             <span>Book Now</span><span class="rc-book-arrow">→</span>
           </a>
         </div>
@@ -1531,7 +1531,7 @@ body.stay-tour-live .gc-launcher { opacity: 0; visibility: hidden; pointer-event
         </div>
         <div class="rc-ctas">
           <button class="rc-details-btn" onclick="openModal('king_volcano')">Details</button>
-          <a href="booking.html?room=king_volcano" class="rc-book" id="book-king_volcano">
+          <a href="booking/?room=king_volcano" class="rc-book" id="book-king_volcano">
             <span>Book Now</span><span class="rc-book-arrow">→</span>
           </a>
         </div>
@@ -1587,7 +1587,7 @@ body.stay-tour-live .gc-launcher { opacity: 0; visibility: hidden; pointer-event
         </div>
         <div class="rc-ctas">
           <button class="rc-details-btn" onclick="openModal('king_pool')">Details</button>
-          <a href="booking.html?room=king_pool" class="rc-book" id="book-king_pool">
+          <a href="booking/?room=king_pool" class="rc-book" id="book-king_pool">
             <span>Book Now</span><span class="rc-book-arrow">→</span>
           </a>
         </div>
@@ -1646,7 +1646,7 @@ body.stay-tour-live .gc-launcher { opacity: 0; visibility: hidden; pointer-event
         </div>
         <div class="rc-ctas">
           <button class="rc-details-btn" onclick="openModal('junior_suite')">Details</button>
-          <a href="booking.html?room=junior_suite" class="rc-book" id="book-junior_suite">
+          <a href="booking/?room=junior_suite" class="rc-book" id="book-junior_suite">
             <span>Book Now</span><span class="rc-book-arrow">→</span>
           </a>
         </div>
@@ -1707,7 +1707,7 @@ body.stay-tour-live .gc-launcher { opacity: 0; visibility: hidden; pointer-event
         </div>
         <div class="rc-ctas">
           <button class="rc-details-btn" onclick="openModal('ubuki_cottage')">Details</button>
-          <a href="booking.html?room=ubuki_cottage" class="rc-book" id="book-ubuki_cottage">
+          <a href="booking/?room=ubuki_cottage" class="rc-book" id="book-ubuki_cottage">
             <span>Book Now</span><span class="rc-book-arrow">→</span>
           </a>
         </div>
@@ -1957,7 +1957,7 @@ body.stay-tour-live .gc-launcher { opacity: 0; visibility: hidden; pointer-event
     </div>
     <p style="font-size:.88rem;color:rgba(232,224,208,.45);line-height:2;margin-bottom:2.8rem;max-width:440px;margin-left:auto;margin-right:auto">Every room includes breakfast. Every stay includes the landscape. Some things cannot be replicated — begin yours now.</p>
     <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
-      <a href="booking.html" class="rc-book" style="text-decoration:none"><span>Reserve a Room</span><span class="rc-book-arrow">→</span></a>
+      <a href="booking/" class="rc-book" style="text-decoration:none"><span>Reserve a Room</span><span class="rc-book-arrow">→</span></a>
       <button onclick="openCompare()" style="font-family:var(--sans);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(232,224,208,.6);background:transparent;border:1px solid rgba(232,224,208,.22);padding:.95rem 2rem;cursor:pointer;transition:border-color .3s ease,color .3s ease" onmouseover="this.style.borderColor='#c9a552';this.style.color='#c9a552'" onmouseout="this.style.borderColor='rgba(232,224,208,.22)';this.style.color='rgba(232,224,208,.6)'">Compare Rooms</button>
     </div>
   </div>
@@ -2035,7 +2035,7 @@ body.stay-tour-live .gc-launcher { opacity: 0; visibility: hidden; pointer-event
       <h2 class="tour-modal-title" id="tour-modal-title">Room</h2>
     </div>
     <div class="tour-modal-actions">
-      <a class="rc-book" data-tour-book href="booking.html"><span>Book Now</span><span class="rc-book-arrow" aria-hidden="true">→</span></a>
+      <a class="rc-book" data-tour-book href="booking/"><span>Book Now</span><span class="rc-book-arrow" aria-hidden="true">→</span></a>
       <button type="button" class="tour-modal-close" data-tour-close aria-label="Close the 360° tour"><span>Close</span><span aria-hidden="true">✕</span></button>
     </div>
   </div>
@@ -2210,7 +2210,7 @@ function openModal(roomKey) {
         <div class="modal-price">${room.price}</div>
         <span class="modal-price-label">per night · taxes included</span>
       </div>
-      <a href="booking.html" class="rc-book" style="text-decoration:none;">
+      <a href="booking/" class="rc-book" style="text-decoration:none;">
         <span>Book This Room</span><span class="rc-book-arrow">→</span>
       </a>
     </div>

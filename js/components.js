@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
   mob?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
 
   // Active page link
-  const path = window.location.pathname.split('/').pop() || 'index.html';
+  const path = /\/booking\/$/.test(window.location.pathname) ? 'booking/' : (window.location.pathname.split('/').pop() || 'index.html');
   document.querySelectorAll('.nav-links a').forEach(a => {
     if (a.getAttribute('href') === path) a.classList.add('active');
   });
@@ -379,9 +379,8 @@ document.addEventListener('DOMContentLoaded', () => {
     <a href="packages.html">Packages</a>
     <a href="weddings.html">Weddings</a>
     <a href="membership.html">Membership</a>
-    <a href="blog.html">Journal</a>
     <a href="faq.html">FAQ</a>
-    <a href="booking.html" class="nav-book">Book</a>
+    <a href="booking/" class="nav-book">Book</a>
   </div>
   <button class="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -428,7 +427,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="packages.html">Packages</a>
       <a href="weddings.html">Weddings</a>
       <a href="membership.html">Membership</a>
-      <a href="blog.html">Journal</a>
       <a href="faq.html">FAQ</a>
     </nav>
   </div>
@@ -436,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <!-- Footer detail -->
   <div class="mobile-nav-footer">
     <span class="mn-location">Musanze · Rwanda · Volcanic Highlands</span>
-    <a href="booking.html" class="mn-book-link">Reserve →</a>
+    <a href="booking/" class="mn-book-link">Reserve →</a>
   </div>
 </div>`;
 
@@ -454,7 +452,6 @@ const FOOTER_HTML = `
         <a href="experiences.html">Experiences</a>
         <a href="caves.html">Caves</a>
         <a href="dining.html">Spaces</a>
-        <a href="blog.html">Journal</a>
       </div>
       <div class="footer-col">
         <h5>Activities</h5>
@@ -465,7 +462,7 @@ const FOOTER_HTML = `
       </div>
       <div class="footer-col">
         <h5>Info</h5>
-        <a href="booking.html">Book a Stay</a>
+        <a href="booking/">Book a Stay</a>
         <a href="membership.html">Membership</a>
         <a href="weddings.html">Weddings</a>
       </div>

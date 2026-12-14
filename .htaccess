@@ -1,0 +1,14 @@
+# Clean address for the booking page on Apache (XAMPP locally; the same rules work on cPanel).
+# Vercel uses vercel.json instead.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # booking.html (old links) and booking without the slash -> booking/   (the query string is kept)
+  RewriteCond %{THE_REQUEST} \s(/(?:[^\s?]*/)?)booking\.html[\s?]
+  RewriteRule ^booking\.html$ %1booking/ [R=301,L]
+  RewriteCond %{REQUEST_URI} ^(.*/)booking$
+  RewriteRule ^booking$ %1booking/ [R=301,L]
+
+  # booking/ is served by booking.html
+  RewriteRule ^booking/$ booking.html [L]
+</IfModule>

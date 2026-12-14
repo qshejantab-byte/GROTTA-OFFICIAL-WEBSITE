@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- The page is visited as …/booking/ (clean address: vercel.json, .htaccess). Its css/, js/, images/ and
+     page links are relative to the site root, so they resolve from the folder above booking/. -->
+<base href="../">
+<script>
+  // Fallback if the file is ever opened as booking.html directly: resolve links from its own folder.
+  if (!/\/booking\/$/.test(location.pathname)) document.querySelector('base').href = './';
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">

@@ -2,12 +2,12 @@
 // GROTTA — Shared JS
 // ============================================================
 
-// Room availability and prices come only from IPMS247, through booking.html and the booking API.
+// Room availability and prices come only from IPMS247, through the booking page (booking/) and the booking API.
 
 // ---- Navbar ----
 document.addEventListener('DOMContentLoaded', () => {
   // Active nav link
-  const page = location.pathname.split('/').pop() || 'index.html';
+  const page = /\/booking\/$/.test(location.pathname) ? 'booking/' : (location.pathname.split('/').pop() || 'index.html');
   document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(a => {
     if (a.getAttribute('href') === page) a.classList.add('active');
   });
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(() => showSlide((cur + 1) % slides.length), 6000);
   }
 
-  // Booking bar → booking.html
+  // Booking bar → booking/
   document.querySelectorAll('.book-now-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const bar = btn.closest('.booking-bar');
@@ -70,16 +70,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const checkout = bar.querySelector('[name="checkout"]')?.value || '';
         const adults   = bar.querySelector('[name="adults"]')?.value || '1';
         const rooms    = bar.querySelector('[name="rooms"]')?.value || '1';
-        const params   = new URLSearchParams({ checkin, checkout, adults, rooms });
-        window.location.href = 'booking.html?' + params.toString();
+        // Only what the guest chose, so an untouched bar opens plain booking/
+        const params   = new URLSearchParams();
+        if (checkin) params.set('checkin', checkin);
+        if (checkout) params.set('checkout', checkout);
+        if (params.toString() || adults !== '1' || rooms !== '1') {
+          params.set('adults', adults);
+          if (rooms !== '1') params.set('rooms', rooms);
+        }
+        window.location.href = 'booking/' + (params.toString() ? '?' + params.toString() : '');
       } else {
-        window.location.href = 'booking.html';
+        window.location.href = 'booking/';
       }
     });
   });
 
   // All "BOOK NOW" links that are anchors to booking page
-  document.querySelectorAll('a[href="booking.html"]').forEach(a => {
+  document.querySelectorAll('a[href="booking/"]').forEach(a => {
     // already an anchor, fine
   });
 

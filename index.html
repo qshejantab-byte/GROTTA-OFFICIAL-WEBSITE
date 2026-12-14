@@ -2277,7 +2277,7 @@
     <div class="hp-final-ornament"><span>✦</span></div>
     <span class="hp-final-sub">Reserve your space in the highlands of Rwanda.</span>
     <div class="hp-final-ctas">
-      <a href="booking.html" class="hp-btn-primary"><span>Book Your Stay</span></a>
+      <a href="booking/" class="hp-btn-primary"><span>Book Your Stay</span></a>
       <a href="experiences.html" class="hp-btn-secondary">Plan Your Experience</a>
     </div>
   </div>
@@ -2381,11 +2381,17 @@ function closeAll() {
 }
 document.addEventListener('click', e => { if (!e.target.closest('.bb-field')) closeAll(); });
 function goToBooking() {
-  const p = new URLSearchParams({
-    checkin: state.checkin||'', checkout: state.checkout||'',
-    adults: state.adults+1, children: state.teenagers, rooms: state.rooms+1,
-  });
-  window.location.href = 'booking.html?' + p.toString();
+  // Only what the guest chose: untouched, this is just booking/ (no empty ?checkin=&checkout=…)
+  const adults = state.adults + 1, children = state.teenagers, rooms = state.rooms + 1;
+  const p = new URLSearchParams();
+  if (state.checkin) p.set('checkin', state.checkin);
+  if (state.checkout) p.set('checkout', state.checkout);
+  if (p.toString() || adults !== 1 || children || rooms !== 1) {
+    p.set('adults', adults);                // the booking page would otherwise start at 2 adults
+    if (children) p.set('children', children);
+    if (rooms !== 1) p.set('rooms', rooms);
+  }
+  window.location.href = 'booking/' + (p.toString() ? '?' + p.toString() : '');
 }
 buildDropdowns();
 
