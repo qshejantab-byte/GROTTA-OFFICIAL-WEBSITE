@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "read_on": "2026-11-19",
+    "note": "USD per million tokens, Standard tier, prompts up to 100K tokens. Re-read the official page before any purchase decision; prices and model names change.",
+    "unverified": "OpenAI/Gemini structured-output capability and latency were not verified beyond the pages cited."
+  },
+  "models": {
+    "anthropic-haiku-5.5": {"model": "claude-haiku-5-5", "input": 0.10, "cached_input": 0.01, "cache_write": 0.125, "output": 0.50, "source": "https://platform.claude.com/docs/en/about-claude/pricing"},
+    "anthropic-sonnet-5.5": {"model": "claude-sonnet-5-5", "input": 2.00, "cached_input": 0.10, "cache_write": 2.50, "output": 10.00, "source": "https://platform.claude.com/docs/en/about-claude/pricing"},
+    "openai-gpt-5-nano": {"model": "gpt-5-nano", "input": 0.05, "cached_input": 0.005, "cache_write": 0.05, "output": 0.40, "source": "https://developers.openai.com/api/docs/pricing"},
+    "openai-gpt-6-luna": {"model": "gpt-6-luna", "input": 0.10, "cached_input": 0.01, "cache_write": 0.10, "output": 0.50, "source": "https://developers.openai.com/api/docs/pricing"},
+    "google-gemini-3.5-flash-lite": {"model": "gemini-3.5-flash-lite", "input": 0.30, "cached_input": 0.03, "cache_write": 0.30, "output": 2.50, "source": "https://aistudio.google.com/docs/pricing", "extra": "context cache storage $1.00 per 1M tokens per hour"},
+    "google-gemini-3.1-flash-lite": {"model": "gemini-3.1-flash-lite", "input": 0.25, "cached_input": 0.025, "cache_write": 0.25, "output": 1.50, "source": "https://aistudio.google.com/docs/pricing", "extra": "context cache storage $1.00 per 1M tokens per hour"}
+  }
+}

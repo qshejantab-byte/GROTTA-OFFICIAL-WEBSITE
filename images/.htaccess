@@ -1,0 +1,6 @@
+# Serve the Christmas Village videos and posters with the correct MIME types.
+# Applies only to this folder.
+<IfModule mod_mime.c>
+    AddType video/webm .webm
+    AddType image/webp .webp
+</IfModule>

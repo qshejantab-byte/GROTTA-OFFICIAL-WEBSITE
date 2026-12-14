@@ -1,0 +1,10 @@
+# Internal research material (reports + ~32 MB of contact sheets). NOT part of the public website.
+# Exclude this folder from any upload/deployment. This rule blocks web access if it is uploaded by mistake.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+Options -Indexes

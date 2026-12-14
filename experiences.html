@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiences — Grotta Resort · Northern Rwanda</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/jost/v20/92zatBhPNqw73oTd4g.woff2">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#060504;color:#e8e0d0;font-family:'Jost',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;opacity:.55}
+
+:root{
+  --gold:#c9a552;--gold-mid:rgba(201,165,82,.5);--gold-faint:rgba(201,165,82,.1);
+  --bg:#060504;--bg2:#0a0906;--bg3:#0e0c09;
+  --cream:#f0e8d5;--text:rgba(232,224,208,.75);--dim:rgba(200,192,174,.38);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',sans-serif;
+  --nav-h:68px;
+}
+
+/* ── Shared utilities ── */
+.gold{color:var(--gold)}
+.serif{font-family:var(--serif)}
+.lbl{font-family:var(--sans);font-size:.52rem;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-mid);display:block}
+.hairline{height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.15) 30%,rgba(201,165,82,.15) 70%,transparent)}
+.rule{width:2.5rem;height:1px;background:rgba(201,165,82,.3);display:block}
+
+/* Reveal system */
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1.1s cubic-bezier(.25,.46,.45,.94),transform 1.1s cubic-bezier(.25,.46,.45,.94)}
+.rv.fl{transform:translateX(-48px)}.rv.fr{transform:translateX(48px)}
+.rv.fu{transform:translateY(-24px)}
+.rv.on{opacity:1!important;transform:translate(0,0)!important}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.26s}.rv.d3{transition-delay:.4s}.rv.d4{transition-delay:.54s}
+
+/* Buttons */
+.btn-g{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--sans);font-size:.58rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#060504;background:var(--gold);border:none;cursor:pointer;padding:1.05rem 2.6rem;position:relative;overflow:hidden;text-decoration:none;transition:transform .3s ease,box-shadow .35s ease}
+.btn-g::before{content:'';position:absolute;inset:0;background:#e2c97e;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.25,.46,.45,.94);z-index:0}
+.btn-g span,.btn-g-arrow{position:relative;z-index:1}
+.btn-g:hover::before{transform:scaleX(1)}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 14px 42px rgba(201,165,82,.3)}
+.btn-o{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--sans);font-size:.58rem;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:rgba(232,224,208,.62);background:transparent;border:1px solid rgba(232,224,208,.22);cursor:pointer;padding:1rem 2.4rem;text-decoration:none;backdrop-filter:blur(6px);transition:border-color .35s,color .35s,transform .3s,background .35s}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,165,82,.05);transform:translateY(-2px)}
+
+/* ════════════════════════════════════════════════════════
+   CHAPTER 00 — HERO
+════════════════════════════════════════════════════════ */
+.ch-hero{position:relative;height:100vh;min-height:720px;overflow:hidden;display:flex;align-items:flex-end}
+
+.ch-hero-bg{position:absolute;inset:-8%;background-image:url('images/experiences/o-dsc02819-1.webp');background-size:cover;background-position:center 40%;filter:brightness(.42) saturate(.75);will-change:transform;animation:hbreathe 28s cubic-bezier(.25,.46,.45,.94) infinite alternate}
+@keyframes hbreathe{from{transform:scale(1.1)}to{transform:scale(1)}}
+
+/* multi-layer cinematic overlay */
+.ch-hero-ov{position:absolute;inset:0;background:
+  linear-gradient(120deg,rgba(6,5,4,.96) 0%,rgba(6,5,4,.68) 36%,rgba(6,5,4,.12) 62%,rgba(6,5,4,.7) 100%),
+  linear-gradient(to bottom,rgba(6,5,4,.18) 0%,rgba(6,5,4,0) 22%,rgba(6,5,4,.48) 68%,rgba(6,5,4,1) 100%),
+  radial-gradient(ellipse 55% 48% at 18% 55%,rgba(201,120,30,.07) 0%,transparent 65%)}
+
+/* ambient mist */
+.ch-hero-mist{position:absolute;inset:0;background:radial-gradient(ellipse 120% 30% at 30% 70%,rgba(220,200,160,.04) 0%,transparent 65%);animation:mist 22s ease-in-out infinite alternate;pointer-events:none}
+@keyframes mist{from{opacity:.3;transform:translateX(-3%)}to{opacity:.8;transform:translateX(3%)}}
+
+/* vertical gold accent */
+.ch-hero-line{position:absolute;left:5.5vw;top:20%;bottom:24%;width:1px;background:linear-gradient(to bottom,transparent,rgba(201,165,82,.3) 22%,rgba(201,165,82,.3) 78%,transparent);z-index:8;opacity:0;animation:fadein .7s ease 2s forwards}
+@keyframes fadein{to{opacity:1}}
+
+/* ghost watermark */
+.ch-hero-ghost{position:absolute;right:-2vw;bottom:-3vh;font-family:var(--serif);font-size:clamp(10rem,22vw,22rem);font-weight:300;color:rgba(201,165,82,.025);line-height:1;letter-spacing:-.06em;pointer-events:none;z-index:2;white-space:nowrap;user-select:none}
+
+.ch-hero-body{position:relative;z-index:10;padding:0 6vw 5rem 8vw;max-width:820px}
+
+.ch-hero-eyebrow{display:inline-flex;align-items:center;gap:.9rem;font-family:var(--sans);font-size:.48rem;font-weight:400;letter-spacing:.42em;text-transform:uppercase;color:rgba(201,165,82,.48);margin-bottom:1.4rem;opacity:0;animation:up .8s ease .3s forwards}
+.ch-hero-eyebrow::before,.ch-hero-eyebrow::after{content:'';width:22px;height:1px;background:rgba(201,165,82,.28)}
+
+.ch-hero-h1{font-family:var(--serif);font-size:clamp(2.4rem,6vw,5.5rem);font-weight:300;color:var(--cream);line-height:1.02;letter-spacing:-.03em;margin-bottom:1.4rem;opacity:0;transform:translateY(32px);animation:rise 1.2s cubic-bezier(.34,1.06,.64,1) .55s forwards}
+.ch-hero-h1 .italic{font-style:italic;color:rgba(240,232,213,.38);display:block;font-size:.74em;letter-spacing:-.022em;margin-top:.14em}
+
+.ch-hero-sub{font-family:var(--serif);font-size:clamp(.9rem,1.4vw,1.15rem);font-weight:300;font-style:italic;color:rgba(201,165,82,.55);line-height:1.85;display:block;max-width:400px;margin-bottom:2.8rem;opacity:0;filter:blur(3px);animation:blur .95s ease 1.05s forwards}
+
+.ch-hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap;opacity:0;animation:up .8s ease 1.55s forwards}
+
+/* floating stats right */
+.ch-hero-stats{position:absolute;right:5vw;top:50%;transform:translateY(-55%);z-index:10;display:flex;flex-direction:column;gap:1px;background:rgba(201,165,82,.1);opacity:0;animation:up .8s ease 2s forwards}
+.ch-hero-stat{background:rgba(6,5,4,.78);backdrop-filter:blur(20px);padding:1.3rem 2rem;text-align:center;min-width:120px;transition:background .3s}
+.ch-hero-stat:hover{background:rgba(201,165,82,.08)}
+.ch-hero-stat-n{font-family:var(--serif);font-size:2.2rem;font-weight:300;color:var(--gold);display:block;line-height:1}
+.ch-hero-stat-l{font-family:var(--sans);font-size:.36rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(200,192,174,.32);display:block;margin-top:.3rem}
+
+/* scroll indicator */
+.ch-hero-scroll{position:absolute;bottom:2rem;right:6vw;z-index:10;display:flex;flex-direction:column;align-items:center;gap:.55rem;opacity:0;animation:up .8s ease 2.3s forwards}
+.ch-hero-scroll span{font-family:var(--sans);font-size:.42rem;letter-spacing:.36em;text-transform:uppercase;color:rgba(201,165,82,.26);writing-mode:vertical-rl}
+.ch-scroll-bar{width:1px;height:44px;background:linear-gradient(to bottom,rgba(201,165,82,.5),transparent);animation:scrollpulse 2.6s ease-in-out infinite}
+@keyframes scrollpulse{0%,100%{opacity:.35;transform:scaleY(1)}50%{opacity:.9;transform:scaleY(1.2)}}
+
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blur{from{opacity:0;filter:blur(3px);transform:translateY(10px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+
+/* ════════════════════════════════════════════════════════
+   STICKY CHAPTER NAV
+════════════════════════════════════════════════════════ */
+.ch-nav{background:rgba(6,5,4,.96);backdrop-filter:blur(28px);border-bottom:1px solid rgba(201,165,82,.1);position:sticky;top:var(--nav-h);z-index:90;transition:box-shadow .4s}
+.ch-nav.scrolled{box-shadow:0 8px 48px rgba(0,0,0,.75)}
+.ch-nav-inner{display:flex;align-items:center;justify-content:center;max-width:900px;margin:0 auto;padding:1.5rem 2rem;gap:0}
+.ch-node{display:flex;flex-direction:column;align-items:center;gap:.45rem;cursor:pointer;flex-shrink:0;opacity:.32;transition:opacity .4s}
+.ch-node.active,.ch-node:hover{opacity:1}
+.ch-node-ring{width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,165,82,.15);background:rgba(10,8,6,.8);display:flex;align-items:center;justify-content:center;transition:border-color .4s,transform .35s,box-shadow .4s,background .4s}
+.ch-node.active .ch-node-ring{border-color:var(--gold);background:rgba(201,165,82,.08);box-shadow:0 0 0 5px rgba(201,165,82,.07),0 0 22px rgba(201,165,82,.14);transform:scale(1.1)}
+.ch-node-n{font-family:var(--serif);font-size:.78rem;font-weight:300;color:rgba(201,165,82,.45);transition:color .4s}
+.ch-node.active .ch-node-n{color:var(--gold)}
+.ch-node-l{font-family:var(--sans);font-size:.44rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(200,192,174,.32);white-space:nowrap;transition:color .4s}
+.ch-node.active .ch-node-l{color:rgba(201,165,82,.65)}
+.ch-line{flex:1;height:1px;background:rgba(201,165,82,.1);position:relative;margin-bottom:1.15rem}
+.ch-line-fill{position:absolute;top:0;left:0;height:100%;width:0;background:linear-gradient(to right,var(--gold),rgba(201,165,82,.3));transition:width .6s cubic-bezier(.25,.46,.45,.94)}
+
+/* ════════════════════════════════════════════════════════
+   CHAPTER 01 — THE TWO WORLDS (editorial split)
+════════════════════════════════════════════════════════ */
+.ch-intro{position:relative;background:var(--bg);padding:10rem 0 0;overflow:hidden}
+.ch-intro::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.12) 30%,rgba(201,165,82,.12) 70%,transparent)}
+
+/* large ghost editorial text */
+.ch-intro-ghost{position:absolute;top:6rem;left:-2vw;font-family:var(--serif);font-size:clamp(8rem,18vw,18rem);font-weight:300;color:rgba(201,165,82,.03);line-height:1;letter-spacing:-.06em;pointer-events:none;white-space:nowrap;user-select:none}
+
+.ch-intro-header{text-align:center;padding:0 4vw;margin-bottom:7rem;position:relative;z-index:2}
+.ch-intro-header .lbl{margin-bottom:1.2rem;justify-content:center;display:flex;align-items:center;gap:.8rem}
+.ch-intro-header .lbl::before,.ch-intro-header .lbl::after{content:'';width:24px;height:1px;background:rgba(201,165,82,.22)}
+.ch-intro-h2{font-family:var(--serif);font-size:clamp(2.8rem,6vw,5.5rem);font-weight:300;color:var(--cream);line-height:1.03;letter-spacing:-.032em;margin-bottom:1rem}
+.ch-intro-sub{font-family:var(--serif);font-size:clamp(1rem,1.6vw,1.3rem);font-style:italic;color:rgba(232,224,208,.36);line-height:1.8;max-width:520px;margin:0 auto}
+
+/* two-world split — full width editorial panels */
+.ch-worlds{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,165,82,.08);position:relative;z-index:2}
+.ch-world{position:relative;min-height:680px;overflow:hidden;display:flex;align-items:flex-end;cursor:pointer}
+.ch-world img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.3) saturate(.65);transition:filter 2s ease,transform 2.5s cubic-bezier(.25,.46,.45,.94)}
+.ch-world:hover img{filter:brightness(.45) saturate(.82);transform:scale(1.04)}
+
+/* gradient overlay */
+.ch-world-ov{position:absolute;inset:0;pointer-events:none;transition:background .6s}
+.ch-world:first-child .ch-world-ov{background:linear-gradient(to top,rgba(6,5,4,.98) 0%,rgba(6,5,4,.5) 38%,rgba(6,5,4,.12) 65%,transparent 100%),linear-gradient(to right,rgba(6,5,4,.4) 0%,transparent 40%)}
+.ch-world:last-child .ch-world-ov{background:linear-gradient(to top,rgba(6,5,4,.98) 0%,rgba(6,5,4,.5) 38%,rgba(6,5,4,.12) 65%,transparent 100%),linear-gradient(to left,rgba(6,5,4,.4) 0%,transparent 40%)}
+.ch-world:hover .ch-world-ov{background:linear-gradient(to top,rgba(6,5,4,1) 0%,rgba(6,5,4,.62) 45%,rgba(6,5,4,.18) 72%,transparent 100%)}
+
+/* top accent line */
+.ch-world::before{content:'';position:absolute;top:0;left:0;width:0;height:3px;background:linear-gradient(to right,var(--gold),rgba(201,165,82,.3));z-index:5;transition:width .7s cubic-bezier(.25,.46,.45,.94)}
+.ch-world:hover::before{width:100%}
+
+/* chapter number ghost */
+.ch-world-num{position:absolute;top:2.5rem;right:2.5rem;font-family:var(--serif);font-size:7rem;font-weight:300;color:rgba(201,165,82,.07);line-height:1;letter-spacing:-.04em;z-index:3;transition:color .6s,transform .6s}
+.ch-world:hover .ch-world-num{color:rgba(201,165,82,.14);transform:scale(1.04)}
+
+.ch-world-body{position:relative;z-index:4;padding:3.5rem 4rem;width:100%}
+.ch-world-body .lbl{margin-bottom:1.1rem;color:rgba(201,165,82,.4)}
+.ch-world-h3{font-family:var(--serif);font-size:clamp(2.4rem,4vw,4rem);font-weight:300;color:var(--cream);line-height:1.04;letter-spacing:-.025em;margin-bottom:.6rem;transition:color .35s}
+.ch-world:hover .ch-world-h3{color:#fff}
+.ch-world-verse{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:rgba(201,165,82,.5);display:block;margin-bottom:1.2rem;line-height:1.55}
+.ch-world-desc{font-size:.84rem;color:rgba(232,224,208,.4);line-height:2;max-width:380px;max-height:0;overflow:hidden;opacity:0;transform:translateY(10px);transition:max-height .55s ease,opacity .5s ease .06s,transform .5s ease .06s}
+.ch-world:hover .ch-world-desc{max-height:8rem;opacity:1;transform:translateY(0)}
+.ch-world-cta{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--sans);font-size:.54rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,165,82,.55);text-decoration:none;border-bottom:1px solid rgba(201,165,82,.18);padding-bottom:.28rem;margin-top:1.4rem;transition:color .35s,border-color .35s,gap .35s;display:none}
+.ch-world:hover .ch-world-cta{display:inline-flex}
+.ch-world-cta:hover{color:var(--gold);border-color:var(--gold);gap:.9rem}
+
+/* ════════════════════════════════════════════════════════
+   CHAPTER 02 — AT GROTTA (editorial chapters)
+════════════════════════════════════════════════════════ */
+.ch-at{background:var(--bg2);padding-bottom:0}
+
+/* Chapter intro banner */
+.ch-banner{position:relative;height:52vh;min-height:360px;overflow:hidden;display:flex;align-items:center}
+.ch-banner-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.25) saturate(.6);will-change:transform}
+.ch-banner-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(6,5,4,.94) 0%,rgba(6,5,4,.72) 42%,rgba(6,5,4,.2) 72%,rgba(6,5,4,.65) 100%),linear-gradient(to bottom,rgba(6,5,4,.4) 0%,transparent 28%,rgba(6,5,4,.6) 100%)}
+.ch-banner-body{position:relative;z-index:5;padding:0 7vw;max-width:620px}
+.ch-banner-num{font-family:var(--serif);font-size:clamp(6rem,12vw,12rem);font-weight:300;color:rgba(201,165,82,.07);line-height:1;display:block;margin-bottom:-1.5rem;letter-spacing:-.05em}
+.ch-banner-h2{font-family:var(--serif);font-size:clamp(3rem,6vw,5.5rem);font-weight:300;color:var(--cream);line-height:1.02;letter-spacing:-.03em;margin-bottom:.9rem}
+.ch-banner-sub{font-family:var(--serif);font-style:italic;font-size:clamp(.9rem,1.4vw,1.15rem);color:rgba(201,165,82,.5);line-height:1.75;max-width:420px}
+
+/* Editorial experience spread — full width alternating */
+.ch-spread{display:grid;grid-template-columns:1fr 1fr;min-height:560px;overflow:hidden;background:rgba(201,165,82,.05);margin-bottom:1px}
+.ch-spread.rev{direction:rtl}
+.ch-spread.rev>*{direction:ltr}
+.ch-spread-img{position:relative;overflow:hidden;min-height:480px}
+.ch-spread-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.55) saturate(.78);transition:filter 2s ease,transform 2.5s cubic-bezier(.25,.46,.45,.94)}
+.ch-spread:hover .ch-spread-img img{filter:brightness(.65) saturate(.88);transform:scale(1.04)}
+/* Gold line left accent */
+.ch-spread-img::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:linear-gradient(to bottom,var(--gold),rgba(201,165,82,.2));z-index:3;transition:height 1.2s cubic-bezier(.25,.46,.45,.94) .3s}
+.ch-spread:hover .ch-spread-img::before{height:100%}
+.ch-spread.rev .ch-spread-img::before{left:auto;right:0}
+/* image overlay */
+.ch-spread-img-fade{position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,var(--bg2) 100%);pointer-events:none}
+.ch-spread.rev .ch-spread-img-fade{background:linear-gradient(to left,transparent 55%,var(--bg2) 100%)}
+
+/* pull quote overlay on image */
+.ch-spread-quote{position:absolute;bottom:2.5rem;left:2.5rem;right:2.5rem;z-index:4;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.ch-spread:hover .ch-spread-quote{opacity:1;transform:translateY(0)}
+.ch-spread.rev .ch-spread-quote{left:2.5rem;right:2.5rem}
+.ch-spread-quote p{font-family:var(--serif);font-style:italic;font-size:clamp(.88rem,1.2vw,1.05rem);color:rgba(240,232,213,.58);line-height:1.65;border-left:1px solid rgba(201,165,82,.35);padding-left:1.2rem}
+
+.ch-spread-body{background:var(--bg2);padding:4.5rem 5rem;display:flex;flex-direction:column;justify-content:center;position:relative}
+/* ghost chapter number */
+.ch-spread-ghost{position:absolute;top:1.5rem;right:2rem;font-family:var(--serif);font-size:5.5rem;font-weight:300;color:rgba(201,165,82,.04);line-height:1;letter-spacing:-.04em;pointer-events:none;transition:color .5s}
+.ch-spread:hover .ch-spread-ghost{color:rgba(201,165,82,.09)}
+.ch-spread-body .lbl{margin-bottom:.7rem}
+.ch-spread-h3{font-family:var(--serif);font-size:clamp(2rem,3.2vw,3.2rem);font-weight:300;color:var(--cream);line-height:1.06;letter-spacing:-.02em;margin-bottom:.8rem;transition:color .35s}
+.ch-spread:hover .ch-spread-h3{color:#fff}
+.ch-spread-tagline{font-family:var(--serif);font-style:italic;color:rgba(201,165,82,.48);font-size:1rem;margin-bottom:1.4rem;display:block}
+.ch-spread-desc{font-size:.86rem;color:rgba(232,224,208,.48);line-height:2.1;margin-bottom:1.6rem;max-width:400px}
+/* highlights */
+.ch-highlights{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.8rem}
+.ch-hl{font-family:var(--sans);font-size:.62rem;color:rgba(200,192,174,.46);display:flex;align-items:center;gap:.65rem}
+.ch-hl::before{content:'';width:4px;height:4px;border-radius:50%;background:rgba(201,165,82,.4);flex-shrink:0}
+/* price + cta row */
+.ch-spread-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;border-top:1px solid rgba(201,165,82,.08);gap:1rem;flex-wrap:wrap}
+.ch-price-block{display:flex;flex-direction:column;gap:.18rem}
+.ch-price-from{font-family:var(--sans);font-size:.46rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.ch-price{font-family:var(--serif);font-size:1.75rem;font-weight:300;color:var(--gold);line-height:1}
+.ch-price-note{font-family:var(--sans);font-size:.5rem;color:var(--dim);margin-top:.1rem}
+.ch-spread-ctas{display:flex;gap:.5rem}
+.ch-btn-add{font-family:var(--sans);font-size:.5rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:.65rem 1.4rem;background:var(--gold);color:#060504;border:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,box-shadow .3s}
+.ch-btn-add::before{content:'';position:absolute;inset:0;background:#e2c97e;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.25,.46,.45,.94);z-index:0}
+.ch-btn-add span{position:relative;z-index:1}
+.ch-btn-add:hover::before{transform:scaleX(1)}
+.ch-btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(201,165,82,.28)}
+.ch-btn-req{font-family:var(--sans);font-size:.5rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;padding:.62rem 1.2rem;background:transparent;color:rgba(201,165,82,.6);border:1px solid rgba(201,165,82,.2);cursor:pointer;transition:border-color .3s,color .3s}
+.ch-btn-req:hover{border-color:var(--gold);color:var(--gold)}
+
+/* 3-col mini grid for smaller experiences */
+.ch-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,165,82,.06)}
+.ch-mini-card{background:var(--bg3);position:relative;overflow:hidden;transition:background .4s}
+.ch-mini-card:hover{background:#121008}
+.ch-mini-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--gold);transition:width .55s cubic-bezier(.25,.46,.45,.94)}
+.ch-mini-card:hover::before{width:100%}
+.ch-mini-img{height:220px;overflow:hidden;position:relative}
+.ch-mini-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.45) saturate(.75);transition:filter 1.4s ease,transform 1.8s cubic-bezier(.25,.46,.45,.94)}
+.ch-mini-card:hover .ch-mini-img img{filter:brightness(.65) saturate(.88);transform:scale(1.06)}
+.ch-mini-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,4,.75) 0%,transparent 55%);pointer-events:none}
+.ch-mini-body{padding:1.6rem 1.8rem 2rem}
+.ch-mini-body .lbl{font-size:.44rem;margin-bottom:.5rem;color:rgba(201,165,82,.35)}
+.ch-mini-name{font-family:var(--serif);font-size:1.25rem;font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:.5rem;transition:color .3s}
+.ch-mini-card:hover .ch-mini-name{color:#fff}
+.ch-mini-desc{font-size:.76rem;color:rgba(200,192,174,.4);line-height:1.85;margin-bottom:1.2rem}
+.ch-mini-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid rgba(201,165,82,.07)}
+.ch-mini-price{font-family:var(--serif);font-size:1rem;color:var(--gold);font-weight:300}
+.ch-mini-dur{font-family:var(--sans);font-size:.46rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+
+/* ════════════════════════════════════════════════════════
+   CHAPTER 03 — CINEMATIC TRANSITION
+════════════════════════════════════════════════════════ */
+.ch-divider{position:relative;height:100vh;min-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.ch-divider-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;filter:brightness(.18) saturate(.55);will-change:transform}
+.ch-divider-ov{position:absolute;inset:0;background:
+  radial-gradient(ellipse 75% 60% at 50% 50%,rgba(6,5,4,.32) 0%,rgba(6,5,4,.88) 100%),
+  linear-gradient(to bottom,rgba(6,5,4,.7) 0%,rgba(6,5,4,.1) 35%,rgba(6,5,4,.1) 65%,rgba(6,5,4,.7) 100%)}
+/* warm amber glow */
+.ch-divider-glow{position:absolute;width:60vw;height:60vh;border-radius:50%;background:radial-gradient(ellipse,rgba(201,110,20,.06) 0%,transparent 65%);animation:dglow 8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes dglow{from{opacity:.4;transform:scale(1)}to{opacity:.9;transform:scale(1.1)}}
+.ch-divider-body{position:relative;z-index:5;padding:0 3rem;max-width:820px}
+.ch-divider-mark{font-family:var(--serif);font-size:5rem;color:rgba(201,165,82,.14);display:block;line-height:.8;margin-bottom:.4rem}
+.ch-divider-text{font-family:var(--serif);font-size:clamp(2rem,4.5vw,4rem);font-weight:300;font-style:italic;color:rgba(240,232,213,.62);line-height:1.45;margin-bottom:2rem}
+.ch-divider-rule{width:2.5rem;height:1px;background:rgba(201,165,82,.3);margin:0 auto 2rem}
+.ch-divider-sub{font-family:var(--sans);font-size:.54rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,165,82,.38)}
+/* horizontal drift lines */
+.ch-divider-drift{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ch-divider-drift::before,.ch-divider-drift::after{content:'';position:absolute;height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.1) 40%,rgba(201,165,82,.1) 60%,transparent);left:0;right:0;animation:drift 12s ease-in-out infinite alternate}
+.ch-divider-drift::before{top:30%;animation-duration:12s}
+.ch-divider-drift::after{top:70%;animation-duration:16s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+
+/* ════════════════════════════════════════════════════════
+   CHAPTER 04 — BEYOND GROTTA
+════════════════════════════════════════════════════════ */
+.ch-beyond{background:var(--bg);padding-bottom:0}
+
+/* gorilla full-width hero editorial */
+.ch-gorilla{position:relative;height:90vh;min-height:600px;overflow:hidden;display:flex;align-items:center}
+.ch-gorilla-bg{position:absolute;inset:-5%;background-image:url('images/experiences/o-dsc02802-1.webp');background-size:cover;background-position:center 25%;filter:brightness(.45) saturate(.75);will-change:transform}
+.ch-gorilla-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(6,5,4,.96) 0%,rgba(6,5,4,.72) 38%,rgba(6,5,4,.16) 68%,rgba(6,5,4,.65) 100%),linear-gradient(to bottom,rgba(6,5,4,.4) 0%,transparent 25%,rgba(6,5,4,.7) 100%)}
+.ch-gorilla-body{position:relative;z-index:5;padding:0 7vw;max-width:640px}
+.ch-gorilla-body .lbl{margin-bottom:1.2rem;color:rgba(201,165,82,.45)}
+.ch-gorilla-h2{font-family:var(--serif);font-size:clamp(3rem,7vw,6.5rem);font-weight:300;color:var(--cream);line-height:1.01;letter-spacing:-.04em;margin-bottom:1.1rem}
+.ch-gorilla-sub{font-family:var(--serif);font-style:italic;font-size:clamp(.9rem,1.4vw,1.2rem);color:rgba(201,165,82,.5);line-height:1.8;max-width:420px;margin-bottom:2rem}
+.ch-gorilla-stats{display:flex;gap:2.5rem;margin-bottom:2.5rem}
+.ch-gorilla-stat{display:flex;flex-direction:column;gap:.25rem}
+.ch-gorilla-stat-n{font-family:var(--serif);font-size:2rem;color:var(--gold);font-weight:300;line-height:1}
+.ch-gorilla-stat-l{font-family:var(--sans);font-size:.44rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.ch-gorilla-ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* ════════════════════════════════════════════════════════
+   CHAPTER 05 — JOURNEY BUILDER (interactive)
+════════════════════════════════════════════════════════ */
+.ch-builder{background:var(--bg2);padding:9rem 0;position:relative;overflow:hidden}
+.ch-builder::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.12) 30%,rgba(201,165,82,.12) 70%,transparent)}
+.ch-builder-ghost{position:absolute;right:-4vw;bottom:-4vh;font-family:var(--serif);font-size:clamp(8rem,18vw,18rem);font-weight:300;color:rgba(201,165,82,.025);line-height:1;letter-spacing:-.06em;pointer-events:none;user-select:none}
+
+.ch-builder-inner{max-width:1280px;margin:0 auto;padding:0 4vw}
+.ch-builder-header{text-align:center;margin-bottom:5rem}
+.ch-builder-header .lbl{justify-content:center;display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.ch-builder-header .lbl::before,.ch-builder-header .lbl::after{content:'';width:24px;height:1px;background:rgba(201,165,82,.22)}
+.ch-builder-h2{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4.8rem);font-weight:300;color:var(--cream);line-height:1.04;letter-spacing:-.028em;margin-bottom:.9rem}
+.ch-builder-sub{font-family:var(--serif);font-style:italic;color:rgba(232,224,208,.38);font-size:clamp(.9rem,1.4vw,1.2rem);line-height:1.8;max-width:520px;margin:0 auto}
+
+/* 3-col layout: selector | summary | form */
+.ch-builder-grid{display:grid;grid-template-columns:1.2fr 1fr 1.1fr;gap:1px;background:rgba(201,165,82,.08);min-height:520px}
+
+/* Experience selector */
+.ch-selector{background:var(--bg3);padding:2.5rem;overflow-y:auto;max-height:580px;scrollbar-width:thin;scrollbar-color:rgba(201,165,82,.2) transparent}
+.ch-selector-label{font-family:var(--sans);font-size:.5rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,165,82,.45);display:block;margin-bottom:1.5rem;padding-bottom:.8rem;border-bottom:1px solid rgba(201,165,82,.08)}
+.ch-exp-item{display:flex;align-items:center;gap:.85rem;padding:.85rem .75rem;cursor:pointer;border-bottom:1px solid rgba(201,165,82,.05);transition:background .25s;position:relative}
+.ch-exp-item:last-child{border-bottom:none}
+.ch-exp-item:hover{background:rgba(201,165,82,.04)}
+.ch-exp-item.selected{background:rgba(201,165,82,.07)}
+.ch-exp-item.selected::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold)}
+.ch-exp-check{width:18px;height:18px;border:1px solid rgba(201,165,82,.22);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .25s,border-color .25s}
+.ch-exp-item.selected .ch-exp-check{background:var(--gold);border-color:var(--gold)}
+.ch-exp-check-mark{font-size:.6rem;color:#060504;opacity:0;transition:opacity .2s}
+.ch-exp-item.selected .ch-exp-check-mark{opacity:1}
+.ch-exp-item-info{flex:1}
+.ch-exp-item-name{font-family:var(--serif);font-size:.95rem;font-weight:300;color:rgba(232,224,208,.75);transition:color .25s}
+.ch-exp-item.selected .ch-exp-item-name{color:var(--cream)}
+.ch-exp-item-meta{font-family:var(--sans);font-size:.46rem;color:var(--dim);letter-spacing:.1em}
+.ch-exp-item-price{font-family:var(--serif);font-size:.88rem;color:rgba(201,165,82,.5);flex-shrink:0}
+
+/* Summary panel */
+.ch-summary{background:rgba(10,9,7,.95);padding:2.5rem;display:flex;flex-direction:column}
+.ch-summary-label{font-family:var(--sans);font-size:.5rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,165,82,.45);display:block;margin-bottom:1.5rem;padding-bottom:.8rem;border-bottom:1px solid rgba(201,165,82,.08)}
+.ch-summary-empty{font-family:var(--serif);font-style:italic;color:rgba(200,192,174,.2);font-size:.9rem;line-height:1.6;flex:1;display:flex;align-items:center}
+.ch-summary-list{flex:1;display:flex;flex-direction:column;gap:.35rem}
+.ch-summary-item{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid rgba(201,165,82,.05)}
+.ch-summary-item-name{font-family:var(--serif);font-size:.88rem;color:rgba(232,224,208,.65)}
+.ch-summary-item-price{font-family:var(--serif);font-size:.88rem;color:rgba(201,165,82,.55)}
+.ch-summary-total{margin-top:auto;padding-top:1.2rem;border-top:1px solid rgba(201,165,82,.15);display:flex;justify-content:space-between;align-items:baseline}
+.ch-summary-total-label{font-family:var(--sans);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.ch-summary-total-num{font-family:var(--serif);font-size:1.6rem;font-weight:300;color:var(--gold)}
+
+/* Inquiry form */
+.ch-inquiry{background:var(--bg3);padding:2.5rem;display:flex;flex-direction:column}
+.ch-inquiry-label{font-family:var(--sans);font-size:.5rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,165,82,.45);display:block;margin-bottom:1.5rem;padding-bottom:.8rem;border-bottom:1px solid rgba(201,165,82,.08)}
+.ch-field{margin-bottom:1.4rem;position:relative}
+.ch-field::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .4s cubic-bezier(.25,.46,.45,.94)}
+.ch-field:focus-within::after{width:100%}
+.ch-field label{font-family:var(--sans);font-size:.46rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,165,82,.42);display:block;margin-bottom:.55rem}
+.ch-field input,.ch-field select,.ch-field textarea{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(200,192,174,.1);color:var(--cream);font-family:var(--sans);font-size:.85rem;font-weight:300;padding:.6rem 0;outline:none;caret-color:var(--gold);transition:border-color .35s}
+.ch-field input::placeholder,.ch-field textarea::placeholder{color:rgba(200,192,174,.18)}
+.ch-field input:focus,.ch-field select:focus,.ch-field textarea:focus{border-bottom-color:var(--gold)}
+.ch-field select option{background:#0e0c09}
+.ch-field textarea{min-height:65px;resize:vertical}
+.ch-submit{margin-top:auto;width:100%;padding:1.05rem;font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#060504;background:var(--gold);border:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,box-shadow .3s}
+.ch-submit::before{content:'';position:absolute;inset:0;background:#e2c97e;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.25,.46,.45,.94);z-index:0}
+.ch-submit span{position:relative;z-index:1}
+.ch-submit:hover::before{transform:scaleX(1)}
+.ch-submit:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(201,165,82,.3)}
+.ch-confirm{display:none;text-align:center;padding:2.5rem 1rem;flex:1;align-items:center;justify-content:center;flex-direction:column}
+.ch-confirm.show{display:flex}
+.ch-confirm-mark{width:52px;height:52px;border-radius:50%;border:1px solid rgba(201,165,82,.32);background:rgba(201,165,82,.06);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--gold);margin-bottom:1.5rem}
+.ch-confirm h3{font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--cream);margin-bottom:.7rem}
+.ch-confirm p{font-size:.78rem;color:var(--dim);line-height:1.9}
+
+/* ════════════════════════════════════════════════════════
+   CHAPTER 06 — FEATURED JOURNEYS (horizontal editorial)
+════════════════════════════════════════════════════════ */
+.ch-journeys{background:var(--bg);padding:9rem 0;position:relative}
+.ch-journeys::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.12) 30%,rgba(201,165,82,.12) 70%,transparent)}
+
+.ch-journeys-header{max-width:1280px;margin:0 auto;padding:0 4vw 5rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end}
+.ch-journeys-header .lbl{margin-bottom:1rem}
+.ch-journeys-h2{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4.8rem);font-weight:300;color:var(--cream);line-height:1.04;letter-spacing:-.028em}
+.ch-journeys-intro{font-size:.88rem;color:var(--dim);line-height:2.1}
+
+/* horizontal scroll strip */
+.ch-journeys-scroll{overflow-x:scroll;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 3rem;cursor:grab}
+.ch-journeys-scroll:active{cursor:grabbing}
+.ch-journeys-scroll::-webkit-scrollbar{display:none}
+.ch-journeys-track{display:flex;gap:1px;background:rgba(201,165,82,.07);padding:0 4vw;min-width:max-content}
+
+.ch-journey-card{width:380px;flex-shrink:0;background:var(--bg3);position:relative;overflow:hidden;display:flex;flex-direction:column;transition:background .4s}
+.ch-journey-card:hover{background:#131109}
+.ch-journey-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--gold);transition:width .6s cubic-bezier(.25,.46,.45,.94)}
+.ch-journey-card:hover::before{width:100%}
+.ch-journey-img{height:280px;position:relative;overflow:hidden}
+.ch-journey-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.44) saturate(.75);transition:filter 1.4s ease,transform 1.8s cubic-bezier(.25,.46,.45,.94)}
+.ch-journey-card:hover .ch-journey-img img{filter:brightness(.62) saturate(.88);transform:scale(1.05)}
+.ch-journey-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,4,.7) 0%,transparent 55%);pointer-events:none}
+/* duration badge */
+.ch-journey-badge{position:absolute;top:1.2rem;left:1.2rem;background:rgba(6,5,4,.78);backdrop-filter:blur(10px);border:1px solid rgba(201,165,82,.2);font-family:var(--sans);font-size:.44rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,165,82,.65);padding:.28rem .75rem}
+.ch-journey-body{padding:2rem 2.2rem 2.5rem;flex:1;display:flex;flex-direction:column}
+.ch-journey-body .lbl{font-size:.44rem;margin-bottom:.6rem;color:rgba(201,165,82,.35)}
+.ch-journey-name{font-family:var(--serif);font-size:1.55rem;font-weight:300;color:var(--cream);line-height:1.08;margin-bottom:.6rem;transition:color .3s}
+.ch-journey-card:hover .ch-journey-name{color:#fff}
+.ch-journey-desc{font-size:.76rem;color:rgba(200,192,174,.4);line-height:1.88;margin-bottom:1.4rem;flex:1}
+.ch-journey-includes{display:flex;flex-direction:column;gap:.38rem;margin-bottom:1.5rem}
+.ch-journey-inc{font-family:var(--sans);font-size:.58rem;color:rgba(200,192,174,.48);display:flex;align-items:center;gap:.55rem}
+.ch-journey-inc::before{content:'✦';color:rgba(201,165,82,.32);font-size:.46rem;flex-shrink:0}
+.ch-journey-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1.3rem;border-top:1px solid rgba(201,165,82,.07)}
+.ch-journey-price{font-family:var(--serif);font-size:1.18rem;color:var(--gold);font-weight:300}
+.ch-journey-price small{font-family:var(--sans);font-size:.48rem;color:var(--dim);display:block;margin-top:.1rem}
+
+/* scroll hint */
+.ch-journeys-hint{display:flex;align-items:center;gap:.7rem;padding:0 4vw;font-family:var(--sans);font-size:.46rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,165,82,.25);margin-bottom:2rem}
+.ch-journeys-hint-bar{flex:none;width:36px;height:1px;background:rgba(201,165,82,.2)}
+
+/* ════════════════════════════════════════════════════════
+   CHAPTER 07 — FINAL CTA
+════════════════════════════════════════════════════════ */
+.ch-final{position:relative;min-height:680px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.ch-final-bg{position:absolute;inset:0;background-image:url('images/experiences/o-av7i5729.webp');background-size:cover;background-position:center 38%;filter:brightness(.22) saturate(.6);will-change:transform}
+.ch-final-ov{position:absolute;inset:0;background:radial-gradient(ellipse 80% 62% at 50% 50%,rgba(6,5,4,.38) 0%,rgba(6,5,4,.92) 100%)}
+.ch-final-bloom{position:absolute;inset:0;background:radial-gradient(ellipse 55% 48% at 50% 50%,rgba(201,130,50,.05) 0%,transparent 70%);animation:bloom 10s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bloom{from{opacity:.45;transform:scale(1)}to{opacity:1;transform:scale(1.07)}}
+.ch-final-body{position:relative;z-index:5;max-width:680px;padding:0 2rem}
+.ch-final-body .lbl{justify-content:center;display:flex;align-items:center;gap:.8rem;margin-bottom:1.4rem}
+.ch-final-body .lbl::before,.ch-final-body .lbl::after{content:'';width:22px;height:1px;background:rgba(201,165,82,.22)}
+.ch-final-h2{font-family:var(--serif);font-size:clamp(3rem,7vw,6.5rem);font-weight:300;color:var(--cream);line-height:1.01;letter-spacing:-.042em;margin-bottom:1.2rem}
+.ch-final-sub{font-family:var(--serif);font-style:italic;font-size:clamp(.9rem,1.4vw,1.2rem);color:rgba(232,224,208,.4);line-height:1.85;display:block;max-width:480px;margin:0 auto 3rem}
+.ch-final-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.ch-final-ornament{display:flex;align-items:center;gap:1.2rem;justify-content:center;margin:1.5rem auto 2.5rem;max-width:200px}
+.ch-final-ornament::before,.ch-final-ornament::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.22))}
+.ch-final-ornament::after{background:linear-gradient(to left,transparent,rgba(201,165,82,.22))}
+.ch-final-ornament-dot{font-size:.55rem;color:rgba(201,165,82,.38)}
+
+/* ════════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════════ */
+@media(max-width:1100px){
+  .ch-hero-stats{display:none}
+  .ch-hero-line{display:none}
+  .ch-worlds{grid-template-columns:1fr}
+  .ch-world{min-height:440px}
+  .ch-spread{grid-template-columns:1fr;min-height:auto}
+  .ch-spread.rev{direction:ltr}
+  .ch-spread-img{min-height:320px}
+  .ch-spread-img-fade{display:none}
+  .ch-spread-body{padding:3rem 2.5rem}
+  .ch-spread-ghost{display:none}
+  .ch-mini-grid{grid-template-columns:1fr 1fr}
+  .ch-builder-grid{grid-template-columns:1fr}
+  .ch-journeys-header{grid-template-columns:1fr;gap:2rem}
+  .ch-journey-card{width:320px}
+  .ch-gorilla{height:70vh}
+}
+@media(max-width:768px){
+  .ch-hero-body{padding:0 5vw 4rem}
+  .ch-hero-h1{font-size:clamp(3rem,11vw,5rem)}
+  .ch-hero-ctas{flex-direction:column;align-items:flex-start}
+  .ch-nav-inner{padding:1rem;overflow-x:auto;justify-content:flex-start}
+  .ch-node-l{font-size:.36rem}
+  .ch-node-ring{width:34px;height:34px}
+  .ch-banner-body{padding:0 5vw}
+  .ch-mini-grid{grid-template-columns:1fr}
+  .ch-world-body{padding:2.5rem 2rem}
+  .ch-world-h3{font-size:clamp(2rem,8vw,3rem)}
+  .ch-final-ctas{flex-direction:column;align-items:center}
+  .ch-gorilla-body{padding:0 5vw}
+  .ch-gorilla-h2{font-size:clamp(2.8rem,10vw,4.5rem)}
+  .ch-gorilla-stats{gap:1.5rem}
+  .ch-divider-text{font-size:clamp(1.6rem,6vw,2.8rem)}
+  .ch-journeys-header{padding:0 4vw 3rem}
+  .ch-journey-card{width:280px}
+  .ch-spread-body{padding:2.5rem 1.8rem}
+}
+@media(max-width:480px){
+  .ch-node-l{display:none}
+  .ch-hero-h1{font-size:clamp(2.6rem,11vw,4rem)}
+  .ch-mini-grid{grid-template-columns:1fr}
+  .ch-world{min-height:360px}
+  .ch-journey-card{width:260px}
+}
+
+/* Global responsive carry-over */
+@media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
+
+.ms{font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;font-size:1.2rem;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:"FILL" 0,"wght" 200,"GRAD" 0,"opsz" 24;display:inline-block;vertical-align:middle}
+
+/* ════════════════════════════════════════════════════════
+   LUXURY COLLECTION — Category system & card upgrades
+════════════════════════════════════════════════════════ */
+
+/* Category section wrapper */
+.ch-cat-section{padding:5rem 0 0;background:var(--bg2)}
+.ch-cat-header{max-width:1280px;margin:0 auto;padding:3rem 4vw 2.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;border-bottom:1px solid rgba(201,165,82,.07);margin-bottom:0}
+.ch-cat-header-left .lbl{margin-bottom:.7rem}
+.ch-cat-title{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;color:var(--cream);letter-spacing:-.022em;line-height:1.06}
+.ch-cat-sub{font-family:var(--serif);font-style:italic;font-size:.88rem;color:rgba(201,165,82,.38);margin-top:.35rem;display:block}
+.ch-cat-count{font-family:var(--serif);font-size:4rem;font-weight:300;color:rgba(201,165,82,.07);letter-spacing:-.04em;line-height:1;flex-shrink:0}
+
+/* Mini card upgrades */
+.ch-mini-card{background:var(--bg3);position:relative;overflow:hidden;transition:background .5s ease,transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s ease}
+.ch-mini-card:hover{background:#121008;transform:translateY(-3px);box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.ch-mini-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:linear-gradient(to right,var(--gold),rgba(201,165,82,.35));transition:width .6s cubic-bezier(.25,.46,.45,.94)}
+.ch-mini-card:hover::before{width:100%}
+.ch-mini-img{height:240px;overflow:hidden;position:relative}
+.ch-mini-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.44) saturate(.75);transition:filter 1.8s ease,transform 2.2s cubic-bezier(.25,.46,.45,.94)}
+.ch-mini-card:hover .ch-mini-img img{filter:brightness(.65) saturate(.9);transform:scale(1.07)}
+.ch-mini-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,4,.88) 0%,rgba(6,5,4,.15) 55%,transparent 100%);pointer-events:none}
+.ch-mini-body{padding:1.8rem 2rem 2.2rem}
+.ch-mini-body .lbl{font-size:.42rem;margin-bottom:.55rem;color:rgba(201,165,82,.32)}
+.ch-mini-name{font-family:var(--serif);font-size:1.3rem;font-weight:300;color:var(--cream);line-height:1.08;margin-bottom:.55rem;transition:color .3s ease;letter-spacing:-.01em}
+.ch-mini-card:hover .ch-mini-name{color:#fff}
+.ch-mini-desc{font-size:.76rem;color:rgba(200,192,174,.4);line-height:1.9;margin-bottom:1.3rem}
+.ch-mini-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid rgba(201,165,82,.07);flex-wrap:wrap;gap:.5rem}
+.ch-mini-price{font-family:var(--serif);font-size:1.05rem;color:var(--gold);font-weight:300}
+.ch-mini-dur{font-family:var(--sans);font-size:.44rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.ch-mini-add{font-family:var(--sans);font-size:.4rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;background:transparent;border:1px solid rgba(201,165,82,.16);color:rgba(201,165,82,.45);padding:.35rem .8rem;cursor:pointer;transition:border-color .3s,color .3s,background .3s;white-space:nowrap}
+.ch-mini-add:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,165,82,.04)}
+
+/* No-image mini card (for new activities without photos) */
+.ch-mini-noimg{height:140px;background:linear-gradient(135deg,rgba(201,165,82,.05) 0%,rgba(201,165,82,.01) 100%);display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(201,165,82,.06);position:relative;overflow:hidden}
+.ch-mini-noimg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,4,.7) 0%,transparent 100%);pointer-events:none}
+.ch-mini-noimg-sym{font-family:var(--serif);font-size:3.5rem;font-weight:300;color:rgba(201,165,82,.1);letter-spacing:-.04em;user-select:none;position:relative;z-index:2}
+
+/* Group Experience Feature Block */
+.ch-group{background:var(--bg);padding:8rem 0;position:relative;overflow:hidden}
+.ch-group::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.12) 30%,rgba(201,165,82,.12) 70%,transparent)}
+.ch-group-inner{max-width:1280px;margin:0 auto;padding:0 4vw}
+.ch-group-header{text-align:center;margin-bottom:5rem}
+.ch-group-header .lbl{justify-content:center;display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.ch-group-header .lbl::before,.ch-group-header .lbl::after{content:'';width:24px;height:1px;background:rgba(201,165,82,.22)}
+.ch-group-h2{font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,4rem);font-weight:300;color:var(--cream);line-height:1.04;letter-spacing:-.028em}
+.ch-group-panel{display:grid;grid-template-columns:1.2fr 1fr;gap:1px;background:rgba(201,165,82,.08);min-height:440px}
+.ch-group-img{position:relative;overflow:hidden}
+.ch-group-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.44) saturate(.75);transition:filter 2s ease,transform 2.5s cubic-bezier(.25,.46,.45,.94)}
+.ch-group-panel:hover .ch-group-img img{filter:brightness(.62) saturate(.88);transform:scale(1.04)}
+.ch-group-img::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:linear-gradient(to bottom,var(--gold),rgba(201,165,82,.2));z-index:3;transition:height 1.2s cubic-bezier(.25,.46,.45,.94) .3s}
+.ch-group-panel:hover .ch-group-img::before{height:100%}
+.ch-group-img-fade{position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,var(--bg) 100%);pointer-events:none}
+.ch-group-body{background:var(--bg);padding:4.5rem 5rem;display:flex;flex-direction:column;justify-content:center;position:relative}
+.ch-group-ghost{position:absolute;top:1.5rem;right:2rem;font-family:var(--serif);font-size:5rem;font-weight:300;color:rgba(201,165,82,.04);line-height:1;letter-spacing:-.04em;pointer-events:none;transition:color .5s}
+.ch-group-panel:hover .ch-group-ghost{color:rgba(201,165,82,.09)}
+.ch-group-body .lbl{margin-bottom:.7rem}
+.ch-group-h3{font-family:var(--serif);font-size:clamp(2rem,3.2vw,3.2rem);font-weight:300;color:var(--cream);line-height:1.06;letter-spacing:-.02em;margin-bottom:.7rem;transition:color .35s}
+.ch-group-panel:hover .ch-group-h3{color:#fff}
+.ch-group-tagline{font-family:var(--serif);font-style:italic;color:rgba(201,165,82,.48);font-size:1rem;margin-bottom:1.4rem;display:block}
+.ch-group-desc{font-size:.86rem;color:rgba(232,224,208,.48);line-height:2.1;margin-bottom:1.6rem;max-width:400px}
+.ch-group-highlights{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.8rem}
+.ch-group-hl{font-family:var(--sans);font-size:.62rem;color:rgba(200,192,174,.46);display:flex;align-items:center;gap:.65rem}
+.ch-group-hl::before{content:'';width:4px;height:4px;border-radius:50%;background:rgba(201,165,82,.4);flex-shrink:0}
+.ch-group-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;border-top:1px solid rgba(201,165,82,.08);gap:1rem;flex-wrap:wrap}
+
+/* Builder experience category dividers */
+.ch-exp-cat-lbl{font-family:var(--sans);font-size:.42rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:rgba(201,165,82,.28);padding:.55rem .75rem .45rem;background:rgba(201,165,82,.03);border-bottom:1px solid rgba(201,165,82,.06);display:block}
+
+/* Journey card upgrades */
+.ch-journey-card:hover{background:#131109;transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.ch-journey-img{height:300px;position:relative;overflow:hidden}
+.ch-journey-card:hover .ch-journey-img img{filter:brightness(.65) saturate(.9);transform:scale(1.07)}
+
+/* Responsive additions */
+@media(max-width:1100px){
+  .ch-group-panel{grid-template-columns:1fr;min-height:auto}
+  .ch-group-img{height:320px}
+  .ch-group-img-fade{display:none}
+  .ch-group-body{padding:3rem 2.5rem}
+  .ch-group-ghost{display:none}
+}
+@media(max-width:768px){
+  .ch-group-body{padding:2.5rem 1.8rem}
+  .ch-cat-header{flex-direction:column;align-items:flex-start;gap:1rem}
+  .ch-cat-count{display:none}
+  .ch-mini-img{height:200px}
+}
+/* ── Phase 2: catalogue clarity (status tags, legend, cross-references) ── */
+.ch-legend{max-width:1280px;margin:0 auto 3.5rem;padding:1.6rem 4vw;border:1px solid rgba(201,165,82,.12);background:rgba(201,165,82,.03)}
+.ch-legend-h{font-family:var(--sans);font-size:.52rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:rgba(201,165,82,.7);margin-bottom:1.1rem}
+.ch-legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem 2rem}
+.ch-legend-grid dt{margin-bottom:.4rem}
+.ch-legend-grid dd{font-family:var(--sans);font-size:.7rem;line-height:1.7;color:rgba(200,192,174,.62)}
+.ch-tags{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;padding:0}
+.ch-tag{display:inline-block;font-family:var(--sans);font-size:.5rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .65rem;border:1px solid rgba(201,165,82,.28);color:rgba(232,224,208,.72)}
+.ch-tag--incl{border-color:rgba(201,165,82,.6);color:var(--gold);background:rgba(201,165,82,.08)}
+.ch-tag--req{border-color:rgba(232,224,208,.28);color:rgba(232,224,208,.78)}
+.ch-tag--note{border-color:rgba(214,150,90,.5);color:rgba(230,170,110,.95)}
+.ch-tag--soon{border-style:dashed;border-color:rgba(232,224,208,.4);color:rgba(232,224,208,.85)}
+.ch-cond{font-family:var(--sans);font-size:.68rem;line-height:1.7;color:rgba(200,192,174,.62);margin:0 0 .9rem}
+.ch-xref{font-family:var(--sans);font-size:.62rem;line-height:1.7;color:rgba(200,192,174,.6);margin:0 0 1rem}
+.ch-xref:empty{display:none}
+.ch-xref a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.ch-mini-card .ch-tags{margin-bottom:.8rem}
+.ch-mini-card--soon{background:var(--bg2);outline:1px dashed rgba(201,165,82,.22);outline-offset:-1px}
+.ch-mini-card--soon .ch-mini-img img{filter:brightness(.3) saturate(.5)}
+.ch-summary-note,.ch-form-note{font-family:var(--sans);font-size:.62rem;line-height:1.7;color:rgba(200,192,174,.55);margin-top:.9rem}
+.ch-form-error{font-family:var(--sans);font-size:.7rem;color:#e6a08c;margin:0 0 .9rem}
+.ch-exp-item:focus-visible,.ch-btn-add:focus-visible,.ch-btn-req:focus-visible,.ch-mini-add:focus-visible,.ch-submit:focus-visible,.ch-field input:focus-visible,.ch-field textarea:focus-visible,.ch-xref a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ch-exp-item-meta{line-height:1.6}
+</style>
+<link rel="stylesheet" href="css/experiences.css">
+<link rel="stylesheet" href="css/concierge.css">
+<link rel="preload" as="image" type="image/webp" href="images/experiences/o-dsc02819-1.webp">
+</head>
+<body>
+<div id="nav-holder"></div>
+
+<!-- ════════════════════════════════════════════════════════
+     CHAPTER 00 — HERO
+════════════════════════════════════════════════════════ -->
+<section class="ch-hero" id="xp-top">
+  <div class="ch-hero-bg" id="ch-hero-bg"></div>
+  <div class="ch-hero-ov"></div>
+  <div class="ch-hero-mist"></div>
+  <div class="ch-hero-line"></div>
+  <div class="ch-hero-ghost">Grotta Resort</div>
+
+  <div class="ch-hero-body">
+    <div class="ch-hero-eyebrow">Musanze · Northern Rwanda</div>
+    <h1 class="ch-hero-h1">
+      Experiences
+      <span class="italic">at Grotta Resort & Beyond</span>
+    </h1>
+    <span class="ch-hero-sub">Begin in the volcanic highlands of Musanze. Explore the caves, pool and gardens at the resort, then let our team arrange gorilla trekking, volcano hikes and cultural visits beyond it.</span>
+    <div class="ch-hero-ctas">
+      <a href="#ch-worlds" onclick="goTo('ch-worlds');return false" class="btn-g"><span>Explore experiences</span></a>
+      <a href="#ch-journeys" onclick="goTo('ch-journeys');return false" class="btn-o">See curated journeys</a>
+    </div>
+  </div>
+
+  <div class="ch-hero-stats">
+    <div class="ch-hero-stat">
+      <span class="ch-hero-stat-n">2km</span>
+      <span class="ch-hero-stat-l">Volcanoes Park</span>
+    </div>
+    <div class="ch-hero-stat">
+      <span class="ch-hero-stat-n" id="stat-incl-count">10</span>
+      <span class="ch-hero-stat-l">Included for in-house guests</span>
+    </div>
+  </div>
+
+  <div class="ch-hero-scroll">
+    <span>Scroll</span>
+    <div class="ch-scroll-bar"></div>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<div class="ch-nav" id="ch-nav">
+  <div class="ch-nav-inner">
+    <div class="ch-node active" id="cn-1" onclick="goTo('ch-worlds')">
+      <div class="ch-node-ring"><span class="ch-node-n">01</span></div>
+      <span class="ch-node-l">Overview</span>
+    </div>
+    <div class="ch-line"><div class="ch-line-fill" id="clf-1"></div></div>
+    <div class="ch-node" id="cn-2" onclick="goTo('ch-at')">
+      <div class="ch-node-ring"><span class="ch-node-n">02</span></div>
+      <span class="ch-node-l">At Grotta Resort</span>
+    </div>
+    <div class="ch-line"><div class="ch-line-fill" id="clf-2"></div></div>
+    <div class="ch-node" id="cn-3" onclick="goTo('ch-beyond')">
+      <div class="ch-node-ring"><span class="ch-node-n">03</span></div>
+      <span class="ch-node-l">Beyond Grotta Resort</span>
+    </div>
+    <div class="ch-line"><div class="ch-line-fill" id="clf-3"></div></div>
+    <div class="ch-node" id="cn-4" onclick="goTo('ch-builder')">
+      <div class="ch-node-ring"><span class="ch-node-n">04</span></div>
+      <span class="ch-node-l">Plan</span>
+    </div>
+    <div class="ch-line"><div class="ch-line-fill" id="clf-4"></div></div>
+    <div class="ch-node" id="cn-5" onclick="goTo('ch-journeys')">
+      <div class="ch-node-ring"><span class="ch-node-n">05</span></div>
+      <span class="ch-node-l">Journeys</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     CHAPTER 01 — TWO WORLDS
+════════════════════════════════════════════════════════ -->
+<section class="wl" id="ch-worlds" aria-labelledby="wl-h">
+  <div class="wl-bg" id="at-banner-bg"></div>
+  <div class="wl-ov"></div>
+  <div class="wl-glow" aria-hidden="true"></div>
+  <div class="wl-mist" aria-hidden="true"></div>
+  <div class="wl-inner rv">
+    <div class="wl-copy">
+      <span class="wl-eyebrow">Within the resort</span>
+      <h2 class="wl-h" id="wl-h"><span class="wl-w"><span>Welcome</span></span> <span class="wl-w"><span>to</span></span> <br><span class="wl-w"><span><em>Grotta</em></span></span> <span class="wl-w"><span><em>Resort</em></span></span></h2>
+      <div class="wl-rule" aria-hidden="true"></div>
+      <p class="wl-lede">Volcanic caves, an outdoor jacuzzi facing the volcanoes, quiet gardens, a farm and bonfire evenings. Some experiences are included in your stay. The rest, our team arranges with you.</p>
+      <div class="wl-facts">
+        <a class="wl-fact wl-fact--main" href="#ch-at" data-filter-go="included"><b id="ch-incl-count">10</b> included for in-house guests <span aria-hidden="true">→</span></a>
+        <a class="wl-fact" href="#ch-at" data-filter-go="all">Explore every resort experience</a>
+      </div>
+    </div>
+    <div class="wl-trip">
+      <figure class="wl-ph wl-ph1"><img src="images/experiences/o-av7i1986.webp" alt="A lit path inside a volcanic cave" loading="lazy"><figcaption>The caves</figcaption></figure>
+      <figure class="wl-ph wl-ph2"><img src="images/experiences/o-dsc03832.webp" alt="The resort pool glowing blue at night" loading="lazy"><figcaption>The pool</figcaption></figure>
+      <figure class="wl-ph wl-ph3"><img src="images/experiences/o-dsc04076.webp" alt="A brown cow on green pasture at the resort farm" loading="lazy"><figcaption>The farm</figcaption></figure>
+    </div>
+  </div>
+  <div class="wl-line" aria-hidden="true"></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CHAPTER 02 — AT GROTTA RESORT
+════════════════════════════════════════════════════════ -->
+<section class="ch-at" id="ch-at">
+  <div class="ch-filter rv" id="ch-filter" role="group" aria-label="Filter experiences">
+    <span class="ch-filter-label">Show me</span>
+    <button type="button" class="ch-filter-btn is-on" data-filter="all" aria-pressed="true">Everything</button>
+    <button type="button" class="ch-filter-btn" data-filter="included" aria-pressed="false">Included in my stay</button>
+    <button type="button" class="ch-filter-btn" data-filter="paid" aria-pressed="false">Paid, with a price</button>
+    <button type="button" class="ch-filter-btn" data-filter="request" aria-pressed="false">By request</button>
+    <p class="ch-filter-note" id="ch-filter-note">Included means free for in-house guests. “From” prices start at the amount shown; the team confirms the final price. Park permits are separate.</p>
+  </div>
+
+  <!-- WELLNESS — full editorial spread -->
+  <!-- CAVE EXPLORATION — first editorial spread -->
+  <div class="ch-spread rev rv" id="panel-caves">
+    <div class="ch-spread-img">
+      <img src="images/experiences/o-av7i1986.webp" alt="Caves" loading="lazy">
+      <div class="ch-spread-img-fade"></div>
+      <div class="ch-spread-quote">
+        <p>"Chambers formed over millennia. A space where silence has texture — and light, when found, feels earned."</p>
+      </div>
+    </div>
+    <div class="ch-spread-body">
+      <span class="ch-spread-ghost">01</span>
+      <span class="lbl">Underground World</span>
+      <h3 class="ch-spread-h3">Cave<br>Exploration</h3>
+      <span class="ch-spread-tagline">Ancient volcanic chambers. Light earned, silence kept.</span>
+      <p class="ch-spread-desc">A guided walk through the volcanic cave chambers at the resort. Rock shaped over millennia, cool air, low light, and a quiet unlike anywhere above ground.</p>
+      <div class="ch-highlights">
+        <span class="ch-hl">Expert guide included</span>
+        <span class="ch-hl">Headlamps & safety equipment provided</span>
+        <span class="ch-hl">Photography opportunities throughout</span>
+      </div>
+      <ul class="ch-tags" aria-label="Availability"><li class="ch-tag ch-tag--req">On request</li></ul>
+      <p class="ch-cond">For in-house guests, subject to safety, availability and management approval.</p>
+      <div class="ch-xref" data-xref="cave-exploration"></div>
+      <div class="ch-spread-footer">
+        <div class="ch-price-block">
+          <span class="ch-price-from">Price</span>
+          <span class="ch-price" style="font-size:1.2rem">On request</span>
+          <span class="ch-price-note">Duration: 1–2 hour guided journey</span>
+        </div>
+        <div class="ch-spread-ctas">
+          <button type="button" class="ch-btn-add" onclick="addExp('cave-exploration')"><span>Add to my plan</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-spread rv" id="panel-pool">
+    <div class="ch-spread-img" style="--img-brightness:.62">
+      <img src="images/experiences/o-dsc03832.webp" alt="Pool & Jacuzzi" loading="lazy" style="object-position:center 40%">
+      <div class="ch-spread-img-fade"></div>
+      <div class="ch-spread-quote">
+        <p>"The pool at Grotta Resort is still most mornings. Afternoons bring light that shifts across the surface in a way that invites you to stop thinking."</p>
+      </div>
+    </div>
+    <div class="ch-spread-body">
+      <span class="ch-spread-ghost">02</span>
+      <span class="lbl">Water & Stillness</span>
+      <h3 class="ch-spread-h3">Pool &<br>Outdoor Jacuzzi</h3>
+      <span class="ch-spread-tagline">Still water. Highland air. Nothing to do but be present.</span>
+      <p class="ch-spread-desc">The outdoor jacuzzi faces the volcanic landscape. Steam rises against the cooler highland air, with the volcanoes in silhouette beyond. Morning light arrives slowly here, and that is the point.</p>
+      <div class="ch-highlights">
+        <span class="ch-hl">Open daily</span>
+        <span class="ch-hl">Outdoor jacuzzi with volcano views</span>
+        <span class="ch-hl">Towels & refreshments provided</span>
+      </div>
+      <ul class="ch-tags" aria-label="Availability"><li class="ch-tag ch-tag--incl">Included for in-house guests</li></ul>
+      <div class="ch-xref" data-xref="pool-jacuzzi"></div>
+      <div class="ch-spread-footer">
+        <div class="ch-price-block">
+          <span class="ch-price-from">Duration</span>
+          <span class="ch-price" style="font-size:1.2rem">All day</span>
+          <span class="ch-price-note">Included for in-house guests</span>
+        </div>
+        <div class="ch-spread-ctas">
+          <button type="button" class="ch-btn-add" onclick="addExp('pool-jacuzzi')"><span>Add to my plan</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-spread rv" id="panel-gym">
+    <div class="ch-spread-img">
+      <img src="images/experiences/o-gymnew.webp" alt="Gym" loading="lazy">
+      <div class="ch-spread-img-fade"></div>
+      <div class="ch-spread-quote">
+        <p>"The highland altitude adds an edge to every session. Floor-to-ceiling windows open toward the volcano peaks."</p>
+      </div>
+    </div>
+    <div class="ch-spread-body">
+      <span class="ch-spread-ghost">03</span>
+      <span class="lbl">Movement</span>
+      <h3 class="ch-spread-h3">Gym &<br>Training</h3>
+      <span class="ch-spread-tagline">Training at altitude. Movement with a view.</span>
+      <p class="ch-spread-desc">A well-equipped gym where the highland altitude becomes part of the workout, with large windows facing the volcano peaks.</p>
+      <div class="ch-highlights">
+        <span class="ch-hl">Modern equipment</span>
+        <span class="ch-hl">Panoramic volcano views</span>
+        <span class="ch-hl">Open daily</span>
+      </div>
+      <ul class="ch-tags" aria-label="Availability"><li class="ch-tag ch-tag--incl">Included for in-house guests</li></ul>
+      <div class="ch-xref" data-xref="gym"></div>
+      <div class="ch-spread-footer">
+        <div class="ch-price-block">
+          <span class="ch-price-from">Availability</span>
+          <span class="ch-price" style="font-size:1.2rem">Open daily</span>
+          <span class="ch-price-note">Included for in-house guests</span>
+        </div>
+        <div class="ch-spread-ctas">
+          <button type="button" class="ch-btn-add" onclick="addExp('gym')"><span>Add to my plan</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPORT & ACTIVE -->
+  <div class="ch-spread rev rv" id="panel-sport">
+    <div class="ch-spread-img">
+      <img src="images/experiences/o-sports.webp" alt="Sport & Active" loading="lazy">
+      <div class="ch-spread-img-fade"></div>
+      <div class="ch-spread-quote">
+        <p>"Fresh highland air, open courts, and the kind of movement that reminds you what your body is for."</p>
+      </div>
+    </div>
+    <div class="ch-spread-body">
+      <span class="ch-spread-ghost">04</span>
+      <span class="lbl">Sport & Active</span>
+      <h3 class="ch-spread-h3">Sport &<br>Active Experiences</h3>
+      <span class="ch-spread-tagline">Energy. Movement. Fresh highland air.</span>
+      <p class="ch-spread-desc">From competitive pickleball to a quiet game of pétanque under the trees, the resort's sport facilities bring movement into the landscape. Light fitness activities are available for guests who prefer a gentler pace.</p>
+      <div class="ch-highlights">
+        <span class="ch-hl">Pickleball court — equipment provided</span>
+        <span class="ch-hl">Pétanque — the classic French game, equipment provided</span>
+        <span class="ch-hl">Mini football pitch — private bookings available</span>
+        <span class="ch-hl">Light fitness activities for all levels</span>
+      </div>
+      <ul class="ch-tags" aria-label="Availability"><li class="ch-tag">Paid</li></ul>
+      <div class="ch-xref" data-xref="sport-active"></div>
+      <div class="ch-spread-footer">
+        <div class="ch-price-block">
+          <span class="ch-price-from">Starting from</span>
+          <span class="ch-price">$15</span>
+          <span class="ch-price-note">Per session · equipment included</span>
+        </div>
+        <div class="ch-spread-ctas">
+          <button type="button" class="ch-btn-add" onclick="addExp('sport-active')"><span>Add to my plan</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards below are rendered from js/experiences-data.js -->
+  <div id="cat-resort"></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CHAPTER 03 — CINEMATIC TRANSITION
+════════════════════════════════════════════════════════ -->
+<div class="ch-divider ch-th" id="ch-threshold">
+  <div class="ch-divider-bg" style="background-image:url('images/experiences/o-av7i3580.webp')" id="ch-divider-bg"></div>
+  <div class="ch-divider-ov"></div>
+  <div class="ch-divider-glow"></div>
+  <div class="ch-divider-drift"></div>
+  <div class="ch-divider-body th-body rv">
+    <span class="th-eyebrow">Leaving the resort</span>
+    <p class="th-text"><span class="wl-w th-line"><span>The resort gates are not a boundary.</span></span><span class="wl-w th-line"><span><em>They are a beginning.</em></span></span></p>
+    <div class="th-route" aria-hidden="true"><span class="th-end">At Grotta Resort</span><span class="th-track"><i class="th-dot"></i></span><span class="th-end th-end--to">Beyond Grotta Resort</span></div>
+    <a class="th-go" href="#ch-beyond" onclick="goTo('ch-beyond');return false">Continue to Beyond Grotta Resort <span aria-hidden="true">↓</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     CHAPTER 04 — BEYOND GROTTA
+════════════════════════════════════════════════════════ -->
+<section class="ch-beyond" id="ch-beyond">
+ <!-- ADD THIS BANNER -->
+  <div style="
+    background: rgba(201,165,82,.07);
+    border-top: 1px solid rgba(201,165,82,.25);
+    border-bottom: 1px solid rgba(201,165,82,.25);
+    padding: 1.8rem 4vw;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+  ">
+    <div style="display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap">
+      <span style="
+        font-family:'Jost',sans-serif;font-size:.48rem;font-weight:600;
+        letter-spacing:.32em;text-transform:uppercase;
+        color:#060504;background:#c9a552;
+        padding:.35rem 1rem;
+      ">Notice</span>
+      <p style="
+        font-family:'Jost',sans-serif;font-size:.82rem;font-weight:300;
+        color:rgba(200,192,174,.65);line-height:1.75;margin:0;
+      ">These experiences are arranged by the Grotta team on request. Prices are in US dollars. Whether a price is per person or per group, plus transport, permits and availability, are confirmed by our team when you inquire.</p>
+    </div>
+  </div>
+
+  <!-- Gorilla editorial hero -->
+  <div class="ch-gorilla">
+    <div class="ch-gorilla-bg" id="ch-gorilla-bg"></div>
+    <div class="ch-gorilla-ov"></div>
+    <div class="ch-gorilla-body rv">
+      <span class="lbl">Once in a Lifetime</span>
+      <h2 class="ch-gorilla-h2">Gorilla<br>Trekking</h2>
+      <p class="ch-gorilla-sub">A guided trek in Volcanoes National Park to spend time with mountain gorillas. Grotta Resort is 2km from the park, and our team arranges the day with you.</p>
+      <div class="ch-gorilla-stats">
+        <div class="ch-gorilla-stat">
+          <span class="ch-gorilla-stat-n">2km</span>
+          <span class="ch-gorilla-stat-l">From the Park</span>
+        </div>
+        <div class="ch-gorilla-stat">
+          <span class="ch-gorilla-stat-n">1hr</span>
+          <span class="ch-gorilla-stat-l">With the gorillas</span>
+        </div>
+        <div class="ch-gorilla-stat">
+          <span class="ch-gorilla-stat-n">∞</span>
+          <span class="ch-gorilla-stat-l">In the memory</span>
+        </div>
+      </div>
+      <div style="font-family:var(--sans);font-size:.7rem;line-height:1.7;color:rgba(201,165,82,.85);border:1px solid rgba(201,165,82,.3);background:rgba(201,165,82,.06);padding:.9rem 1.2rem;margin-bottom:1.8rem;max-width:480px">
+        <strong style="color:var(--gold)">Please note:</strong> Gorilla trekking permit is not included. Grotta Resort can assist with the permit process, subject to availability.
+      </div>
+      <ul class="ch-tags" aria-label="Availability"><li class="ch-tag">Paid · $600+</li><li class="ch-tag ch-tag--req">On request</li><li class="ch-tag ch-tag--note">Permit not included</li><li class="ch-tag">Full day</li></ul>
+      <div class="ch-xref" data-xref="gorilla-trekking"></div>
+      <div class="ch-gorilla-ctas">
+        <button type="button" class="ch-btn-add" onclick="addExp('gorilla-trekking')"><span>Add to my plan</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Beyond spreads -->
+  <div class="ch-spread rv" id="panel-ebike">
+    <div class="ch-spread-img">
+      <img src="images/experiences/o-ridinggrotta.webp" alt="E-Bike" loading="lazy">
+      <div class="ch-spread-img-fade"></div>
+      <div class="ch-spread-quote">
+        <p>"Electric mountain bikes that take you deeper into Northern Rwanda than any other mode of travel. Open trails. Endless green."</p>
+      </div>
+    </div>
+    <div class="ch-spread-body" style="background:var(--bg)">
+      <span class="ch-spread-ghost">01</span>
+      <span class="lbl">Electric Exploration</span>
+      <h3 class="ch-spread-h3">E-Bike<br>Tours</h3>
+      <span class="ch-spread-tagline">The landscape moving beneath you.</span>
+      <p class="ch-spread-desc">Electric mountain bikes for rides from gentle scenic loops to volcano-ridge challenges, suited to every level of rider. Guided or self-guided, at your own pace.</p>
+      <div class="ch-highlights">
+        <span class="ch-hl">All fitness levels, from easy to challenging</span>
+        <span class="ch-hl">Guide and safety gear arrangements confirmed by our team</span>
+      </div>
+      <ul class="ch-tags" aria-label="Availability"><li class="ch-tag ch-tag--req">On request</li></ul>
+      <div class="ch-xref" data-xref="ebike-tour"></div>
+      <!-- Management decision: Grotta coordinates E-Bike Tours through external operators. -->
+      <div class="ch-spread-footer">
+        <div class="ch-price-block">
+          <span class="ch-price-note" style="font-size:.78rem;color:rgba(232,224,208,.6);line-height:1.6;max-width:280px;display:block">Available by request. Grotta Resort coordinates E-Bike Tours through external operators; price and details are confirmed when you inquire.</span>
+        </div>
+        <div class="ch-spread-ctas">
+          <button type="button" class="ch-btn-add" onclick="addExp('ebike-tour')"><span>Add to my plan</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-spread rev rv" id="panel-hiking">
+    <div class="ch-spread-img">
+      <img src="images/experiences/o-dsc02802-1.webp" alt="Hiking" loading="lazy" style="filter:brightness(.55) saturate(.82)!important">
+      <div class="ch-spread-img-fade"></div>
+      <div class="ch-spread-quote">
+        <p>"Dawn treks to viewpoints where the Virunga peaks appear through the mist — a view that shifts with every hour of light."</p>
+      </div>
+    </div>
+    <div class="ch-spread-body" style="background:var(--bg)">
+      <span class="ch-spread-ghost">02</span>
+      <span class="lbl">Highland Trails</span>
+      <h3 class="ch-spread-h3">Volcano<br>Hiking</h3>
+      <span class="ch-spread-tagline">Every route matched to you. Every summit worth the climb.</span>
+      <p class="ch-spread-desc">Guided hikes from easy garden walks to demanding volcanic summit trails. Your guide matches the route to your fitness and to the weather on the day, and viewpoints at first light are a highlight.</p>
+      <div class="ch-highlights">
+        <span class="ch-hl">Dawn treks & morning departures</span>
+        <span class="ch-hl">Easy to challenging, for all levels</span>
+        <span class="ch-hl">Trail snacks & water included</span>
+      </div>
+      <ul class="ch-tags" aria-label="Availability"><li class="ch-tag">Paid</li><li class="ch-tag ch-tag--req">On request</li></ul>
+      <div class="ch-xref" data-xref="volcano-hiking"></div>
+      <div class="ch-spread-footer">
+        <div class="ch-price-block">
+          <span class="ch-price-from">Starting from</span>
+          <span class="ch-price">$55</span>
+          <span class="ch-price-note">2–7 hour guided trek</span>
+        </div>
+        <div class="ch-spread-ctas">
+          <button type="button" class="ch-btn-add" onclick="addExp('volcano-hiking')"><span>Add to my plan</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards below are rendered from js/experiences-data.js -->
+  <div id="cat-beyond"></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     GROUP EXPERIENCES — Musanze Nature Walk
+════════════════════════════════════════════════════════ -->
+<div class="ch-group">
+  <div class="ch-group-inner">
+    <div class="ch-group-header rv">
+      <span class="lbl">Shared Discoveries</span>
+      <h2 class="ch-group-h2">Group Experiences</h2>
+    </div>
+    <div class="ch-group-panel rv">
+      <div class="ch-group-img">
+        <img src="images/experiences/o-nature.webp" alt="Musanze Nature Walk" loading="lazy">
+        <div class="ch-group-img-fade"></div>
+      </div>
+      <div class="ch-group-body">
+        <span class="ch-group-ghost">✦</span>
+        <span class="lbl">Group · Nature</span>
+        <h3 class="ch-group-h3">Musanze<br>Nature Walk</h3>
+        <span class="ch-group-tagline">The landscape as a shared discovery.</span>
+        <p class="ch-group-desc">A guided walk through the natural environments around Musanze, with volcanic soil underfoot and the volcanoes overhead. A good fit for groups who want to explore together.</p>
+        <div class="ch-group-highlights">
+          <span class="ch-group-hl">Expert local guide throughout</span>
+          <span class="ch-group-hl">Suitable for all fitness levels</span>
+          <span class="ch-group-hl">Private group bookings available</span>
+          <span class="ch-group-hl">Duration 2–3 hours, morning departure</span>
+        </div>
+        <ul class="ch-tags" aria-label="Availability"><li class="ch-tag">Paid</li><li class="ch-tag ch-tag--req">On request</li></ul>
+        <div class="ch-group-footer">
+          <div class="ch-price-block">
+            <span class="ch-price-from">Starting from</span>
+            <span class="ch-price">$25</span>
+            <span class="ch-price-note">Per person · Group rates available</span>
+          </div>
+          <div class="ch-spread-ctas">
+            <button type="button" class="ch-btn-add" onclick="addExp('musanze-nature-walk')"><span>Add to my plan</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     CHAPTER 05 — JOURNEY BUILDER
+════════════════════════════════════════════════════════ -->
+<section class="ch-builder" id="ch-builder">
+  <div class="ch-builder-ghost">Build</div>
+  <div class="ch-builder-inner">
+    <div class="ch-builder-header rv">
+      <span class="lbl">Your plan</span>
+      <h2 class="ch-builder-h2">Plan Your Experiences</h2>
+      <p class="ch-builder-sub">Tap anything you like, here or in the list above. We turn your choices into a WhatsApp message for the Grotta team, who confirm details, final prices and availability. You press Send.</p>
+    </div>
+
+    <div class="ch-builder-grid rv">
+      <!-- Experience selector -->
+      <div class="ch-selector">
+        <span class="ch-selector-label" id="ch-selector-label">Select Experiences</span>
+
+        <div id="ch-selector-list"></div>
+      </div>
+
+      <!-- Summary -->
+      <div class="ch-summary">
+        <span class="ch-summary-label">My plan</span>
+        <div class="ch-summary-empty" id="ch-summary-empty">
+          <span>Nothing yet. Choose from the list, or tap “Add to my plan” on any experience.</span>
+        </div>
+        <div class="ch-summary-list" id="ch-summary-list" style="display:none"></div>
+        <div class="ch-summary-total" id="ch-summary-total" style="display:none">
+          <span class="ch-summary-total-label">Indicative total (published prices)</span>
+          <span class="ch-summary-total-num" id="ch-total-num">$0</span>
+        </div>
+        <p class="ch-summary-note" id="ch-summary-note" style="display:none">Indicative only. Included experiences are free for in-house guests. “On request” items are not counted. Permits, transport and the per-person or per-group basis are confirmed by our team.</p>
+      </div>
+
+      <!-- Inquiry form -->
+      <div class="ch-inquiry">
+        <span class="ch-inquiry-label">Submit Your Inquiry</span>
+        <div id="ch-form-wrap">
+          <div class="ch-field">
+            <label for="ch-name">Full Name</label>
+            <input type="text" id="ch-name" placeholder="Your name" required autocomplete="name">
+          </div>
+          <div class="ch-field">
+            <label for="ch-dates">Preferred Dates</label>
+            <input type="text" id="ch-dates" placeholder="Month / Year or specific dates">
+          </div>
+          <div class="ch-field-row">
+            <div class="ch-field">
+              <label for="ch-adults">Adults <span class="ch-opt">(optional)</span></label>
+              <input type="number" id="ch-adults" min="1" max="30" inputmode="numeric" placeholder="2">
+            </div>
+            <div class="ch-field">
+              <label for="ch-children">Children <span class="ch-opt">(optional)</span></label>
+              <input type="number" id="ch-children" min="0" max="30" inputmode="numeric" placeholder="0">
+            </div>
+          </div>
+          <div class="ch-field">
+            <label for="ch-notes">Additional Notes</label>
+            <textarea id="ch-notes" placeholder="Tell us about the kind of journey you're imagining..."></textarea>
+          </div>
+          <p class="ch-form-error" id="ch-form-error" role="alert" hidden></p>
+          <button type="button" class="ch-submit" onclick="submitBuild(this)"><span>Review my message →</span></button>
+          <p class="ch-form-note">You review your message first. It then opens in WhatsApp, and you press Send there to submit it. Every detail above is optional.</p>
+        </div>
+        <div class="ch-confirm" id="ch-confirm" aria-live="polite"></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CHAPTER 06 — FEATURED JOURNEYS
+════════════════════════════════════════════════════════ -->
+<section class="ch-journeys" id="ch-journeys">
+  <div class="ch-journeys-header rv">
+    <div>
+      <span class="lbl" style="margin-bottom:1rem">Curated Packages</span>
+      <h2 class="ch-journeys-h2">Featured<br>Journeys</h2>
+    </div>
+    <p class="ch-journeys-intro">Six curated multi-night stays, each built around a pace and a way of experiencing Northern Rwanda. Prices are nightly rates. The experiences above are requested individually; a journey brings a selection of them together with your room. Ask the Grotta team to confirm exactly what each journey includes, or let us compose something of your own.</p>
+  </div>
+
+  <div class="ch-journeys-hint rv">
+    <span class="ch-journeys-hint-bar"></span>
+    <span>Scroll to explore</span>
+  </div>
+
+  <div class="ch-journeys-scroll">
+    <div class="ch-journeys-track">
+
+      <div class="ch-journey-card" id="journey-wellness-escape">
+        <div class="ch-journey-img">
+          <img src="images/experiences/o-av7i4026.webp" alt="Wellness" loading="lazy">
+          <span class="ch-journey-badge">2–4 Nights</span>
+        </div>
+        <div class="ch-journey-body">
+          <span class="lbl">At Grotta Resort</span>
+          <div class="ch-journey-name">The Wellness Escape</div>
+          <p class="ch-journey-desc">Sauna at dawn. Pool in the morning stillness. Yoga in the mist. Slow meals designed around nourishment. A recalibration disguised as a holiday.</p>
+          <div class="ch-journey-includes">
+            <span class="ch-journey-inc">Infra-red sauna + outdoor jacuzzi</span>
+            <span class="ch-journey-inc">Guided yoga & meditation</span>
+            <span class="ch-journey-inc">King or Deluxe Room</span>
+          </div>
+          <div class="ch-journey-footer">
+            <div class="ch-journey-price">From $210<small>per night</small></div>
+            <button type="button" class="ch-btn-add" onclick="inquireJourney('wellness-escape')"><span>Ask about this journey</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-journey-card" id="journey-wildlife-explorer">
+        <div class="ch-journey-img">
+          <img src="images/experiences/o-av7i3495.webp" alt="Wildlife" loading="lazy">
+          <span class="ch-journey-badge">3–5 Nights</span>
+        </div>
+        <div class="ch-journey-body">
+          <span class="lbl">Beyond Grotta Resort</span>
+          <div class="ch-journey-name">The Wildlife Explorer</div>
+          <p class="ch-journey-desc">Gorilla trekking at dawn. Golden monkey encounters. Cave exploration. E-bike trails. Recovery at Grotta Resort each evening.</p>
+          <div class="ch-journey-includes">
+            <span class="ch-journey-inc">Gorilla trek + permit assistance</span>
+            <span class="ch-journey-inc">Cave exploration + E-bike</span>
+            <span class="ch-journey-inc">Deluxe or Executive Room</span>
+          </div>
+          <div style="font-family:var(--sans);font-size:.62rem;line-height:1.6;color:rgba(201,165,82,.8);border-left:2px solid rgba(201,165,82,.4);padding-left:.7rem;margin-bottom:1.2rem">Gorilla trekking permit is not included. Grotta Resort can assist with the permit process, subject to availability.</div>
+          <div class="ch-journey-footer">
+            <div class="ch-journey-price">From $325<small>per night</small></div>
+            <button type="button" class="ch-btn-add" onclick="inquireJourney('wildlife-explorer')"><span>Ask about this journey</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-journey-card" id="journey-romance-journey">
+        <div class="ch-journey-img">
+          <img src="images/experiences/o-av7i5551.webp" alt="Romance" loading="lazy">
+          <span class="ch-journey-badge">2–4 Nights</span>
+        </div>
+        <div class="ch-journey-body">
+          <span class="lbl">For Two</span>
+          <div class="ch-journey-name">The Romance Journey</div>
+          <p class="ch-journey-desc">Private firelit evenings. Cave dinner. Jacuzzi under open sky. Sunrise on the volcano. Everything for two people to be entirely present.</p>
+          <div class="ch-journey-includes">
+            <span class="ch-journey-inc">Private cave dinner</span>
+            <span class="ch-journey-inc">Rooftop stargazing + jacuzzi</span>
+            <span class="ch-journey-inc">King Volcano or Pool View</span>
+          </div>
+          <div class="ch-journey-footer">
+            <div class="ch-journey-price">From $260<small>per couple/night</small></div>
+            <button type="button" class="ch-btn-add" onclick="inquireJourney('romance-journey')"><span>Ask about this journey</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-journey-card" id="journey-family-discovery">
+        <div class="ch-journey-img">
+          <img src="images/experiences/o-av7i3289.webp" alt="Family" loading="lazy">
+          <span class="ch-journey-badge">3–5 Nights</span>
+        </div>
+        <div class="ch-journey-body">
+          <span class="lbl">For Families</span>
+          <div class="ch-journey-name">The Family Discovery</div>
+          <p class="ch-journey-desc">Farm mornings. Garden walks. Cinema nights. Cave exploration. Something for everyone — all in one highland world.</p>
+          <div class="ch-journey-includes">
+            <span class="ch-journey-inc">Farm experience + cave exploration</span>
+            <span class="ch-journey-inc">Movie room + game room</span>
+            <span class="ch-journey-inc">Family or Deluxe Room</span>
+          </div>
+          <div class="ch-journey-footer">
+            <div class="ch-journey-price">From $176<small>per night</small></div>
+            <button type="button" class="ch-btn-add" onclick="inquireJourney('family-discovery')"><span>Ask about this journey</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-journey-card" id="journey-adventure-journey">
+        <div class="ch-journey-img">
+          <img src="images/experiences/o-av7i3580.webp" alt="Adventure" loading="lazy">
+          <span class="ch-journey-badge">3–5 Nights</span>
+        </div>
+        <div class="ch-journey-body">
+          <span class="lbl">Active</span>
+          <div class="ch-journey-name">The Adventure Journey</div>
+          <p class="ch-journey-desc">Volcano sunrise hikes. E-bike trails. Kayaking. Sunset cliffside moments. The landscape moved through, not just looked at.</p>
+          <div class="ch-journey-includes">
+            <span class="ch-journey-inc">Volcano hiking + E-bike tours</span>
+            <span class="ch-journey-inc">Kayaking + sunset trails</span>
+            <span class="ch-journey-inc">King or Deluxe Room</span>
+          </div>
+          <div class="ch-journey-footer">
+            <div class="ch-journey-price">From $176<small>per night</small></div>
+            <button type="button" class="ch-btn-add" onclick="inquireJourney('adventure-journey')"><span>Ask about this journey</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-journey-card" id="journey-ultimate-rwanda">
+        <div class="ch-journey-img">
+          <img src="images/experiences/o-av7i5729.webp" alt="Ultimate" loading="lazy">
+          <span class="ch-journey-badge">5–7 Nights</span>
+        </div>
+        <div class="ch-journey-body">
+          <span class="lbl">The Complete Experience</span>
+          <div class="ch-journey-name">The Ultimate Rwanda</div>
+          <p class="ch-journey-desc">Everything. Gorillas. Volcanoes. Culture. Wellness. Cuisine. Fire. Rwanda as a complete world, curated from your highland basecamp.</p>
+          <div class="ch-journey-includes">
+            <span class="ch-journey-inc">Gorilla trek + cultural immersion</span>
+            <span class="ch-journey-inc">Full wellness programme</span>
+            <span class="ch-journey-inc">Executive Room</span>
+          </div>
+          <div style="font-family:var(--sans);font-size:.62rem;line-height:1.6;color:rgba(201,165,82,.8);border-left:2px solid rgba(201,165,82,.4);padding-left:.7rem;margin-bottom:1.2rem">Gorilla trekking permit is not included. Grotta Resort can assist with the permit process, subject to availability.</div>
+          <div class="ch-journey-footer">
+            <div class="ch-journey-price">From $325<small>custom quote</small></div>
+            <button type="button" class="ch-btn-add" onclick="inquireJourney('ultimate-rwanda')"><span>Ask about this journey</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CHAPTER 07 — FINAL CTA
+════════════════════════════════════════════════════════ -->
+<div class="ch-final">
+  <div class="ch-final-bg" id="ch-final-bg"></div>
+  <div class="ch-final-ov"></div>
+  <div class="ch-final-bloom"></div>
+  <div class="ch-final-body rv">
+    <span class="lbl">The Invitation</span>
+    <h2 class="ch-final-h2">Begin<br>Your Journey</h2>
+    <div class="ch-final-ornament"><span class="ch-final-ornament-dot">✦</span></div>
+    <span class="ch-final-sub">Whether you seek stillness within the resort or adventure beyond its borders Grotta Resort is your gateway to experiencing Northern Rwanda in full.</span>
+    <div class="ch-final-ctas">
+      <button class="btn-g" onclick="goTo('ch-builder')"><span>Start my plan</span></button>
+    </div>
+    <p class="ch-final-mail">Questions first? <a href="https://wa.me/250796149891" target="_blank" rel="noopener noreferrer">WhatsApp +250 796 149 891</a></p>
+  </div>
+</div>
+
+<div class="ch-planbar" id="ch-planbar" hidden>
+  <span class="ch-planbar-text"><b id="ch-planbar-count">0</b> in my plan</span>
+  <a href="#ch-builder" class="ch-planbar-go" onclick="goTo('ch-builder');return false">Review my plan →</a>
+</div>
+<div id="ch-live" class="ch-sr" role="status" aria-live="polite"></div>
+
+<div id="footer-holder"></div>
+<script src="js/experiences-data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+// ── Navigation ───────────────────────────────────────────────
+const NAV_SECS = [
+  {id:'ch-worlds',  node:'cn-1', fill:null},
+  {id:'ch-at',      node:'cn-2', fill:'clf-1'},
+  {id:'ch-beyond',  node:'cn-3', fill:'clf-2'},
+  {id:'ch-builder', node:'cn-4', fill:'clf-3'},
+  {id:'ch-journeys',node:'cn-5', fill:'clf-4'},
+];
+
+function goTo(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const navH = document.getElementById('ch-nav').offsetHeight + 68;
+  window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - navH, behavior:'smooth'});
+}
+
+function updateNav(){
+  const nav = document.getElementById('ch-nav');
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+  const y = window.scrollY + nav.offsetHeight + 130;
+  let active = 0;
+  NAV_SECS.forEach((s,i) => {
+    const el = document.getElementById(s.id);
+    if(el && el.getBoundingClientRect().top + window.scrollY <= y) active = i;
+  });
+  NAV_SECS.forEach((s,i) => {
+    const node = document.getElementById(s.node);
+    if(node) node.classList.toggle('active', i === active);
+    if(s.fill) document.getElementById(s.fill).style.width = i <= active ? '100%' : '0%';
+  });
+}
+window.addEventListener('scroll', updateNav, {passive:true});
+updateNav();
+
+// ── Catalogue rendering (data source: js/experiences-data.js) ───
+const XP       = window.GROTTA_EXPERIENCES;
+const CATS     = window.GROTTA_CATEGORIES;
+const JOURNEYS = window.GROTTA_JOURNEYS;
+const XP_BY_ID = window.GROTTA_EXPERIENCE_BY_ID;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2 = n => String(n).padStart(2,'0');
+const scopeLabel = e => e.scope === 'resort' ? 'At Grotta Resort' : 'Beyond Grotta Resort';
+
+// Consistent terminology for every card and planner row
+function tagsFor(e){
+  if(e.status === 'coming-soon') return [['soon','Coming soon']];
+  const t = [];
+  if(e.inclusion === 'in-house')          t.push(['incl','Included for in-house guests']);
+  else if(e.inclusion === 'select-rooms') t.push(['incl','Included with select rooms']);
+  else if(e.inclusion === 'paid')         t.push(['','Paid']);
+  else if(e.inclusion === 'a-la-carte')   t.push(['','À la carte']);
+  if(e.booking === 'on-request')          t.push(['req','On request']);
+  if(e.booking === 'by-arrangement')      t.push(['req','Advance arrangement']);
+  if(e.conditions.some(c => /permit/i.test(c))) t.push(['note','Permit not included']);
+  return t;
+}
+const tagsHTML = e => '<ul class="ch-tags" aria-label="Availability">' +
+  tagsFor(e).map(([k,l]) => `<li class="ch-tag${k?' ch-tag--'+k:''}">${esc(l)}</li>`).join('') + '</ul>';
+
+// "Featured in" links, derived from each journey's published description
+function xrefHTML(e){
+  if(!e.journeys.length) return '';
+  return 'Featured in: ' + e.journeys.map(j =>
+    `<a href="#journey-${j}" onclick="goTo('journey-${j}');return false">${esc(JOURNEYS[j].short)}</a>`).join(', ') +
+    '. Ask the team what is included.';
+}
+
+function cardHTML(e, i){
+  const img = e.img
+    ? `<div class="ch-mini-img"><img src="${esc(e.img)}" alt="${esc(e.alt||e.name)}" loading="lazy"></div>`
+    : `<div class="ch-mini-noimg" aria-hidden="true"><span class="ch-mini-noimg-sym">${esc(e.sym||'◈')}</span></div>`;
+  const soon = e.status === 'coming-soon';
+  const action = soon
+    ? `<button type="button" class="ch-mini-add" onclick="registerInterest('${e.id}')">Register interest</button>`
+    : (e.planner ? `<button type="button" class="ch-mini-add" onclick="addExp('${e.id}')" aria-label="Add ${esc(e.name)} to my plan">Add to my plan</button>` : '');
+  const cond = e.conditions.map(c => `<p class="ch-cond">${esc(c)}</p>`).join('');
+  const x = xrefHTML(e);
+  return `<article class="ch-mini-card rv${i%3?' d'+(i%3):''}${soon?' ch-mini-card--soon':''}" id="xp-${e.id}" data-exp-id="${e.id}">
+    ${img}
+    <div class="ch-mini-body">
+      <span class="lbl">${esc(e.tag||'')}</span>
+      <h4 class="ch-mini-name">${esc(e.name)}</h4>
+      <p class="ch-mini-desc">${esc(e.description)}</p>
+      ${tagsHTML(e)}${cond}${x?`<p class="ch-xref">${x}</p>`:''}
+      <div class="ch-mini-footer">
+        <span class="ch-mini-price">${esc(e.price.display)}</span>
+        ${e.duration?`<span class="ch-mini-dur">${esc(e.duration)}</span>`:''}
+        ${action}
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderScope(scope, hostId){
+  const host = document.getElementById(hostId);
+  if(!host) return;
+  const groups = CATS.filter(c => c.scope === scope)
+    .map(c => ({c, items: XP.filter(e => e.scope === scope && e.category === c.key && e.feature === 'card')}))
+    .filter(g => g.items.length);
+  host.innerHTML = groups.map((g, gi) => {
+    const last = gi === groups.length - 1;
+    const style = [scope==='beyond' ? 'background:var(--bg)' : '', last ? 'padding-bottom:6rem' : ''].filter(Boolean).join(';');
+    return `<div class="ch-cat-section"${g.c.anchor?` id="${g.c.anchor}"`:''}${style?` style="${style}"`:''}>
+      <div class="ch-cat-header rv">
+        <div class="ch-cat-header-left">
+          <span class="lbl">${scope==='resort'?'At Grotta Resort':'Beyond Grotta Resort'}</span>
+          <h3 class="ch-cat-title">${esc(g.c.title)}</h3>
+          <span class="ch-cat-sub">${esc(g.c.sub)}</span>
+        </div>
+        <span class="ch-cat-count" aria-hidden="true">${pad2(g.items.length)}</span>
+      </div>
+      <div class="ch-mini-grid">${g.items.map(cardHTML).join('')}</div>
+    </div>`;
+  }).join('');
+}
+renderScope('resort', 'cat-resort');
+renderScope('beyond', 'cat-beyond');
+
+// Cross-references on the static editorial spreads
+document.querySelectorAll('[data-xref]').forEach(el => {
+  const e = XP_BY_ID[el.dataset.xref];
+  if(e) el.innerHTML = xrefHTML(e);
+});
+
+// Hero statistics come from the catalogue so they cannot drift
+(function(){
+  const listed = XP.filter(e => e.status === 'operating' && e.feature !== 'planner-only');
+  const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
+  set('stat-exp-count', listed.length);
+  set('stat-incl-count', listed.filter(e => e.inclusion === 'in-house').length);
+})();
+
+// ── Planner (selector rendered from the same catalogue) ─────────
+const selected = new Set();
+
+function renderSelector(){
+  const host = document.getElementById('ch-selector-list');
+  if(!host) return;
+  host.innerHTML = CATS.map(c => {
+    const items = XP.filter(e => e.planner && e.status === 'operating' && e.category === c.key);
+    if(!items.length) return '';
+    const lblId = 'sel-' + c.key;
+    return `<span class="ch-exp-cat-lbl" id="${lblId}">${c.scope==='resort'?'At Grotta Resort':'Beyond Grotta Resort'} — ${esc(c.title)}</span>
+    <div role="group" aria-labelledby="${lblId}">` + items.map(e => {
+      const extra = tagsFor(e).filter(([k]) => k==='req' || k==='note').map(([,l]) => l);
+      const meta = [scopeLabel(e), e.duration || 'Duration confirmed on inquiry'].concat(extra).join(' · ');
+      return `<div class="ch-exp-item" role="checkbox" aria-checked="false" tabindex="0" data-exp-id="${e.id}">
+        <div class="ch-exp-check" aria-hidden="true"><span class="ch-exp-check-mark">✓</span></div>
+        <div class="ch-exp-item-info"><div class="ch-exp-item-name">${esc(e.name)}</div><div class="ch-exp-item-meta">${esc(meta)}</div></div>
+        <span class="ch-exp-item-price">${esc(e.price.display)}</span>
+      </div>`;
+    }).join('') + '</div>';
+  }).join('');
+  host.querySelectorAll('.ch-exp-item').forEach(el => {
+    el.addEventListener('click', () => toggleExp(el.dataset.expId));
+    el.addEventListener('keydown', ev => {
+      if(ev.key === ' ' || ev.key === 'Enter'){ ev.preventDefault(); toggleExp(el.dataset.expId); }
+    });
+  });
+}
+renderSelector();
+
+function syncRows(){
+  document.querySelectorAll('.ch-exp-item').forEach(el => {
+    const on = selected.has(el.dataset.expId);
+    el.classList.toggle('selected', on);
+    el.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+}
+
+function toggleExp(id){
+  const e = XP_BY_ID[id];
+  if(!e || !e.planner || e.status !== 'operating'){ selected.delete(id); return; }  // coming-soon / unconfirmed / unknown can never be selected
+  if(selected.has(id)) selected.delete(id); else selected.add(id);
+  syncRows(); updateSummary();
+}
+
+// Add from a card or spread elsewhere on the page, then bring the planner into view
+function addExp(id){
+  const e = XP_BY_ID[id];
+  if(!e || !e.planner || e.status !== 'operating') return;
+  selected.add(id);
+  syncRows(); updateSummary();
+  goTo('ch-builder');
+}
+
+function prefillNote(text){
+  const n = document.getElementById('ch-notes');
+  if(!n) return;
+  if(!n.value.includes(text)) n.value = (n.value ? n.value + '\n' : '') + text;
+  goTo('ch-builder');
+}
+function inquireJourney(id){
+  const j = JOURNEYS[id];
+  prefillNote('I am interested in ' + j.name + ' (' + j.nights + ', ' + j.price + ').');
+}
+function registerInterest(id){
+  const e = XP_BY_ID[id];
+  prefillNote('Please keep me informed when ' + e.name + ' opens. I understand it is coming soon and not yet bookable.');
+}
+
+function updateSummary(){
+  const ids = Array.from(selected);
+  const empty = document.getElementById('ch-summary-empty');
+  const list  = document.getElementById('ch-summary-list');
+  const total = document.getElementById('ch-summary-total');
+  const note  = document.getElementById('ch-summary-note');
+  const totalNum = document.getElementById('ch-total-num');
+  if(!ids.length){
+    empty.style.display = 'flex'; list.style.display = 'none'; total.style.display = 'none'; note.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none'; list.style.display = 'flex'; total.style.display = 'flex'; note.style.display = 'block';
+  list.innerHTML = ids.map(id => {
+    const e = XP_BY_ID[id];
+    return `<div class="ch-summary-item"><span class="ch-summary-item-name">${esc(e.name)}</span><span class="ch-summary-item-price">${esc(e.price.display)}</span></div>`;
+  }).join('');
+  let sum = 0, open = false;
+  ids.forEach(id => {
+    const p = XP_BY_ID[id].price;
+    if(p.amount && (p.type === 'fixed' || p.type === 'from' || p.type === 'plus')){
+      sum += p.amount;
+      if(p.type !== 'fixed') open = true;
+    }
+  });
+  totalNum.textContent = sum ? '$' + sum + (open ? '+' : '') : '—';
+}
+
+// Form submit: see js/experiences.js (review step, then Continue to WhatsApp)
+
+// ── Reveal observer ───────────────────────────────────────────
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); rvObs.unobserve(e.target); } });
+}, {threshold:0.07});
+document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+// ── Parallax ─────────────────────────────────────────────────
+const heroBg    = document.getElementById('ch-hero-bg');
+const finalBg   = document.getElementById('ch-final-bg');
+const divBg     = document.getElementById('ch-divider-bg');
+const gorillaBg = document.getElementById('ch-gorilla-bg');
+const atBanner  = document.getElementById('at-banner-bg');
+const transBg   = document.getElementById('ch-divider-bg');
+
+let pxTick = false;
+window.addEventListener('scroll', () => {
+  if(pxTick) return; pxTick = true;
+  requestAnimationFrame(() => { pxTick = false; const y = window.scrollY;
+  if(heroBg) heroBg.style.transform = `translateY(${y * 0.22}px)`;
+  [finalBg, divBg, gorillaBg, atBanner].forEach(bg => {
+    if(!bg) return;
+    const el = bg.parentElement;
+    const r = el.getBoundingClientRect();
+    bg.style.transform = `translateY(${(window.innerHeight/2 - r.top - r.height/2) * .14}px)`;
+  });
+  });
+}, {passive:true});
+
+// ── Drag-to-scroll journeys ───────────────────────────────────
+const scrollEl = document.querySelector('.ch-journeys-scroll');
+if(scrollEl){
+  let isDown = false, startX, scrollLeft;
+  scrollEl.addEventListener('mousedown', e => {
+    isDown = true;
+    startX = e.pageX - scrollEl.offsetLeft;
+    scrollLeft = scrollEl.scrollLeft;
+    scrollEl.style.cursor = 'grabbing';
+  });
+  document.addEventListener('mouseup', () => {
+    isDown = false;
+    scrollEl.style.cursor = 'grab';
+  });
+  document.addEventListener('mousemove', e => {
+    if(!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - scrollEl.offsetLeft;
+    const walk = (x - startX);
+    scrollEl.scrollLeft = scrollLeft - walk;
+  });
+}
+
+</script>
+<script src="js/experiences.js"></script>
+<script src="js/concierge.js" data-endpoint="concierge/public/concierge.php"></script>
+</body>
+</html>

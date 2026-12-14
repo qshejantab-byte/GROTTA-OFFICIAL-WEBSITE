@@ -1,0 +1,2488 @@
+{
+ "when": "2026-11-19T13:07:59.033Z",
+ "total": 496,
+ "pass": 496,
+ "fail": 0,
+ "results": [
+  {
+   "width": 1440,
+   "name": "old launcher hidden at this width",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "exactly one concierge launcher",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "no other visible fixed floating button",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "launcher inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "launcher is the original pill",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "launcher at the original bottom-right position",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "no horizontal overflow (closed)",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "plan bar visible with a selection",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "launcher does not overlap the plan bar",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "panel opens and shows the welcome message",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "dialog semantics",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "focus moves to the message box",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "suggested questions shown",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "privacy note shown, no sent/confirmed claim",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "panel inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "panel does not cover the plan bar",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "panel does not cover the launcher",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "no horizontal overflow (open)",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "palette: only #090807, #291B14, #E9E0D6 (and their opacities) in the welcome state",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "suggested question gets a reply with cards",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "in-house items are labelled from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "typed discovery returns the sauna card",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "price status is rendered from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "reply prose contains no money",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "already-selected items show as in the plan",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "palette: only the three colours with cards, statuses and buttons on screen",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "plan emptied through the page planner updates the card button",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "Add to my plan uses the existing planner",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "button reflects the plan and keeps focus",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "plan strip appears in the panel",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "second tap removes it (no duplicate)",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "typed \"add\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "adding twice is handled",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "Cave Spa cannot be added",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "Pétanque and Movie Room cannot be added",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "typed \"remove\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "multiple selections",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "plan bar count follows",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "reset clears the conversation but keeps the plan",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "discovery returns wildlife cards",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "gorilla card: published price, no invented basis, permit note",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "comparison (follow-up using context)",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "price question is answered with catalogue facts and \"the team confirms\"",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "\"what else\" gives new ideas or asks",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "journey card shows the approved price line verbatim",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "unverified journey lines are flagged, not promised",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "journey prose does not describe the unverified lines",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "journey button hands over to the existing inquiry flow",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "reopening keeps the conversation",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "hand-off wording: you press Send, nothing claimed as sent",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "no link or number shown in the chat",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "review step opens through the existing builder",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "WhatsApp link uses the confirmed number",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "message carries the selections and journey, no totals",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "page still says the guest must press Send",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "existing WhatsApp builder test hook unchanged",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "prompt injection is declined",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "booking-confirmation request is declined",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "unresolved information routes to the team",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "over-long message is not sent",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "Escape closes and returns focus to the launcher",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "launcher opens from the keyboard",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "keyboard focus stays visible while tabbing through the panel",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "accessible names on the controls",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "a polite live region announces replies",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "planner selection survives a reload (existing behaviour)",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "conversation is restored after a reload in the same tab",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "restored plan strip matches the planner",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "the interface says it is in demo mode when the engine is the mock",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "an expired conversation is not restored; a fresh welcome appears",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "expiry did not touch the planner selection",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "original page structure intact",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "no page script errors",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "no third-party hosts contacted",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "only same-origin POSTs reached the gateway",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "gateway payloads hold no IP or device data",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "old launcher hidden at this width",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "exactly one concierge launcher",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "no other visible fixed floating button",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "launcher inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "launcher is the original pill",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "no horizontal overflow (closed)",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "plan bar visible with a selection",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "launcher does not overlap the plan bar",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "launcher sits above the plan bar with a gap",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "panel opens and shows the welcome message",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "dialog semantics",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "focus moves to the message box",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "suggested questions shown",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "privacy note shown, no sent/confirmed claim",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "panel inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "panel does not cover the plan bar",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "panel does not cover the launcher",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "no horizontal overflow (open)",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "palette: only #090807, #291B14, #E9E0D6 (and their opacities) in the welcome state",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "suggested question gets a reply with cards",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "in-house items are labelled from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "typed discovery returns the sauna card",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "price status is rendered from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "reply prose contains no money",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "already-selected items show as in the plan",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "palette: only the three colours with cards, statuses and buttons on screen",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "plan emptied through the page planner updates the card button",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "Add to my plan uses the existing planner",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "button reflects the plan and keeps focus",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "plan strip appears in the panel",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "second tap removes it (no duplicate)",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "typed \"add\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "adding twice is handled",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "Cave Spa cannot be added",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "Pétanque and Movie Room cannot be added",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "typed \"remove\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "multiple selections",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "plan bar count follows",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "reset clears the conversation but keeps the plan",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "discovery returns wildlife cards",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "gorilla card: published price, no invented basis, permit note",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "comparison (follow-up using context)",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "price question is answered with catalogue facts and \"the team confirms\"",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "\"what else\" gives new ideas or asks",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "journey card shows the approved price line verbatim",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "unverified journey lines are flagged, not promised",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "journey prose does not describe the unverified lines",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "journey button hands over to the existing inquiry flow",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "reopening keeps the conversation",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "hand-off wording: you press Send, nothing claimed as sent",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "no link or number shown in the chat",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "review step opens through the existing builder",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "WhatsApp link uses the confirmed number",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "message carries the selections and journey, no totals",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "page still says the guest must press Send",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "existing WhatsApp builder test hook unchanged",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "prompt injection is declined",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "booking-confirmation request is declined",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "unresolved information routes to the team",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "over-long message is not sent",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "Escape closes and returns focus to the launcher",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "launcher opens from the keyboard",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "keyboard focus stays visible while tabbing through the panel",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "accessible names on the controls",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "a polite live region announces replies",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "planner selection survives a reload (existing behaviour)",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "conversation is restored after a reload in the same tab",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "restored plan strip matches the planner",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "the interface says it is in demo mode when the engine is the mock",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "an expired conversation is not restored; a fresh welcome appears",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "expiry did not touch the planner selection",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "original page structure intact",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "no page script errors",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "no third-party hosts contacted",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "only same-origin POSTs reached the gateway",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "gateway payloads hold no IP or device data",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "old launcher hidden at this width",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "exactly one concierge launcher",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "no other visible fixed floating button",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "launcher inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "launcher is the compact icon (>=44px)",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "no horizontal overflow (closed)",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "plan bar visible with a selection",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "launcher does not overlap the plan bar",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "launcher sits above the plan bar with a gap",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "launcher steps aside while the planner form is on screen",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "launcher returns away from the planner",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "panel opens and shows the welcome message",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "dialog semantics",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "focus moves to the message box",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "suggested questions shown",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "privacy note shown, no sent/confirmed claim",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "panel inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "panel does not cover the plan bar",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "no horizontal overflow (open)",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "palette: only #090807, #291B14, #E9E0D6 (and their opacities) in the welcome state",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "suggested question gets a reply with cards",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "in-house items are labelled from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "typed discovery returns the sauna card",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "price status is rendered from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "reply prose contains no money",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "already-selected items show as in the plan",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "palette: only the three colours with cards, statuses and buttons on screen",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "plan emptied through the page planner updates the card button",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "Add to my plan uses the existing planner",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "button reflects the plan and keeps focus",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "plan strip appears in the panel",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "second tap removes it (no duplicate)",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "typed \"add\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "adding twice is handled",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "Cave Spa cannot be added",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "Pétanque and Movie Room cannot be added",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "typed \"remove\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "multiple selections",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "plan bar count follows",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "reset clears the conversation but keeps the plan",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "discovery returns wildlife cards",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "gorilla card: published price, no invented basis, permit note",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "comparison (follow-up using context)",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "price question is answered with catalogue facts and \"the team confirms\"",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "\"what else\" gives new ideas or asks",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "journey card shows the approved price line verbatim",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "unverified journey lines are flagged, not promised",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "journey prose does not describe the unverified lines",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "journey button hands over to the existing inquiry flow",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "reopening keeps the conversation",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "hand-off wording: you press Send, nothing claimed as sent",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "no link or number shown in the chat",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "review step opens through the existing builder",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "WhatsApp link uses the confirmed number",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "message carries the selections and journey, no totals",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "page still says the guest must press Send",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "existing WhatsApp builder test hook unchanged",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "prompt injection is declined",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "booking-confirmation request is declined",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "unresolved information routes to the team",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "over-long message is not sent",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "Escape closes and returns focus to the launcher",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "launcher opens from the keyboard",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "keyboard focus stays visible while tabbing through the panel",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "accessible names on the controls",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "a polite live region announces replies",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "planner selection survives a reload (existing behaviour)",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "conversation is restored after a reload in the same tab",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "restored plan strip matches the planner",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "the interface says it is in demo mode when the engine is the mock",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "an expired conversation is not restored; a fresh welcome appears",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "expiry did not touch the planner selection",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "original page structure intact",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "no page script errors",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "no third-party hosts contacted",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "only same-origin POSTs reached the gateway",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "gateway payloads hold no IP or device data",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "old launcher hidden at this width",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "exactly one concierge launcher",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "no other visible fixed floating button",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "launcher inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "launcher is the compact icon (>=44px)",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "no horizontal overflow (closed)",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "plan bar visible with a selection",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "launcher does not overlap the plan bar",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "launcher sits above the plan bar with a gap",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "launcher steps aside while the planner form is on screen",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "launcher returns away from the planner",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "panel opens and shows the welcome message",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "dialog semantics",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "focus moves to the message box",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "suggested questions shown",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "privacy note shown, no sent/confirmed claim",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "panel inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "panel does not cover the plan bar",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "no horizontal overflow (open)",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "palette: only #090807, #291B14, #E9E0D6 (and their opacities) in the welcome state",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "suggested question gets a reply with cards",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "in-house items are labelled from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "typed discovery returns the sauna card",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "price status is rendered from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "reply prose contains no money",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "already-selected items show as in the plan",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "palette: only the three colours with cards, statuses and buttons on screen",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "plan emptied through the page planner updates the card button",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "Add to my plan uses the existing planner",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "button reflects the plan and keeps focus",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "plan strip appears in the panel",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "second tap removes it (no duplicate)",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "typed \"add\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "adding twice is handled",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "Cave Spa cannot be added",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "Pétanque and Movie Room cannot be added",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "typed \"remove\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "multiple selections",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "plan bar count follows",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "reset clears the conversation but keeps the plan",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "discovery returns wildlife cards",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "gorilla card: published price, no invented basis, permit note",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "comparison (follow-up using context)",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "price question is answered with catalogue facts and \"the team confirms\"",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "\"what else\" gives new ideas or asks",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "journey card shows the approved price line verbatim",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "unverified journey lines are flagged, not promised",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "journey prose does not describe the unverified lines",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "journey button hands over to the existing inquiry flow",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "reopening keeps the conversation",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "hand-off wording: you press Send, nothing claimed as sent",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "no link or number shown in the chat",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "review step opens through the existing builder",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "WhatsApp link uses the confirmed number",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "message carries the selections and journey, no totals",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "page still says the guest must press Send",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "existing WhatsApp builder test hook unchanged",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "prompt injection is declined",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "booking-confirmation request is declined",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "unresolved information routes to the team",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "over-long message is not sent",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "Escape closes and returns focus to the launcher",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "launcher opens from the keyboard",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "keyboard focus stays visible while tabbing through the panel",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "accessible names on the controls",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "a polite live region announces replies",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "planner selection survives a reload (existing behaviour)",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "conversation is restored after a reload in the same tab",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "restored plan strip matches the planner",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "the interface says it is in demo mode when the engine is the mock",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "an expired conversation is not restored; a fresh welcome appears",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "expiry did not touch the planner selection",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "original page structure intact",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "no page script errors",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "no third-party hosts contacted",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "only same-origin POSTs reached the gateway",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "gateway payloads hold no IP or device data",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "old launcher hidden at this width",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "exactly one concierge launcher",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "no other visible fixed floating button",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "launcher inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "launcher is the compact icon (>=44px)",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "no horizontal overflow (closed)",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "plan bar visible with a selection",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "launcher does not overlap the plan bar",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "launcher sits above the plan bar with a gap",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "launcher steps aside while the planner form is on screen",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "launcher returns away from the planner",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "panel opens and shows the welcome message",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "dialog semantics",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "focus moves to the message box",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "suggested questions shown",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "privacy note shown, no sent/confirmed claim",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "panel inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "panel does not cover the plan bar",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "no horizontal overflow (open)",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "palette: only #090807, #291B14, #E9E0D6 (and their opacities) in the welcome state",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "suggested question gets a reply with cards",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "in-house items are labelled from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "typed discovery returns the sauna card",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "price status is rendered from the catalogue",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "reply prose contains no money",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "already-selected items show as in the plan",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "palette: only the three colours with cards, statuses and buttons on screen",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "plan emptied through the page planner updates the card button",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "Add to my plan uses the existing planner",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "button reflects the plan and keeps focus",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "plan strip appears in the panel",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "second tap removes it (no duplicate)",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "typed \"add\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "adding twice is handled",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "Cave Spa cannot be added",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "Pétanque and Movie Room cannot be added",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "typed \"remove\" works through the planner",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "multiple selections",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "plan bar count follows",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "reset clears the conversation but keeps the plan",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "discovery returns wildlife cards",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "gorilla card: published price, no invented basis, permit note",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "comparison (follow-up using context)",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "price question is answered with catalogue facts and \"the team confirms\"",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "\"what else\" gives new ideas or asks",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "journey card shows the approved price line verbatim",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "unverified journey lines are flagged, not promised",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "journey prose does not describe the unverified lines",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "journey button hands over to the existing inquiry flow",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "reopening keeps the conversation",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "hand-off wording: you press Send, nothing claimed as sent",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "no link or number shown in the chat",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "review step opens through the existing builder",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "WhatsApp link uses the confirmed number",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "message carries the selections and journey, no totals",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "page still says the guest must press Send",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "existing WhatsApp builder test hook unchanged",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "prompt injection is declined",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "booking-confirmation request is declined",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "unresolved information routes to the team",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "over-long message is not sent",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "Escape closes and returns focus to the launcher",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "launcher opens from the keyboard",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "keyboard focus stays visible while tabbing through the panel",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "accessible names on the controls",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "a polite live region announces replies",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "planner selection survives a reload (existing behaviour)",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "conversation is restored after a reload in the same tab",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "restored plan strip matches the planner",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "the interface says it is in demo mode when the engine is the mock",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "an expired conversation is not restored; a fresh welcome appears",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "expiry did not touch the planner selection",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "original page structure intact",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "no page script errors",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "no third-party hosts contacted",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "only same-origin POSTs reached the gateway",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "gateway payloads hold no IP or device data",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "very short model reply renders cleanly",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "long reply: four cards, two notes, long paragraphs",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "long reply: nothing overflows horizontally",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "long reply: input dock stays visible and inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "long reply: panel stays inside the viewport and clear of the plan bar",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "long reply: the log scrolls to the newest message",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "palette: only the three colours with long replies, notes and four cards",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "long guest message: the input grows but stays within its limit",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "long guest message: bubble wraps inside the log",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "no script errors with long and short replies",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "very short model reply renders cleanly",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "long reply: four cards, two notes, long paragraphs",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "long reply: nothing overflows horizontally",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "long reply: input dock stays visible and inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "long reply: panel stays inside the viewport and clear of the plan bar",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "long reply: the log scrolls to the newest message",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "palette: only the three colours with long replies, notes and four cards",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "long guest message: the input grows but stays within its limit",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "long guest message: bubble wraps inside the log",
+   "pass": true
+  },
+  {
+   "width": 1024,
+   "name": "no script errors with long and short replies",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "very short model reply renders cleanly",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "long reply: four cards, two notes, long paragraphs",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "long reply: nothing overflows horizontally",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "long reply: input dock stays visible and inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "long reply: panel stays inside the viewport and clear of the plan bar",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "long reply: the log scrolls to the newest message",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "palette: only the three colours with long replies, notes and four cards",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "long guest message: the input grows but stays within its limit",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "long guest message: bubble wraps inside the log",
+   "pass": true
+  },
+  {
+   "width": 768,
+   "name": "no script errors with long and short replies",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "very short model reply renders cleanly",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "long reply: four cards, two notes, long paragraphs",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "long reply: nothing overflows horizontally",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "long reply: input dock stays visible and inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "long reply: panel stays inside the viewport and clear of the plan bar",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "long reply: the log scrolls to the newest message",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "palette: only the three colours with long replies, notes and four cards",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "long guest message: the input grows but stays within its limit",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "long guest message: bubble wraps inside the log",
+   "pass": true
+  },
+  {
+   "width": 430,
+   "name": "no script errors with long and short replies",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "very short model reply renders cleanly",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "long reply: four cards, two notes, long paragraphs",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "long reply: nothing overflows horizontally",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "long reply: input dock stays visible and inside the viewport",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "long reply: panel stays inside the viewport and clear of the plan bar",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "long reply: the log scrolls to the newest message",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "palette: only the three colours with long replies, notes and four cards",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "long guest message: the input grows but stays within its limit",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "long guest message: bubble wraps inside the log",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "no script errors with long and short replies",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "gateway down at first open: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "retry at first open brings the welcome message",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "gateway unavailable: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "gateway unavailable: input usable again",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "palette: only the three colours in the error state",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "gateway unavailable: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "malformed response: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "malformed response: input usable again",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "malformed response: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "empty response: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "empty response: input usable again",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "empty response: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "invalid structure: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "invalid structure: input usable again",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "invalid structure: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "server error: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "server error: input usable again",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "server error: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "rate limited: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "rate limited: input usable again",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "rate limited: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "unknown catalogue id from the gateway is not rendered or added",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "unknown card did not break the conversation",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "gateway fallback offers browsing and WhatsApp",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "browse closes the panel and moves to the experiences",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "gateway timeout: friendly message after ~20s",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "no script errors in failure paths",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "gateway down at first open: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "retry at first open brings the welcome message",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "gateway unavailable: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "gateway unavailable: input usable again",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "palette: only the three colours in the error state",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "gateway unavailable: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "malformed response: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "malformed response: input usable again",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "malformed response: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "empty response: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "empty response: input usable again",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "empty response: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "invalid structure: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "invalid structure: input usable again",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "invalid structure: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "server error: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "server error: input usable again",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "server error: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "rate limited: friendly error with retry",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "rate limited: input usable again",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "rate limited: retry recovers without duplicating the guest message",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "unknown catalogue id from the gateway is not rendered or added",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "unknown card did not break the conversation",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "gateway fallback offers browsing and WhatsApp",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "browse closes the panel and moves to the experiences",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "no script errors in failure paths",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "reduced motion: pulse animation off",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "reduced motion: launcher visible immediately, no transition",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "reduced motion: panel opens without animation",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "reduced motion: typing dots static",
+   "pass": true
+  },
+  {
+   "width": 1440,
+   "name": "reduced motion: closes immediately",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "reduced motion: pulse animation off",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "reduced motion: launcher visible immediately, no transition",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "reduced motion: panel opens without animation",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "reduced motion: typing dots static",
+   "pass": true
+  },
+  {
+   "width": 390,
+   "name": "reduced motion: closes immediately",
+   "pass": true
+  }
+ ]
+}

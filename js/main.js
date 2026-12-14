@@ -2,54 +2,7 @@
 // GROTTA — Shared JS
 // ============================================================
 
-// ---- Room Inventory (localStorage persistent) ----
-const ROOM_DEFAULTS = {
-  standard:    { name: 'Standard Room',       price: 120000, total: 10 },
-  king:        { name: 'King Room',            price: 175000, total: 10 },
-  king_view:   { name: 'King Room with View',  price: 185000, total: 10 },
-  deluxe:      { name: 'Deluxe Room',          price: 250000, total: 10 },
-  executive:   { name: 'Executive Room',       price: 350000, total: 10 },
-};
-
-function getRooms() {
-  try {
-    const stored = localStorage.getItem('grotta_rooms');
-    return stored ? JSON.parse(stored) : JSON.parse(JSON.stringify(ROOM_DEFAULTS));
-  } catch { return JSON.parse(JSON.stringify(ROOM_DEFAULTS)); }
-}
-
-function saveRooms(rooms) {
-  try { localStorage.setItem('grotta_rooms', JSON.stringify(rooms)); } catch {}
-}
-
-function getAvailable(roomKey) {
-  const rooms = getRooms();
-  const r = rooms[roomKey];
-  if (!r) return 0;
-  return r.booked ? r.total - r.booked : r.total;
-}
-
-function bookRoom(roomKey, qty) {
-  const rooms = getRooms();
-  if (!rooms[roomKey]) return false;
-  const avail = rooms[roomKey].total - (rooms[roomKey].booked || 0);
-  if (avail < qty) return false;
-  rooms[roomKey].booked = (rooms[roomKey].booked || 0) + qty;
-  saveRooms(rooms);
-  return true;
-}
-
-window.GrottaRooms = { getRooms, getAvailable, bookRoom, ROOM_DEFAULTS };
-
-// ---- Availability Badge Helper ----
-function availBadgeHTML(roomKey) {
-  const avail = getAvailable(roomKey);
-  if (avail === 0) return `<span class="availability-badge sold-out"><span class="avail-dot"></span>Fully Booked</span>`;
-  if (avail <= 2) return `<span class="availability-badge low"><span class="avail-dot"></span>Only ${avail} left!</span>`;
-  return `<span class="availability-badge"><span class="avail-dot"></span>${avail} rooms available</span>`;
-}
-
-window.availBadgeHTML = availBadgeHTML;
+// Room availability and prices come only from IPMS247, through booking.html and the booking API.
 
 // ---- Navbar ----
 document.addEventListener('DOMContentLoaded', () => {
@@ -130,9 +83,4 @@ document.addEventListener('DOMContentLoaded', () => {
     // already an anchor, fine
   });
 
-  // Refresh availability badges on stay page
-  document.querySelectorAll('[data-room-key]').forEach(el => {
-    const key = el.dataset.roomKey;
-    el.innerHTML = availBadgeHTML(key);
-  });
 });

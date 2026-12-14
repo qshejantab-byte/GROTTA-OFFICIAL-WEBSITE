@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grotta Cave Experience</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:    #080805;
+  --bg2:   #0e0c09;
+  --gold:  #c9a552;
+  --cream: #e8e0d0;
+  --muted: rgba(232,224,208,.5);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'Jost', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════
+   HERO
+══════════════════════ */
+.page-hero {
+  position: relative;
+  width: 100%; height: 80vh; min-height: 540px;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center 30%;
+}
+.page-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(8,8,5,.1) 0%, rgba(8,8,5,.1) 40%,
+    rgba(8,8,5,.85) 72%, rgba(8,8,5,1) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 6vw 4.5rem;
+  max-width: 680px;
+}
+.hero-label {
+  display: inline-block;
+  font-size: .6rem; font-weight: 500;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.hero-content h1 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300; line-height: 1.05;
+  color: var(--cream); margin-bottom: 1rem;
+}
+.hero-content p {
+  font-size: 1rem; font-weight: 300;
+  line-height: 1.75; color: var(--muted);
+  max-width: 460px;
+}
+
+/* ══════════════════════
+   CAVE JOURNEY SECTION
+══════════════════════ */
+.cave-journey {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.cave-journey::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+  opacity: .6;
+}
+
+.depth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4,3,2,0);
+  pointer-events: none;
+  z-index: 99;
+  transition: background .4s ease;
+}
+
+.journey-intro {
+  text-align: center;
+  padding: 6rem 2rem 5rem;
+  max-width: 640px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.journey-intro .hero-label {
+  margin-bottom: 1.2rem;
+  display: block;
+}
+.journey-intro h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  margin-bottom: 1.4rem;
+}
+.journey-intro > p {
+  font-size: .92rem;
+  color: var(--muted);
+  line-height: 2;
+  font-style: italic;
+}
+
+.descent-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(201,165,82,.4), transparent);
+  margin: 0 auto;
+}
+
+/* ── Zone blocks ── */
+.cj-zone {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .9s cubic-bezier(0.25,0.46,0.45,0.94),
+              transform .9s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.cj-zone.visible { opacity: 1; transform: translateY(0); }
+
+.cj-zone-a {
+  background: linear-gradient(to bottom, #0f0e0a 0%, #0a0906 50%, #060504 100%);
+}
+.cj-zone-b {
+  background: linear-gradient(to bottom, #060504 0%, #0a0804 50%, #070603 100%);
+}
+.cj-zone-c {
+  background: #030302;
+}
+
+.cj-bg-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: .18;
+  transition: opacity .6s ease;
+}
+.cj-zone-a .cj-bg-img { opacity: .22; }
+.cj-zone-b .cj-bg-img { opacity: .14; }
+.cj-zone-c .cj-bg-img { opacity: .07; }
+.cj-zone:hover .cj-bg-img { opacity: .28; }
+.cj-zone-c:hover .cj-bg-img { opacity: .12; }
+
+.cj-fog {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 80%,
+    rgba(30,25,15,.6) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  animation: fog-drift 8s ease-in-out infinite alternate;
+}
+@keyframes fog-drift {
+  from { transform: translateY(0) scaleX(1); opacity: .7; }
+  to   { transform: translateY(-10px) scaleX(1.04); opacity: 1; }
+}
+
+.cj-content {
+  position: relative;
+  z-index: 5;
+  padding: 6rem clamp(2rem, 5vw, 5rem);
+  max-width: 720px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cj-depth {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1.4rem;
+}
+.cj-depth-line {
+  width: 2rem; height: 1px;
+  background: rgba(201,165,82,.4);
+}
+.cj-depth-text {
+  font-family: var(--sans);
+  font-size: .56rem;
+  font-weight: 500;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: rgba(201,165,82,.5);
+}
+
+.cj-zone-label {
+  font-family: var(--sans);
+  font-size: .58rem;
+  font-weight: 400;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: rgba(201,165,82,.4);
+  margin-bottom: .6rem;
+  display: block;
+}
+
+.cj-content h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin-bottom: 1.3rem;
+}
+.cj-zone-c .cj-content h2 {
+  color: rgba(232,224,208,.55);
+}
+
+.cj-rule {
+  width: 2.5rem; height: 1px;
+  background: rgba(201,165,82,.3);
+  margin-bottom: 1.4rem;
+}
+
+.cj-content > p {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.95;
+  margin-bottom: 1rem;
+}
+.cj-zone-c .cj-content > p {
+  color: rgba(232,224,208,.3);
+}
+
+.cj-uses {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.cj-uses li {
+  font-family: var(--sans);
+  font-size: .76rem;
+  font-weight: 300;
+  color: rgba(201,165,82,.45);
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  letter-spacing: .04em;
+}
+.cj-uses li::before {
+  content: '';
+  width: .5rem; height: 1px;
+  background: rgba(201,165,82,.3);
+  flex-shrink: 0;
+}
+
+.cj-zone-a .cj-content { margin-left: 0; }
+.cj-zone-b .cj-content { margin: 0 auto; }
+.cj-zone-c .cj-content { margin-left: 0; }
+
+.cj-soon {
+  display: inline-block;
+  margin-top: 1.2rem;
+  font-family: var(--sans);
+  font-size: .56rem;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(201,165,82,.3);
+  border: 1px solid rgba(201,165,82,.15);
+  padding: .35rem 1rem;
+}
+
+.zone-connector {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(201,165,82,.25), transparent);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ══════════════════════
+   CAVES EXPERIENCES SECTION
+══════════════════════ */
+.caves-section {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.caves-section-header {
+  text-align: center;
+  padding: 5rem 2rem 4rem;
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(201,165,82,.08);
+}
+.caves-section-header .hero-label {
+  display: block;
+  margin-bottom: .9rem;
+}
+.caves-section-header h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: -.01em;
+}
+
+.centre-line {
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(201,165,82,.15);
+  transform: translateX(-50%);
+  z-index: 1;
+  display: none;
+}
+
+.cave-row {
+  position: relative;
+  min-height: 520px;
+  border-bottom: 1px solid rgba(201,165,82,.07);
+}
+.cave-row:last-child { border-bottom: none; }
+
+.cave-img-panel {
+  position: absolute;
+  top: 1.5rem; bottom: 1.5rem;
+  width: 55%;
+  overflow: hidden;
+  z-index: 2;
+}
+.cave-row.left  .cave-img-panel { left: 0; }
+.cave-row.right .cave-img-panel { right: 0; }
+
+.cave-img-panel img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  transition: transform 1.2s ease;
+}
+.cave-row:hover .cave-img-panel img { transform: scale(1.04); }
+
+.depth-badge {
+  position: absolute;
+  top: 1.1rem; right: 1.1rem;
+  background: rgba(8,8,5,.65);
+  backdrop-filter: blur(8px);
+  padding: .35rem .85rem;
+  font-size: .58rem; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold);
+}
+
+.cave-dot {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 18px rgba(201,165,82,.6);
+  z-index: 10;
+  display: none;
+}
+
+.cave-text-panel {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 45%;
+  display: flex;
+  align-items: flex-start;
+  z-index: 3;
+}
+.cave-row.left  .cave-text-panel { left: 55%; }
+.cave-row.right .cave-text-panel { right: 55%; }
+
+.cave-text-inner {
+  padding: clamp(3.5rem, 9vw, 7rem) 3.5rem 3rem;
+  max-width: 420px;
+  width: 100%;
+}
+.cave-row.right .cave-text-inner {
+  padding-left: 2.5rem;
+  padding-right: 3.5rem;
+}
+
+.cave-location-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: var(--sans);
+  font-size: .54rem;
+  font-weight: 400;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(201,165,82,.4);
+  margin-bottom: 1rem;
+}
+.cave-location-tag::before {
+  content: '';
+  display: block;
+  width: .4rem; height: .4rem;
+  border-radius: 50%;
+  background: rgba(201,165,82,.35);
+  flex-shrink: 0;
+}
+
+.cave-pills {
+  display: flex; gap: .55rem;
+  margin-bottom: 1.5rem; flex-wrap: wrap;
+}
+.cave-pill {
+  font-size: .6rem; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,165,82,.25);
+  padding: .3rem .8rem;
+}
+.cave-pill.filled { background: rgba(201,165,82,.08); }
+
+.cave-text-inner h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+  font-weight: 300; line-height: 1.08;
+  color: var(--cream); margin-bottom: 1.1rem;
+}
+
+.cave-desc {
+  font-size: .95rem; font-weight: 300;
+  line-height: 1.8; color: var(--muted);
+}
+
+.cave-hover-desc {
+  max-height: 0; opacity: 0;
+  overflow: hidden;
+  transition: max-height .5s ease, opacity .4s ease, margin-top .4s ease;
+  margin-top: 0;
+  font-size: .85rem; font-weight: 300;
+  line-height: 1.75; color: rgba(232,224,208,.4);
+  border-left: 1px solid rgba(201,165,82,.25);
+  padding-left: 1rem;
+}
+.cave-row:hover .cave-hover-desc {
+  max-height: 8rem; opacity: 1; margin-top: 1.25rem;
+}
+
+.cave-cta {
+  display: inline-flex; align-items: center; gap: .6rem;
+  margin-top: 1.75rem;
+  font-size: .62rem; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: .3rem;
+  transition: gap .3s ease, color .3s ease;
+  background: transparent; border: none; cursor: pointer;
+  font-family: var(--sans);
+}
+.cave-cta::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width .35s ease;
+}
+.cave-cta:hover::after { width: 100%; }
+.cave-cta svg {
+  width: 16px; height: 16px;
+  transition: transform .3s ease;
+  flex-shrink: 0;
+}
+.cave-cta:hover { gap: 1rem; color: rgba(226,201,126,1); }
+.cave-cta:hover svg { transform: translateX(5px); }
+
+/* ── COMING SOON ── */
+.coming-soon {
+  background: var(--bg2);
+  padding: 5rem 6vw;
+  border-top: 1px solid rgba(201,165,82,.1);
+}
+.coming-soon .cs-label {
+  display: inline-block;
+  font-size: .6rem; font-weight: 500;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .9rem;
+}
+.coming-soon h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300; color: var(--cream); margin-bottom: .75rem;
+}
+.coming-soon p {
+  font-size: .95rem; font-weight: 300;
+  line-height: 1.75; color: var(--muted); max-width: 460px;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 860px) {
+  .cave-row {
+    min-height: unset;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid rgba(201,165,82,.07);
+  }
+  .cave-row:last-child { border-bottom: none; }
+  .cave-img-panel {
+    position: relative;
+    width: 100%; height: 260px;
+    top: auto; bottom: auto; left: auto; right: auto;
+  }
+  .cave-row.right .cave-img-panel { right: auto; }
+  .cave-text-panel {
+    position: relative;
+    width: 100%;
+    top: auto; bottom: auto; left: auto; right: auto;
+  }
+  .cave-row.left  .cave-text-panel { left: auto; }
+  .cave-row.right .cave-text-panel { right: auto; }
+  .cave-text-inner,
+  .cave-row.right .cave-text-inner {
+    padding: 2rem 1.5rem 2.5rem;
+    max-width: 100%;
+  }
+  .cave-dot { display: none !important; }
+  .centre-line { display: none !important; }
+  .cj-zone { min-height: auto; padding: 5rem 0; }
+  .cj-content { padding: 3rem 1.8rem; max-width: 100%; }
+  .cj-zone-a .cj-content,
+  .cj-zone-b .cj-content,
+  .cj-zone-c .cj-content { margin: 0; }
+}
+
+@media (min-width: 861px) {
+  .centre-line { display: block; }
+  .cave-dot    { display: block; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   GROTTA — GLOBAL RESPONSIVE SYSTEM
+══════════════════════════════════════════════════════════ */
+@media(min-width:1600px){
+  .hp-hero-content,.hp-section-header,
+  .hp-what-inner,.pk-intro-inner,
+  .er-hero-top,.er-featured-content,
+  .er-timeline-inner{max-width:1400px;margin-left:auto;margin-right:auto}
+}
+@media(max-width:1100px){
+  h1,h2{letter-spacing:-.02em}
+  .hp-ch-content{grid-template-columns:1fr!important;gap:2.5rem;padding:5rem 5vw}
+  .hp-ch-content.right{direction:ltr!important}
+  .hp-ch-img-wrap{height:clamp(260px,40vw,420px);transform:none!important}
+  .hp-ch-num{font-size:clamp(5rem,10vw,9rem)}
+  .hp-cave-content{max-width:100%;padding:4rem 5vw}
+  .wg-pkg-grid{grid-template-columns:1fr 1fr!important}
+  .wg-hero-h1{font-size:clamp(3rem,6vw,6rem)}
+}
+@media(max-width:900px){
+  section,.er-season,.er-atmosphere,.er-timeline,
+  .er-testimonials,.er-private,.er-featured,
+  .pk-intro,.pk-inclusions,.pk-rhythm,
+  .hp-packages,.hp-rooms,.hp-what{padding:5rem 0}
+  .hp-hero{min-height:100svh}
+  .er-hero{min-height:100svh}
+  .hp-hero-content{padding:0 5vw;margin-bottom:220px}
+  .hp-hero-content h1{font-size:clamp(2.4rem,8vw,4rem)}
+  .hp-hero-content p{font-size:clamp(.85rem,2.5vw,1rem)}
+  .booking-bar{width:96vw;flex-wrap:wrap;height:auto;bottom:0}
+  .bb-field{flex:1 1 45%;height:52px;border-right:none;border-bottom:1px solid rgba(201,165,82,.1)}
+  .bb-book{flex:1 1 100%;height:48px}
+  .hp-packages-grid{grid-template-columns:1fr}
+  .hp-rooms-grid{grid-template-columns:1fr 1fr}
+  .hp-pkg-card{min-height:320px}
+  .er-event{grid-template-columns:1fr!important;direction:ltr!important}
+  .er-event-img{height:280px}
+  .er-event-img-fade{display:none}
+  .er-event-body{padding:2rem 1.5rem}
+  .er-featured-content{grid-template-columns:1fr!important;padding:5rem 5vw;gap:3rem}
+  .er-atm-grid{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important}
+  .er-atm-item{height:220px!important}
+  .er-atm-item:nth-child(1){grid-row:auto!important;grid-column:1/-1!important;height:280px!important}
+  .er-atm-item:nth-child(5){grid-column:auto!important}
+  .pk-panel{grid-template-columns:1fr!important;direction:ltr!important}
+  .pk-panel.rev{direction:ltr!important}
+  .pk-panel-img{height:280px}
+  .pk-panel-img-fade{display:none!important}
+  .pk-panel-body{padding:2.5rem 1.8rem}
+  .pk-rhythm-grid{grid-template-columns:1fr 1fr!important}
+  .pk-booking-inner{grid-template-columns:1fr!important}
+  .pk-inc-split{grid-template-columns:1fr!important;gap:1.5rem}
+  .pk-gallery-grid{grid-template-columns:1fr 1fr!important}
+  .pk-testi-grid{grid-template-columns:1fr!important}
+  .rc-wrap,.rc-wrap.rc-reversed{flex-direction:column!important;width:96%!important}
+  .rc-img{width:100%!important;height:260px!important}
+  .rc-panel{margin:0!important;padding:2rem 1.5rem!important}
+  .rc-ctas{flex-direction:column;gap:.5rem}
+  .rc-details-btn,.rc-book{width:100%;justify-content:center;text-align:center}
+  [style*="repeat(6,1fr)"]{grid-template-columns:repeat(3,1fr)!important}
+  .wg-pkg-grid{grid-template-columns:1fr!important}
+  .wg-hero-h1{font-size:clamp(2.8rem,7vw,5rem)}
+  .wg-why-grid{grid-template-columns:1fr 1fr!important}
+  .mb-hero-h1{font-size:clamp(2.8rem,7vw,5rem)}
+  .mb-tiers-grid{grid-template-columns:1fr!important}
+  .cv-featured{grid-template-columns:1fr!important}
+  .cv-gallery-grid{grid-template-columns:1fr 1fr!important}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:600px){
+  body{overflow-x:hidden}
+  section,.er-season,.er-atmosphere,.er-timeline,
+  .er-testimonials,.er-private,.er-featured,
+  .pk-intro,.pk-inclusions,.pk-rhythm,
+  .hp-packages,.hp-rooms,.hp-what{padding:4rem 0}
+  .hp-hero-content h1{font-size:clamp(2rem,9vw,3.2rem);line-height:1.1}
+  .er-hero-h1{font-size:clamp(2.8rem,11vw,4.5rem)!important}
+  .hp-cave-h2,.er-final-h2,.er-private-h2,
+  .pk-intro-h2,.wg-hero-h1,.mb-hero-h1{font-size:clamp(2.2rem,8vw,3.5rem)!important}
+  .er-featured-h2,.er-season-h2{font-size:clamp(2rem,7vw,3rem)!important}
+  .hp-ch-title{font-size:clamp(2.2rem,8vw,3.2rem)!important}
+  .hp-hero-content{margin-bottom:300px;padding:0 5vw}
+  .hp-hero-ctas{flex-direction:column;align-items:center;width:100%}
+  .hp-btn-primary,.hp-btn-secondary{width:100%;max-width:280px;justify-content:center;text-align:center}
+  .booking-bar{width:100%;flex-direction:column;border-radius:0;bottom:0}
+  .bb-field{flex:1 1 100%;height:52px;border-right:none;border-bottom:1px solid rgba(201,165,82,.1);padding:0 1.2rem}
+  .bb-book{width:100%;height:52px;border-radius:0;font-size:.62rem}
+  .hp-ch{min-height:auto!important}
+  .hp-ch-content{padding:4rem 5vw!important;gap:2rem!important}
+  .hp-ch-img-wrap{height:240px!important}
+  .hp-ch-glow{display:none}
+  .hp-exp-header-clean{padding:5rem 5vw 3rem}
+  .hp-exp-header-clean h2{font-size:clamp(2rem,7vw,3rem)}
+  .pk-nav-panel-inner{grid-template-columns:1fr!important;padding-top:0}
+  .pk-guest-toggle{position:static;transform:none;margin:.8rem 1rem;width:auto}
+  .pk-hero-right{flex-wrap:wrap!important;border-top:1px solid rgba(201,165,82,.08);padding:1rem}
+  [style*="repeat(6,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
+  [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
+  .hp-rooms-grid{grid-template-columns:1fr!important}
+  .pk-form{padding:1.8rem 1.2rem}
+  .pk-form-row{grid-template-columns:1fr!important}
+  .mb-form{padding:1.8rem 1.2rem}
+  .er-final-ctas,.er-hero-ctas,.er-private-ctas,
+  .pk-final-ctas,.wg-final-ctas,.hp-final-ctas,
+  .er-featured-left>div,.pk-hero-ctas{flex-direction:column!important;align-items:center!important}
+  .er-btn-gold,.er-btn-outline,.pk-btn-gold,
+  .pk-btn-outline,.wg-btn-gold,.wg-btn-outline{width:100%;max-width:280px;justify-content:center}
+  .er-cal-topbar{flex-wrap:wrap;padding:.7rem .9rem .6rem}
+  .er-cal-topbar-right{width:100%;gap:.4rem;justify-content:flex-start}
+  .er-view-switcher{order:-1}
+  .er-cal-legend{display:none}
+  .er-cal-day-name{font-size:.28rem;letter-spacing:.06em}
+  .er-cal-date-num{font-size:.58rem}
+  .er-month-col{min-height:50px}
+  .er-month-event-name{font-size:.26rem}
+  .er-sv-item{grid-template-columns:68px 1px 1fr!important;gap:0 1rem!important;padding:1.2rem 0}
+  .er-sv-day{font-size:1.2rem}
+  .er-sv-desc{display:none}
+  .menu-modal{border-radius:2px 2px 0 0;border-bottom:none}
+  .menu-modal-body{padding:1.2rem 1.2rem 2rem}
+  .menu-modal-header{padding:1.2rem 1.2rem .9rem}
+  .mb-modal{max-width:100%;margin:0;border-radius:2px 2px 0 0;border-bottom:none}
+  .footer-grid{grid-template-columns:1fr!important;gap:2rem}
+  .footer-bottom{flex-direction:column;gap:.8rem;align-items:flex-start}
+  .footer-legal{flex-wrap:wrap;gap:1rem}
+  .er-season-header,.er-atm-header{grid-template-columns:1fr!important}
+  .er-tl-item{grid-template-columns:1fr!important;gap:.6rem}
+  .er-testi-grid{grid-template-columns:1fr!important}
+  .wg-why-grid{grid-template-columns:1fr!important}
+  .wg-pkg-grid{grid-template-columns:1fr!important}
+  .wg-private-types{flex-direction:column!important}
+  .wg-testi-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:480px){
+  .hp-hero-content h1{font-size:clamp(1.9rem,9vw,2.8rem)}
+  .hp-hero-content{margin-bottom:340px}
+  .er-hero-h1{font-size:clamp(2.4rem,12vw,4rem)!important}
+  .hp-ch-title{font-size:clamp(1.9rem,8vw,2.8rem)!important}
+  .hp-ch-num{font-size:clamp(4rem,16vw,7rem)!important}
+  .hp-ch-content{padding:3.5rem 4vw!important}
+  .er-atm-grid{grid-template-columns:1fr!important}
+  .er-atm-item{height:200px!important;grid-column:auto!important;grid-row:auto!important}
+  .pk-nav-panel-inner{grid-template-columns:1fr!important}
+  .pk-rhythm-grid{grid-template-columns:1fr!important}
+  .pk-gallery-grid{grid-template-columns:1fr!important}
+  .pk-gal-item{height:220px!important;grid-column:auto!important;grid-row:auto!important}
+  .er-month-tooltip{display:none}
+  .booking-bar .bb-label{display:none}
+}
+@media(max-width:380px){
+  .hp-hero-content h1{font-size:clamp(1.7rem,9vw,2.4rem)}
+  .hp-hero-content{margin-bottom:380px}
+  .er-hero-h1{font-size:clamp(2rem,11vw,3.2rem)!important}
+  .navbar{padding:0 4vw}
+  .grotta-wordmark{font-size:1.1rem!important}
+  .hp-ch-content{padding:3rem 4vw!important}
+  .er-cal-filter{font-size:.34rem;padding:.18rem .4rem}
+}
+@media(max-width:900px) and (orientation:landscape){
+  .hp-hero{min-height:100vw}
+  .er-hero{min-height:100vw}
+  .hp-hero-content{margin-bottom:160px}
+  .hp-hero-content h1{font-size:clamp(2rem,6vw,3rem)}
+}
+@media(hover:none){
+  .nav-links a,.footer-col a,.er-cal-filter,
+  .pk-guest-btn,.er-view-btn,.pk-nav-item{
+    min-height:44px;display:flex;align-items:center
+  }
+  .hp-btn-primary,.hp-btn-secondary,.er-btn-gold,
+  .er-btn-outline,.pk-btn-gold,.pk-btn-outline,
+  .wg-btn-gold{min-height:52px}
+}
+
+/* ══ CAVE MODAL ══ */
+.cv-modal-bd {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(4,3,2,.92);
+  backdrop-filter: blur(12px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .4s ease;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+}
+.cv-modal-bd.open { opacity: 1; pointer-events: all; }
+.cv-modal {
+  background: #0e0c09;
+  border: 1px solid rgba(201,165,82,.15);
+  max-width: 560px; width: 100%;
+  max-height: 92vh; overflow-y: auto;
+  transform: translateY(28px) scale(.97);
+  transition: transform .45s cubic-bezier(.25,.46,.45,.94);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,165,82,.2) transparent;
+  box-shadow: 0 40px 100px rgba(0,0,0,.7);
+}
+.cv-modal-bd.open .cv-modal { transform: translateY(0) scale(1); }
+.cv-modal::-webkit-scrollbar { width: 3px; }
+.cv-modal::-webkit-scrollbar-thumb { background: rgba(201,165,82,.2); }
+.cv-modal-top { padding: 2.8rem 3rem 0; position: relative; }
+.cv-modal-close {
+  position: absolute; top: 1.4rem; right: 1.4rem;
+  background: none; border: 1px solid rgba(201,165,82,.15);
+  cursor: pointer; font-family: var(--sans); font-size: .52rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(200,192,174,.38); padding: .38rem .85rem;
+  transition: color .3s, border-color .3s;
+}
+.cv-modal-close:hover { color: rgba(200,192,174,.8); border-color: rgba(201,165,82,.35); }
+.cv-modal-label {
+  font-family: var(--sans); font-size: .5rem; font-weight: 500;
+  letter-spacing: .36em; text-transform: uppercase;
+  color: rgba(201,165,82,.48); display: block; margin-bottom: .6rem;
+}
+.cv-modal-title {
+  font-family: var(--serif); font-size: clamp(1.8rem,3.5vw,2.4rem);
+  font-weight: 300; color: #e8e0d0; line-height: 1.08; margin-bottom: .5rem;
+}
+.cv-modal-sub { font-size: .78rem; color: rgba(200,192,174,.42); line-height: 1.85; }
+.cv-modal-divider {
+  height: 1px; margin: 2rem 3rem;
+  background: linear-gradient(to right, rgba(201,165,82,.2), transparent);
+}
+.cv-modal-form { padding: 0 3rem 3rem; }
+.cv-field { margin-bottom: 1.8rem; position: relative; }
+.cv-field::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width .4s cubic-bezier(.25,.46,.45,.94);
+}
+.cv-field:focus-within::after { width: 100%; }
+.cv-field-label {
+  font-family: var(--sans); font-size: .5rem; font-weight: 500;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: rgba(201,165,82,.48); display: block; margin-bottom: .65rem;
+}
+.cv-input {
+  width: 100%; background: transparent; border: none;
+  border-bottom: 1px solid rgba(200,192,174,.14);
+  color: #e8e0d0; font-family: var(--sans);
+  font-size: .88rem; font-weight: 300;
+  padding: .65rem 0; outline: none; caret-color: var(--gold);
+  transition: border-color .35s;
+}
+.cv-input::placeholder { color: rgba(200,192,174,.22); }
+.cv-input:focus { border-bottom-color: var(--gold); }
+.cv-textarea { min-height: 72px; resize: vertical; }
+.cv-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.cv-pill-input { display: none; }
+.cv-pill-label {
+  font-family: var(--sans); font-size: .56rem; letter-spacing: .16em;
+  text-transform: uppercase; color: rgba(200,192,174,.42);
+  border: 1px solid rgba(201,165,82,.14); padding: .38rem 1rem;
+  cursor: pointer; transition: border-color .25s, color .25s, background .25s;
+}
+.cv-pill-input:checked + .cv-pill-label {
+  border-color: var(--gold); color: var(--gold); background: rgba(201,165,82,.06);
+}
+.cv-pill-label:hover { border-color: rgba(201,165,82,.4); color: rgba(201,165,82,.8); }
+.cv-submit {
+  width: 100%; padding: 1.1rem; margin-top: .5rem;
+  font-family: var(--sans); font-size: .62rem; font-weight: 500;
+  letter-spacing: .24em; text-transform: uppercase;
+  color: #080805; background: var(--gold); border: none; cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: transform .25s, box-shadow .3s;
+}
+.cv-submit::before {
+  content: ''; position: absolute; inset: 0;
+  background: #e2c97e; transform: scaleX(0);
+  transform-origin: left; transition: transform .4s cubic-bezier(.25,.46,.45,.94); z-index: 0;
+}
+.cv-submit span { position: relative; z-index: 1; }
+.cv-submit:hover::before { transform: scaleX(1); }
+.cv-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(201,165,82,.3); }
+.cv-confirm {
+  display: none; text-align: center; padding: 3.5rem 3rem;
+}
+.cv-confirm.show { display: block; }
+.cv-confirm-icon {
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 1px solid rgba(201,165,82,.3); background: rgba(201,165,82,.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--gold); margin: 0 auto 1.8rem;
+}
+.cv-confirm h3 {
+  font-family: var(--serif); font-size: 1.8rem;
+  font-weight: 300; color: #e8e0d0; margin-bottom: .7rem;
+}
+.cv-confirm p { font-size: .82rem; color: rgba(200,192,174,.48); line-height: 2; }
+@media(max-width:600px){
+  .cv-modal-top, .cv-modal-form { padding-left: 1.8rem; padding-right: 1.8rem; }
+  .cv-modal-divider { margin-left: 1.8rem; margin-right: 1.8rem; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="depth-overlay" id="depth-overlay"></div>
+<div id="nav-holder"></div>
+
+<!-- ── HERO ── -->
+<div class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('images/AV7I2003.jpg')"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-label">Underground</span>
+    <h1>The tunnel of hope</h1>
+    <p>Formed over millennia. Hollowed by water. Now open to those who seek the quiet dark.</p>
+  </div>
+</div>
+
+<!-- ══ CAVE JOURNEY ══ -->
+<div class="cave-journey">
+
+  <div class="journey-intro fade-up">
+    <span class="hero-label">The Cave Journey</span>
+    <h2>A Descent Into<br>Silence</h2>
+    <p>"Each step into the cave is a transition — from light to shadow, from noise to silence."</p>
+  </div>
+
+  <div class="descent-line"></div>
+
+  <!-- Zone A: Entry Chamber -->
+  <div class="zone-connector"></div>
+  <div class="cj-zone cj-zone-a" id="zone-a">
+    <div class="cj-bg-img" style="background-image:url('images/AV7I2009.jpg')"></div>
+    <div class="cj-content">
+      <div class="cj-depth">
+        <div class="cj-depth-line"></div>
+        <span class="cj-depth-text">Depth: 0 — 20m</span>
+      </div>
+      <span class="cj-zone-label">Zone A</span>
+      <h2>Entry<br>Chamber</h2>
+      <div class="cj-rule"></div>
+      <p>The threshold between the outside world and the cave. Here, light begins to fade, sound softens, and the atmosphere shifts around you.</p>
+      <p>This is where the eyes adjust. Where breath slows. Where the cave begins its quiet introduction.</p>
+      <ul class="cj-uses">
+        <li>Gradual transition from daylight to cave atmosphere</li>
+        <li>Introduction to the geological formations</li>
+        <li>A moment to find your stillness before descending</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Zone B: Main Chamber -->
+  <div class="zone-connector"></div>
+  <div class="cj-zone cj-zone-b" id="zone-b">
+    <div class="cj-bg-img" style="background-image:url('images/AV7I1986.jpg')"></div>
+    <div class="cj-content">
+      <div class="cj-depth">
+        <div class="cj-depth-line"></div>
+        <span class="cj-depth-text">Depth: 20 — 80m</span>
+      </div>
+      <span class="cj-zone-label">Zone B</span>
+      <h2>Main<br>Chamber</h2>
+      <div class="cj-rule"></div>
+      <p>The heart of the cave and shared experience within ancient stone.</p>
+      <p>Candlelight finds the walls. Conversation finds a new register. The cave becomes a room.</p>
+      <ul class="cj-uses">
+        <li>Experiences may be arranged for in-house guests by request, subject to safety, availability, and management approval.</li>
+
+      </ul>
+    </div>
+  </div>
+
+  <!-- Zone C: Deep Cave -->
+  <div class="zone-connector"></div>
+  <div class="cj-zone cj-zone-c" id="zone-c">
+    <div class="cj-bg-img" style="background-image:url('images/DSC02857.JPG')"></div>
+    <div class="cj-fog"></div>
+    <div class="cj-content">
+      <div class="cj-depth">
+        <div class="cj-depth-line"></div>
+        <span class="cj-depth-text">Depth: 80 — 150m+</span>
+      </div>
+      <span class="cj-zone-label">Zone C</span>
+      <h2>Deep<br>Cave</h2>
+      <div class="cj-rule"></div>
+      <p>A deeper layer. Reserved for those who wish to go further. Details are few the experience speaks for itself.</p>
+      <p>Coming soon.</p>
+      <span class="cj-soon">Advanced Experiences — under review. Opening date to be confirmed.</span>
+    </div>
+  </div>
+
+  <div class="zone-connector"></div>
+
+</div>
+
+<!-- ══ CAVE EXPERIENCES ══ -->
+<div class="caves-section">
+  <div class="centre-line"></div>
+
+  <div class="caves-section-header fade-up">
+    <span class="hero-label">Cave Experiences</span>
+    <h2>Choose Your Depth</h2>
+  </div>
+
+  <!-- Row 1 — Scenic Cave Walk -->
+  <div class="cave-row left">
+    <div class="cave-img-panel">
+      <img src="images/scenicwalk.jpg" alt="Scenic Cave Walk">
+      <div class="depth-badge">Depth: 50M</div>
+    </div>
+    <div class="cave-dot"></div>
+    <div class="cave-text-panel">
+      <div class="cave-text-inner">
+        <span class="cave-location-tag">Entry Chamber</span>
+        <div class="cave-pills">
+          <span class="cave-pill filled">16 Minutes</span>
+          <span class="cave-pill">Easy</span>
+        </div>
+        <h2>Scenic Cave Walk</h2>
+        <p class="cave-desc">Illuminated passages. Geological wonders. Perfect for first-timers.</p>
+        <p class="cave-hover-desc">A gentle guided walk through lit passages revealing hidden geology. Even path, well-lit, rich with formations. Families welcome.</p>
+        <p style="font-family:var(--sans);font-size:.66rem;letter-spacing:.04em;color:rgba(201,165,82,.5);margin-top:1.2rem;line-height:1.7">Not currently open for guest booking.</p>
+        <span class="cave-cta" style="opacity:.45;cursor:default;pointer-events:none;">
+          Currently Unavailable
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2 — Adventure Route -->
+  <div class="cave-row right">
+    <div class="cave-img-panel">
+      <img src="images/AV7I3935.jpg" alt="Adventure Route">
+      <div class="depth-badge">Depth: 120M</div>
+    </div>
+    <div class="cave-dot"></div>
+    <div class="cave-text-panel">
+      <div class="cave-text-inner">
+        <span class="cave-location-tag">Toward the Deep Cave</span>
+        <div class="cave-pills">
+          <span class="cave-pill filled">Up to 1 Hour</span>
+          <span class="cave-pill">Moderate</span>
+        </div>
+        <h2>Adventure Route</h2>
+        <p class="cave-desc">Deeper passages. Ancient labyrinths. Expert guides.</p>
+        <p class="cave-hover-desc">Extended exploration through deeper passages. Some stooping required. Sturdy shoes recommended. Maximum 8 guests.</p>
+        <p style="font-family:var(--sans);font-size:.66rem;letter-spacing:.04em;color:rgba(201,165,82,.5);margin-top:1.2rem;line-height:1.7">Not currently open for guest booking.</p>
+        <span class="cave-cta" style="opacity:.45;cursor:default;pointer-events:none;">
+          Currently Unavailable
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3 — Cave Café -->
+  <div class="cave-row left">
+    <div class="cave-img-panel">
+      <img src="images/AV7I5521.jpg" alt="Cave Café">
+      <div class="depth-badge">Depth: Surface</div>
+    </div>
+    <div class="cave-dot"></div>
+    <div class="cave-text-panel">
+      <div class="cave-text-inner">
+        <span class="cave-location-tag">Main Chamber</span>
+        <div class="cave-pills">
+          <span class="cave-pill filled">Open Daily</span>
+          <span class="cave-pill">Casual</span>
+        </div>
+        <h2>Cave Café</h2>
+        <p class="cave-desc">Coffee among stone walls. Rare spirits. Quiet light.</p>
+        <p class="cave-hover-desc">Enjoy coffee beside natural rock formations. Hot drinks, light meals, and the cool silence of stone. Open 10AM–6PM.</p>
+        <button onclick="openCaveModal('cafe')" class="cave-cta">
+          Begin This Experience
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── COMING SOON ── -->
+<div class="coming-soon">
+  <span class="cs-label">Coming Soon</span>
+  <h2>Future Cave Spa</h2>
+  <p>A cave-side wellness experience inspired by volcanic landscapes and natural stone environments. Future wellness concept under review. Opening date to be confirmed.</p>
+</div>
+
+
+<!-- ══ CAVE INQUIRY MODAL ══ -->
+<div class="cv-modal-bd" id="cv-modal-bd" onclick="if(event.target===this)closeCaveModal()">
+  <div class="cv-modal" id="cv-modal">
+    <div class="cv-modal-top">
+      <button class="cv-modal-close" onclick="closeCaveModal()">Close ✕</button>
+      <span class="cv-modal-label">Cave Experience Inquiry</span>
+      <h2 class="cv-modal-title">Plan Your<br>Cave Visit</h2>
+      <p class="cv-modal-sub">Our team will confirm availability and details within 48 hours.</p>
+    </div>
+    <div class="cv-modal-divider"></div>
+    <div class="cv-modal-form" id="cv-form-content">
+      <div class="cv-field">
+        <label class="cv-field-label">Full Name</label>
+        <input class="cv-input" type="text" id="cv-name" placeholder="Your name">
+      </div>
+      <div class="cv-field">
+        <label class="cv-field-label">Email</label>
+        <input class="cv-input" type="email" id="cv-email" placeholder="your@email.com">
+      </div>
+      <div class="cv-field">
+        <label class="cv-field-label">Preferred Date</label>
+        <input class="cv-input" type="text" id="cv-date" placeholder="e.g. July 2025 or specific date">
+      </div>
+      <div class="cv-field">
+        <label class="cv-field-label">Cave Experience</label>
+        <div class="cv-pills">
+          <div>
+            <input type="radio" name="cv-exp" id="cv-exp-scenic" class="cv-pill-input" value="Scenic Cave Walk">
+            <label class="cv-pill-label" for="cv-exp-scenic">Scenic Cave Walk</label>
+          </div>
+          <div>
+            <input type="radio" name="cv-exp" id="cv-exp-cafe" class="cv-pill-input" value="Cave Café">
+            <label class="cv-pill-label" for="cv-exp-cafe">Cave Café</label>
+          </div>
+        </div>
+      </div>
+      <div class="cv-field">
+        <label class="cv-field-label">Additional Notes (Optional)</label>
+        <textarea class="cv-input cv-textarea" id="cv-notes" placeholder="Group size, special requirements..."></textarea>
+      </div>
+      <button class="cv-submit" onclick="submitCaveInquiry(this)"><span>Send Inquiry →</span></button>
+    </div>
+    <div class="cv-confirm" id="cv-confirm">
+      <div class="cv-confirm-icon">✦</div>
+      <h3>Inquiry Received</h3>
+      <p>Our team will reach out within 48 hours to confirm your cave experience at Grotta Resort.</p>
+    </div>
+  </div>
+</div>
+
+<div id="footer-holder"></div>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+const depthOverlay = document.getElementById('depth-overlay');
+const journeyTop   = document.querySelector('.cave-journey');
+
+function updateDepth() {
+  if (!journeyTop) return;
+  const scrollY  = window.scrollY;
+  const pageH    = document.body.scrollHeight - window.innerHeight;
+  const progress = Math.min(scrollY / pageH, 1);
+  const darkness = Math.min(progress * 0.42, 0.38);
+  depthOverlay.style.background = `rgba(4,3,2,${darkness})`;
+}
+window.addEventListener('scroll', updateDepth, { passive: true });
+updateDepth();
+
+const zoneObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      zoneObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.cj-zone').forEach(z => zoneObs.observe(z));
+
+// ── Cave Modal ───────────────────────────────────────────────
+function openCaveModal(experience) {
+  // Reset form
+  document.getElementById('cv-form-content').style.display = 'block';
+  document.getElementById('cv-confirm').classList.remove('show');
+  document.getElementById('cv-name').value = '';
+  document.getElementById('cv-email').value = '';
+  document.getElementById('cv-date').value = '';
+  document.getElementById('cv-notes').value = '';
+
+  // Pre-select the experience
+  const map = {
+    'scenic':    'cv-exp-scenic',
+    'cafe':      'cv-exp-cafe'
+  };
+  const radioId = map[experience];
+  if (radioId) {
+    const radio = document.getElementById(radioId);
+    if (radio) radio.checked = true;
+  }
+
+  document.getElementById('cv-modal').scrollTop = 0;
+  document.getElementById('cv-modal-bd').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCaveModal() {
+  document.getElementById('cv-modal-bd').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeCaveModal();
+});
+
+function submitCaveInquiry(btn) {
+  const name  = document.getElementById('cv-name').value.trim();
+  const email = document.getElementById('cv-email').value.trim();
+  if (!name || !email) {
+    btn.style.outline = '1px solid rgba(201,80,60,.5)';
+    setTimeout(() => btn.style.outline = '', 1400);
+    return;
+  }
+  const date    = document.getElementById('cv-date').value.trim();
+  const notes   = document.getElementById('cv-notes').value.trim();
+  const expEl   = document.querySelector('input[name="cv-exp"]:checked');
+  const exp     = expEl ? expEl.value : 'Not specified';
+
+  const subject = encodeURIComponent('Cave Experience Inquiry - ' + name);
+  const body = encodeURIComponent(
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n' +
+    'Preferred Date: ' + (date || 'Not specified') + '\n' +
+    'Experience: ' + exp + '\n\n' +
+    'Notes:\n' + (notes || 'None')
+  );
+
+  window.location.href = 'mailto:reservation@grottaresort.rw?subject=' + subject + '&body=' + body;
+
+  document.getElementById('cv-form-content').style.display = 'none';
+  document.getElementById('cv-confirm').classList.add('show');
+}
+
+</script>
+</body>
+</html>

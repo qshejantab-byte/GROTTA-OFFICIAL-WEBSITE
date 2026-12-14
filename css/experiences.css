@@ -1,0 +1,342 @@
+/* ==========================================================================
+   GROTTA EXPERIENCES — enhancement layer
+   Loaded AFTER the page's original inline styles. It does not replace the original design:
+   it only (1) makes the smallest text legible, (2) adds refined motion on top of the
+   original animation system, (3) adds focus states, and (4) adds reduced-motion support.
+   ========================================================================== */
+
+/* ── 1. Legibility: lift the smallest type (was .36–.52rem) without changing the look ── */
+.ch-hero-eyebrow{font-size:.68rem}
+.ch-hero-stat-l{font-size:.6rem}
+.ch-node-l{font-size:.6rem}
+.lbl{font-size:.66rem}
+.ch-price-from{font-size:.62rem}
+.ch-price-note{font-size:.78rem;color:rgba(200,192,174,.62)}
+.ch-hl{font-size:.82rem;color:rgba(200,192,174,.72)}
+.ch-mini-desc{font-size:.86rem;color:rgba(200,192,174,.64)}
+.ch-mini-dur{font-size:.62rem;color:rgba(200,192,174,.6)}
+.ch-mini-add{font-size:.64rem;min-height:44px;padding:.6rem 1.1rem;color:rgba(201,165,82,.85);border-color:rgba(201,165,82,.4)}
+.ch-btn-add,.ch-btn-req{font-size:.68rem;min-height:44px}
+.ch-journey-inc{font-size:.78rem;color:rgba(200,192,174,.7)}
+.ch-journeys-hint{font-size:.7rem}
+.ch-exp-cat-lbl{font-size:.66rem}
+.ch-exp-item{min-height:56px}
+.ch-exp-item-meta{font-size:.72rem;color:rgba(200,192,174,.6)}
+.ch-field label{font-size:.64rem;color:rgba(201,165,82,.7)}
+.ch-summary-note,.ch-form-note{font-size:.74rem;color:rgba(200,192,174,.66)}
+.ch-cond{font-size:.8rem;color:rgba(200,192,174,.7)}
+.ch-xref{font-size:.74rem;color:rgba(200,192,174,.66)}
+.ch-tag{font-size:.6rem}
+
+/* ── 2. Motion added on top of the original system ── */
+@media (prefers-reduced-motion:no-preference){
+  /* images are revealed with a soft wipe when their card enters (the original fade/rise still runs) */
+  .rv .ch-mini-img,.rv .ch-spread-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.65,0,.2,1)}
+  .rv.on .ch-mini-img,.rv.on .ch-spread-img{clip-path:inset(0 0 0 0)}
+  /* tactile button feedback */
+  .ch-btn-add:active,.ch-btn-req:active,.ch-mini-add:active,.btn-g:active,.btn-o:active,.ch-submit:active{transform:scale(.97)}
+  /* selected state pulse */
+  @keyframes xpPulse{0%{box-shadow:0 0 0 0 rgba(201,165,82,.45)}100%{box-shadow:0 0 0 12px rgba(201,165,82,0)}}
+  .ch-exp-item.selected .ch-exp-check{animation:xpPulse .8s ease-out}
+  /* summary rows slide in */
+  @keyframes xpRow{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+  .ch-summary-item{animation:xpRow .35s ease both}
+}
+
+/* ── 3. Focus visibility ── */
+.ch-node:focus-visible,.ch-exp-item:focus-visible,.ch-mini-add:focus-visible,.ch-btn-add:focus-visible,.ch-btn-req:focus-visible,
+.ch-submit:focus-visible,.btn-g:focus-visible,.btn-o:focus-visible,.ch-world-cta:focus-visible,.ch-journeys-scroll:focus-visible,
+.ch-journeys-nav button:focus-visible,.ch-summary-x:focus-visible,.ch-xref a:focus-visible,.ch-journey-links a:focus-visible,
+.ch-field input:focus-visible,.ch-field textarea:focus-visible{outline:2px solid #e2c97e;outline-offset:3px}
+
+/* ── 4. Planner summary: remove buttons + count ── */
+.ch-summary-item{display:flex;align-items:center;gap:.6rem}
+.ch-summary-item-name{flex:1}
+.ch-summary-x{flex:none;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;color:rgba(200,192,174,.6);cursor:pointer;font-size:1.2rem;line-height:1}
+.ch-summary-x:hover{color:#f0e8d5}
+.ch-summary-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:.6rem;border-radius:11px;background:var(--gold);color:#060504;font:500 .7rem var(--sans);letter-spacing:0}
+
+/* ── 5. Journeys: arrows + connected experiences ── */
+.ch-journeys-nav{display:flex;gap:.6rem;justify-content:flex-end;padding:0 5.5vw 1.2rem}
+.ch-journeys-nav button{width:48px;height:48px;display:grid;place-items:center;background:transparent;border:1px solid rgba(201,165,82,.35);color:var(--gold);cursor:pointer;font-size:1.1rem;transition:background .3s,border-color .3s}
+.ch-journeys-nav button:hover{background:rgba(201,165,82,.1);border-color:var(--gold)}
+.ch-journey-links{font-family:var(--sans);font-size:.74rem;line-height:1.7;color:rgba(200,192,174,.62);margin:-.6rem 0 1.2rem}
+.ch-journey-links a{color:var(--gold);border-bottom:1px solid rgba(201,165,82,.4)}
+
+/* ── 6. Small screens ── */
+@media (max-width:768px){
+  .ch-journeys-nav{padding:0 4vw 1rem}
+  .ch-mini-footer{gap:.8rem}
+}
+
+/* ── 7. Reduced motion: everything visible, nothing moves ── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1!important;transform:none!important}
+  .ch-hero-eyebrow,.ch-hero-h1,.ch-hero-sub,.ch-hero-ctas,.ch-hero-stats,.ch-hero-scroll,.ch-hero-line,.ch-hero-ghost,.ch-hero-body *{opacity:1!important}
+  .ch-hero-stats{transform:translateY(-55%)!important}
+  .ch-hero-bg{transform:none!important}
+}
+
+/* ── 8. Journey strip legibility ── */
+.ch-journey-badge{font-size:.64rem}
+.ch-journeys-intro{color:rgba(200,192,174,.7)}
+.ch-journey-desc{color:rgba(200,192,174,.68)}
+
+/* ── 9. Hero: let the photograph breathe a little; subtitle contrast ── */
+.ch-hero-bg{filter:brightness(.56) saturate(.82)}
+.ch-hero-sub{color:rgba(226,201,126,.78)}
+.ch-hero-eyebrow{color:rgba(201,165,82,.85)}
+
+/* ══ 10. Conversion layer ═══════════════════════════════════ */
+.ch-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.is-filtered-out{display:none!important}
+
+/* hero: never make the visitor wait for the route in */
+.ch-hero-ctas{animation-delay:.9s}
+.ch-hero-stats{animation-delay:1.1s}
+.ch-hero-scroll{animation-delay:1.3s}
+
+/* filter: answers "what is included / paid / by request" without reading */
+.ch-filter{max-width:1280px;margin:0 auto 3.2rem;padding:0 4vw;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.ch-filter-label{font:500 .66rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(201,165,82,.85);margin-right:.8rem}
+.ch-filter-btn{min-height:44px;padding:0 1.3rem;background:transparent;border:1px solid rgba(201,165,82,.3);color:rgba(232,224,208,.85);font:400 .82rem var(--sans);letter-spacing:.05em;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.ch-filter-btn:hover{border-color:var(--gold);color:#f0e8d5}
+.ch-filter-btn.is-on{background:var(--gold);color:#060504;border-color:var(--gold)}
+.ch-filter-btn:focus-visible{outline:2px solid #e2c97e;outline-offset:3px}
+.ch-filter-note{flex-basis:100%;margin-top:.5rem;font:300 .8rem/1.7 var(--sans);color:rgba(200,192,174,.66);max-width:62ch}
+.ch-world-fact{font:300 .86rem/1.6 var(--sans);color:rgba(232,224,208,.8);margin:0 0 1.1rem}
+.ch-world-fact a{color:var(--gold);border-bottom:1px solid rgba(201,165,82,.45)}
+.ch-world-fact a:hover{color:#e2c97e}
+
+/* added state on every add button */
+.ch-btn-add.is-added{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.ch-mini-add.is-added{background:var(--gold);color:#060504;border-color:var(--gold)}
+
+/* persistent route to the plan */
+.ch-planbar{position:fixed;left:50%;bottom:1.5rem;z-index:690;display:flex;align-items:center;gap:1.4rem;padding:.5rem .5rem .5rem 1.4rem;background:#0e0c09;border:1px solid rgba(201,165,82,.55);box-shadow:0 14px 40px rgba(0,0,0,.5);
+  transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:opacity .35s,transform .35s,visibility 0s .35s}
+.ch-planbar.is-on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:opacity .35s,transform .35s}
+.ch-planbar-text{font:400 .9rem var(--sans);color:#f0e8d5}
+.ch-planbar-text b{color:var(--gold);font-weight:500}
+.ch-planbar-go{display:inline-flex;align-items:center;min-height:44px;padding:0 1.4rem;background:var(--gold);color:#060504;font:500 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.ch-planbar-go:hover{background:#e2c97e}
+.ch-planbar-go:focus-visible{outline:2px solid #e2c97e;outline-offset:3px}
+
+/* planner: At / Beyond switch */
+.ch-seg{display:flex;margin:0 0 1.2rem;border:1px solid rgba(201,165,82,.3)}
+.ch-seg button{flex:1;min-height:48px;background:transparent;border:0;color:rgba(232,224,208,.8);font:500 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.ch-seg button+button{border-left:1px solid rgba(201,165,82,.3)}
+.ch-seg button.is-on{background:var(--gold);color:#060504}
+.ch-seg button:focus-visible{outline:2px solid #e2c97e;outline-offset:-4px}
+.ch-final-mail{margin-top:1.6rem;font:300 .85rem var(--sans);color:rgba(232,224,208,.7);text-align:center}
+.ch-final-mail a{color:#e2c97e;border-bottom:1px solid rgba(226,201,126,.5)}
+
+/* long category lists collapse on small screens */
+.ch-more{display:none}
+@media (max-width:768px){
+  .ch-collapsible.is-collapsed .ch-mini-card:nth-child(n+4){display:none}
+  .ch-more{display:flex;align-items:center;justify-content:center;width:calc(100% - 8vw);min-height:48px;margin:1.2rem 4vw 0;background:transparent;border:1px solid rgba(201,165,82,.4);color:var(--gold);font:500 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+  .ch-more.is-hidden{display:none}
+  .ch-spread-quote{display:none}
+  .ch-filter{margin-bottom:2.2rem}
+  .ch-filter-label{flex-basis:100%;margin:0 0 .2rem}
+  .ch-filter-btn{flex:1 1 auto;padding:0 1rem}
+  .ch-planbar{left:1rem;right:1rem;bottom:1rem;transform:translateY(24px);gap:.8rem;padding:.4rem .4rem .4rem 1rem;justify-content:space-between}
+  .ch-planbar.is-on{transform:none}
+  .ch-planbar-go{padding:0 1rem;font-size:.66rem}
+}
+
+/* ══ 11. Overview: descriptions were hover-only, so touch and keyboard users never saw them ══ */
+.ch-world-cta{font-size:.7rem;min-height:44px}
+.ch-world:focus-within .ch-world-desc{max-height:8rem;opacity:1;transform:none}
+@media (hover:none),(max-width:768px){
+  .ch-world-desc{max-height:none;opacity:1;transform:none;color:rgba(232,224,208,.72);margin-bottom:1rem}
+}
+
+/* ══ 12. Card kickers (original rule was more specific) ══ */
+.ch-mini-body .lbl{font-size:.62rem;color:rgba(201,165,82,.65)}
+
+/* ══ 13. Final refinements ══ */
+/* overview: the descriptions are essential, so they are visible for everyone (hover keeps its image/gradient effects) */
+.ch-world-desc{max-height:none;opacity:1;transform:none;color:rgba(232,224,208,.74);margin-bottom:1rem}
+/* inquiry review */
+.ch-form-error{font:400 .82rem var(--sans);color:#e6a08c;margin:0 0 .9rem}
+.ch-field input[aria-invalid="true"]{border-bottom-color:#e6a08c}
+.ch-confirm{text-align:left;align-items:stretch;justify-content:flex-start}
+.ch-review-title{font:300 1.7rem var(--serif);color:#f0e8d5;margin-bottom:.6rem}
+.ch-review-meta{font:300 .86rem var(--sans);color:rgba(232,224,208,.8);margin-bottom:1rem}
+.ch-review-h{font:500 .66rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(201,165,82,.85);margin:1rem 0 .3rem}
+.ch-review-list{list-style:none;margin:0 0 .4rem;padding:0}
+.ch-review-list li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid rgba(201,165,82,.1);font:300 .9rem var(--sans);color:#e8e0d0}
+.ch-review-list li span:last-child{font-family:var(--serif);color:var(--gold)}
+.ch-review-notes,.ch-review-empty{font:300 .86rem/1.7 var(--sans);color:rgba(232,224,208,.78);white-space:pre-wrap}
+.ch-review-note{font:300 .78rem/1.7 var(--sans);color:rgba(200,192,174,.7);margin-top:1rem}
+.ch-review-note a{color:var(--gold);border-bottom:1px solid rgba(201,165,82,.4)}
+.ch-review-actions{display:flex;flex-direction:column;gap:.6rem;margin-top:1.2rem}
+.ch-review-mail{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;text-align:center}
+.ch-review-btn{display:flex;align-items:center;justify-content:center;min-height:48px;background:transparent;border:1px solid rgba(201,165,82,.4);color:var(--gold);font:500 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.ch-review-btn:hover{background:rgba(201,165,82,.08)}
+.ch-review-btn:focus-visible,.ch-review-mail:focus-visible{outline:2px solid #e2c97e;outline-offset:3px}
+.ch-review-status{font:400 .82rem/1.6 var(--sans);color:#e2c97e;margin-top:1rem;min-height:1.2em}
+.ch-summary-x{width:44px;height:44px}
+
+/* review panel: beat the original .ch-confirm p colour so headings and notes keep their contrast */
+.ch-confirm p.ch-review-h{color:rgba(226,201,126,.95);font-size:.68rem}
+.ch-confirm p.ch-review-meta{color:rgba(232,224,208,.85);font-size:.88rem}
+.ch-confirm p.ch-review-notes,.ch-confirm p.ch-review-empty{color:rgba(232,224,208,.85);font-size:.88rem}
+.ch-confirm p.ch-review-note{color:rgba(200,192,174,.8);font-size:.8rem}
+.ch-confirm p.ch-review-status{color:#e2c97e;font-size:.85rem}
+
+/* ══ 14. Final polish ══ */
+/* The shared "Talk to Our Concierge" widget is replaced on this page by the AI concierge (css/concierge.css,
+   js/concierge.js), at every width. Scoped by loading this stylesheet only on experiences.html; shared components.js
+   / style.css are untouched and other pages are unaffected. display:none removes the old launcher and its panel
+   from layout, hit-testing and the tab order. */
+.gc-launcher,.gc-backdrop{display:none!important}
+
+/* Fonts: metric-matched fallbacks so text wraps the same before and after the web fonts arrive
+   (size-adjust measured in Chrome: Cormorant vs Georgia 87.6% / italic 78%, Jost vs Arial 92.9 / 95.4 / 99.5%). */
+@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:300 400;src:local('Georgia');size-adjust:87.6%}
+@font-face{font-family:'Cormorant Fallback';font-style:italic;font-weight:300 400;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:78%}
+@font-face{font-family:'Jost Fallback';font-style:normal;font-weight:300;src:local('Arial'),local('ArialMT');size-adjust:92.9%}
+@font-face{font-family:'Jost Fallback';font-style:normal;font-weight:400;src:local('Arial'),local('ArialMT');size-adjust:95.4%}
+@font-face{font-family:'Jost Fallback';font-style:normal;font-weight:500 600;src:local('Arial'),local('ArialMT');size-adjust:99.5%}
+:root{--serif:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;--sans:'Jost','Jost Fallback',Arial,sans-serif}
+
+/* ══ 15. Welcome · Threshold · Cave Spa (one shared cinematic language) ═══════════════════ */
+/* shared: masked word reveals */
+.wl-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .14em;margin-right:.22em}
+.wl-w>span{display:inline-block;transform:translateY(118%);transition:transform 1.5s cubic-bezier(.16,.84,.24,1)}
+.wl-w em{font-style:italic;color:#e2c97e}
+.on .wl-w>span{transform:none}
+.on .wl-w:nth-of-type(1)>span{transition-delay:.2s}.on .wl-w:nth-of-type(2)>span{transition-delay:.34s}
+.on .wl-w:nth-of-type(3)>span{transition-delay:.48s}.on .wl-w:nth-of-type(4)>span{transition-delay:.62s}
+
+/* ── Welcome ── */
+.wl{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:7rem 0 6rem}
+.wl-bg{position:absolute;inset:-12%;z-index:-4;background:url('../images/experiences/o-dsc03819.webp') center 55%/cover no-repeat;filter:brightness(.55) saturate(.9);will-change:transform;animation:wlZoom 28s ease-in-out infinite alternate}
+@keyframes wlZoom{from{scale:1}to{scale:1.09}}
+.wl-ov{position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(6,5,4,.9) 0%,rgba(6,5,4,.62) 42%,rgba(6,5,4,.12) 100%),linear-gradient(0deg,#060504 0%,transparent 20%,transparent 80%,#060504 100%)}
+.wl-glow{position:absolute;z-index:-2;width:70vw;height:70vh;left:35%;top:10%;border-radius:50%;background:radial-gradient(ellipse,rgba(214,150,70,.14) 0%,transparent 62%);animation:dglow 9s ease-in-out infinite alternate;pointer-events:none}
+.wl-mist{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 120% 30% at 30% 70%,rgba(220,200,160,.07) 0%,transparent 65%);animation:mist 22s ease-in-out infinite alternate;pointer-events:none}
+.wl-inner{width:100%;max-width:1280px;margin:0 auto;padding:0 5.5vw;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5vw;align-items:center}
+.wl-eyebrow{display:inline-flex;align-items:center;gap:.9rem;font:500 .7rem var(--sans);letter-spacing:.38em;text-transform:uppercase;color:rgba(201,165,82,.9);opacity:0;transform:translateY(10px);transition:opacity 1.1s ease .1s,transform 1.1s ease .1s}
+.wl-eyebrow::before{content:'';width:2.6rem;height:1px;background:rgba(201,165,82,.6)}
+.wl-h{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,6.6vw,6rem);line-height:1.02;letter-spacing:-.025em;color:#f0e8d5;margin:1.4rem 0 1.6rem}
+.wl-rule{height:1px;width:5rem;background:linear-gradient(to right,#c9a552,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.16,.84,.24,1) .9s;margin-bottom:1.8rem}
+.wl-lede{font:300 1.08rem/1.85 var(--sans);color:rgba(232,224,208,.82);max-width:34rem;opacity:0;transform:translateY(14px);transition:opacity 1.2s ease 1.05s,transform 1.2s ease 1.05s}
+.wl-facts{display:flex;flex-wrap:wrap;gap:.8rem 2rem;margin-top:2.2rem;opacity:0;transform:translateY(14px);transition:opacity 1.2s ease 1.3s,transform 1.2s ease 1.3s}
+.wl-fact{position:relative;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font:400 .92rem var(--sans);color:#f0e8d5;padding-bottom:2px}
+.wl-fact::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:1px;background:rgba(201,165,82,.55);transform-origin:left;transition:background .3s}
+.wl-fact b{font:300 1.7rem var(--serif);color:#e2c97e;font-weight:300}
+.wl-fact:hover{color:#fff}.wl-fact:hover::after{background:#e2c97e}
+.wl-fact--main{color:#e2c97e}
+.wl-fact:focus-visible{outline:2px solid #e2c97e;outline-offset:4px}
+.on .wl-eyebrow,.on .wl-lede,.on .wl-facts{opacity:1;transform:none}
+.on .wl-rule{transform:scaleX(1)}
+/* triptych */
+.wl-trip{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;align-items:start}
+.wl-ph{position:relative;margin:0;overflow:hidden;aspect-ratio:3/5;clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.65,0,.2,1)}
+.wl-ph2{margin-top:3.2rem}.wl-ph3{margin-top:1.4rem}
+.on .wl-ph1{clip-path:inset(0);transition-delay:.55s}.on .wl-ph2{clip-path:inset(0);transition-delay:.8s}.on .wl-ph3{clip-path:inset(0);transition-delay:1.05s}
+.wl-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform 2.6s cubic-bezier(.16,.84,.24,1)}
+.on .wl-ph img{transform:scale(1)}
+.wl-ph:hover img{transform:scale(1.07);transition-duration:1.4s}
+.wl-ph::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,5,4,.7),transparent 45%);pointer-events:none}
+.wl-ph figcaption{position:absolute;left:.9rem;bottom:.8rem;z-index:2;font:500 .64rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#f0e8d5}
+#ch-at{padding-top:5.5rem}
+
+/* ── Threshold ── */
+.ch-th .ch-divider-bg{filter:brightness(.42) saturate(.8);inset:-8%;animation:wlZoom 30s ease-in-out infinite alternate}
+.ch-th .ch-divider-ov{background:linear-gradient(0deg,#060504 0%,rgba(6,5,4,.35) 35%,rgba(6,5,4,.35) 65%,#060504 100%)}
+.th-body{max-width:1100px}
+.th-eyebrow{display:inline-flex;align-items:center;gap:.9rem;font:500 .7rem var(--sans);letter-spacing:.38em;text-transform:uppercase;color:rgba(201,165,82,.9);opacity:0;transition:opacity 1.2s ease .1s}
+.th-eyebrow::before,.th-eyebrow::after{content:'';width:2.6rem;height:1px;background:rgba(201,165,82,.6)}
+.on .th-eyebrow{opacity:1}
+.th-text{font:300 clamp(2.1rem,5vw,4.4rem)/1.12 var(--serif);color:#f0e8d5;margin:1.6rem 0 2.4rem}
+.th-line{display:block;margin:0}
+.th-line em{color:#e2c97e}
+.on .th-line:nth-of-type(2)>span{transition-delay:.55s}
+.th-route{display:flex;align-items:center;justify-content:center;gap:1.4rem;margin-bottom:2.2rem;opacity:0;transition:opacity 1.2s ease 1.2s}
+.on .th-route{opacity:1}
+.th-end{font:500 .66rem var(--sans);letter-spacing:.26em;text-transform:uppercase;color:rgba(232,224,208,.6)}
+.th-end--to{color:#e2c97e}
+.th-track{position:relative;flex:0 1 16rem;height:1px;background:linear-gradient(to right,rgba(201,165,82,.15),rgba(201,165,82,.6))}
+.th-dot{position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#e2c97e;box-shadow:0 0 12px 2px rgba(226,201,126,.6);animation:thTravel 4.2s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes thTravel{0%{left:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+.th-go{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:0 1.8rem;border:1px solid rgba(201,165,82,.55);color:#f0e8d5;font:500 .74rem var(--sans);letter-spacing:.18em;text-transform:uppercase;transition:background .3s,border-color .3s,color .3s;opacity:0;transform:translateY(12px);transition:opacity 1.1s ease 1.5s,transform 1.1s ease 1.5s,background .3s,border-color .3s}
+.on .th-go{opacity:1;transform:none}
+.th-go:hover{background:rgba(201,165,82,.14);border-color:#e2c97e}
+.th-go span{display:inline-block;animation:thBob 2.2s ease-in-out infinite}
+@keyframes thBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.th-go:focus-visible{outline:2px solid #e2c97e;outline-offset:4px}
+
+/* ── Cave Spa ── */
+.ch-soon-sec{padding:0!important;background:var(--bg)!important}
+.cs{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden;isolation:isolate;margin:0}
+.cs-bg{position:absolute;inset:0;z-index:-4;overflow:hidden}
+.cs-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 45%;filter:brightness(.95) saturate(.9);animation:wlZoom 26s ease-in-out infinite alternate}
+.cs-glow{position:absolute;z-index:-3;left:52%;top:20%;width:42vw;height:46vh;border-radius:50%;background:radial-gradient(ellipse,rgba(226,201,126,.34) 0%,rgba(214,150,70,.12) 38%,transparent 68%);mix-blend-mode:screen;animation:csPulse 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes csPulse{from{opacity:.35;transform:scale(.92)}to{opacity:.95;transform:scale(1.08)}}
+.cs-ov{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(6,5,4,.94) 0%,rgba(6,5,4,.78) 34%,rgba(6,5,4,.2) 72%,rgba(6,5,4,.05) 100%),linear-gradient(0deg,#060504 0%,transparent 18%,transparent 82%,#060504 100%)}
+.cs::after{content:'';position:absolute;inset:22px;border:1px dashed rgba(201,165,82,.3);pointer-events:none;z-index:1}
+.cs-body{width:100%;max-width:1280px;margin:0 auto;padding:6rem 7vw;position:relative;z-index:2}
+.cs-body>*{max-width:34rem}
+.cs-tag{display:inline-flex;align-items:center;gap:.6rem;min-height:32px;padding:0 1rem;border:1px dashed rgba(240,232,213,.55);font:500 .72rem var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#f0e8d5;opacity:0;transition:opacity 1.1s ease .1s}
+.cs-tag::before{content:'○';color:#e2c97e}
+.cs-h{font:300 clamp(3.4rem,8vw,7rem)/.98 var(--serif);letter-spacing:-.03em;color:#f0e8d5;margin:1.4rem 0 1.4rem}
+.cs-p{font:300 1.05rem/1.85 var(--sans);color:rgba(232,224,208,.85);opacity:0;transform:translateY(12px);transition:opacity 1.1s ease .85s,transform 1.1s ease .85s}
+.cs-n{font:500 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(226,201,126,.95);margin:1.2rem 0 1.8rem;opacity:0;transition:opacity 1.1s ease 1.05s}
+.cs-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 2rem;background:transparent;border:1px solid #c9a552;color:#e2c97e;font:500 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:0;transition:opacity 1.1s ease 1.2s,background .3s,color .3s}
+.cs-btn:hover{background:#c9a552;color:#060504}
+.cs-btn:focus-visible{outline:2px solid #e2c97e;outline-offset:4px}
+.cs-fine{font:300 .8rem/1.7 var(--sans);color:rgba(200,192,174,.78);margin-top:1rem;opacity:0;transition:opacity 1.1s ease 1.35s}
+.on .cs-tag,.on .cs-n,.on .cs-btn,.on .cs-fine{opacity:1}.on .cs-p{opacity:1;transform:none}
+.cs .wl-w:nth-of-type(1)>span{transition-delay:.3s}.cs .wl-w:nth-of-type(2)>span{transition-delay:.45s}
+
+/* ── Planner bug: [hidden] was overridden by the label's own display value ── */
+.ch-exp-cat-lbl[hidden],.ch-exp-item[hidden],.ch-selector [hidden]{display:none!important}
+.ch-exp-cat-lbl{font-size:.64rem;color:rgba(201,165,82,.9);background:rgba(201,165,82,.07)}
+
+/* ── Responsive ── */
+@media (max-width:1024px){
+  .wl{min-height:0;padding:6rem 0 5rem}
+  .wl-inner{grid-template-columns:1fr;gap:3rem}
+  .wl-trip{max-width:560px}
+  .wl-ov{background:linear-gradient(0deg,rgba(6,5,4,.82),rgba(6,5,4,.55) 60%,rgba(6,5,4,.7) 100%)}
+  .cs{min-height:70vh}.cs-body{padding:5rem 6vw}
+}
+@media (max-width:768px){
+  .wl-inner{padding:0 6vw}.wl-ph2{margin-top:2rem}.wl-ph3{margin-top:.9rem}
+  .wl-h{font-size:clamp(2.6rem,12vw,3.6rem)}
+  .wl-facts{flex-direction:column;gap:.2rem}
+  .th-route{flex-wrap:wrap;gap:.8rem}.th-track{flex-basis:7rem}
+  .th-go{width:100%;justify-content:center}
+  .cs{min-height:0}.cs::after{inset:12px}
+  .cs-ov{background:linear-gradient(0deg,rgba(6,5,4,.95) 0%,rgba(6,5,4,.78) 55%,rgba(6,5,4,.35) 100%)}
+  .cs-glow{left:20%;top:5%;width:70vw}
+  .cs-body{padding:5rem 7vw 4rem}
+  .cs-btn{width:100%}
+}
+
+/* ── Reduced motion: final state, no movement ── */
+@media (prefers-reduced-motion:reduce){
+  .wl-w>span,.wl-eyebrow,.wl-lede,.wl-facts,.wl-rule,.th-eyebrow,.th-route,.th-go,.cs-tag,.cs-p,.cs-n,.cs-btn,.cs-fine{opacity:1!important;transform:none!important}
+  .wl-ph{clip-path:none!important}.wl-ph img{transform:none!important}
+  .wl-bg,.cs-bg img,.ch-th .ch-divider-bg{animation:none!important;scale:1!important}
+  .th-dot{animation:none!important;left:50%}.cs-glow{animation:none!important;opacity:.6}
+}
+
+/* ══ 16. Inquiry form additions and submission states ══ */
+.ch-field-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.ch-opt{text-transform:none;letter-spacing:0;opacity:.7;font-weight:300}
+.ch-chip-note{font:300 .84rem/1.6 var(--sans);color:rgba(232,224,208,.85);border-left:2px solid var(--gold);padding:.3rem .8rem;margin:0 0 1.2rem}
+.ch-chip-x{background:none;border:0;color:var(--gold);border-bottom:1px solid rgba(201,165,82,.5);font:inherit;cursor:pointer;padding:0 0 1px;margin-left:.4rem;min-height:32px}
+.ch-confirm .ch-confirm-mark{margin:0 0 .8rem}
+@media (max-width:430px){.ch-field-row{grid-template-columns:1fr 1fr;gap:.8rem}}
+
+/* ══ 17. WhatsApp review ══ */
+.ch-review-emptybox{border-left:3px solid var(--gold);background:rgba(201,165,82,.07);padding:.8rem 1rem;margin:.4rem 0 1rem;font:300 .9rem/1.7 var(--sans);color:#f0e8d5}
+.ch-review-emptybox b{font-weight:500;color:#e2c97e}
+.ch-review-mail{text-decoration:none}

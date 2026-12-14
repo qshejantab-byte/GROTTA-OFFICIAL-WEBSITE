@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spaces — Grotta Resort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+
+/* ─────────────────────────────────────────
+   TOKENS & RESET
+───────────────────────────────────────── */
+:root{
+  --gold:#c9a552;
+  --gold-dim:rgba(201,165,82,.5);
+  --gold-faint:rgba(201,165,82,.12);
+  --cream:#f0e8d5;
+  --cream-dim:rgba(240,232,213,.65);
+  --text-soft:rgba(200,192,174,.55);
+  --bg:#080805;
+  --bg2:#0c0b08;
+  --bg3:#0e0d0a;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',sans-serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+.ms{font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;
+  font-size:1.2rem;line-height:1;letter-spacing:normal;text-transform:none;
+  white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;
+  font-variation-settings:"FILL" 0,"wght" 200,"GRAD" 0,"opsz" 24;
+  display:inline-block;vertical-align:middle;color:inherit}
+
+/* ─────────────────────────────────────────
+   REVEAL ANIMATIONS
+───────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(32px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.from-l{transform:translateX(-32px)}
+.rv.from-r{transform:translateX(32px)}
+.rv.visible{opacity:1!important;transform:translate(0)!important}
+.rv.d1{transition-delay:.12s}
+.rv.d2{transition-delay:.24s}
+.rv.d3{transition-delay:.36s}
+.rv.d4{transition-delay:.48s}
+
+/* ─────────────────────────────────────────
+   1. HERO — FULL-SCREEN CINEMATIC
+───────────────────────────────────────── */
+.sp-hero{
+  position:relative;height:100vh;min-height:680px;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden
+}
+.sp-hero-bg{
+  position:absolute;inset:-6%;
+  background-image:url('images/AV7I5336.jpg');
+  background-size:cover;background-position:center 38%;
+  filter:brightness(.38) contrast(1.04) saturate(.8);
+  will-change:transform
+}
+.sp-hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,
+      rgba(6,5,3,.78) 0%,
+      rgba(6,5,3,.32) 14%,
+      rgba(6,5,3,.4) 38%,
+      rgba(6,5,3,.5) 60%,
+      rgba(6,5,3,.78) 82%,
+      rgba(6,5,3,.97) 100%),
+    radial-gradient(ellipse 60% 50% at 50% 38%,
+      rgba(6,5,3,.1) 0%,
+      rgba(6,5,3,.5) 100%)
+}
+.sp-hero-eyebrow-row{
+  position:relative;z-index:5;
+  text-align:center;
+  padding:1.5rem 5vw 0;
+}
+.sp-hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.9rem;
+  font-family:var(--sans);font-size:.56rem;font-weight:400;
+  letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(201,165,82,.62);
+  opacity:0;animation:h-up .9s ease .4s forwards
+}
+.sp-hero-eyebrow::before,.sp-hero-eyebrow::after{
+  content:'';width:24px;height:1px;background:rgba(201,165,82,.4)
+}
+.sp-hero-content{
+  position:relative;z-index:5;
+  text-align:center;
+  max-width:760px;
+  padding:0 5vw;
+  margin:0 auto
+}
+.sp-hero-content h1{
+  font-family:var(--serif);
+  font-size:clamp(2.1rem,5.6vw,6rem);
+  font-weight:300;color:var(--cream);
+  line-height:1.16;letter-spacing:-.01em;
+  margin-bottom:1.3rem;
+  opacity:0;transform:translateY(24px);
+  animation:h-rise 1.2s var(--ease) .55s forwards;
+  text-shadow:0 4px 28px rgba(0,0,0,.45)
+}
+.sp-hero-content h1 em{
+  font-style:normal;color:var(--gold)
+}
+.sp-hero-divider{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  margin:0 auto 1.3rem;width:fit-content;
+  opacity:0;animation:h-up .9s ease .85s forwards
+}
+.sp-hero-divider span{width:32px;height:1px;background:rgba(201,165,82,.3)}
+.sp-hero-divider i{color:rgba(201,165,82,.55);font-size:.6rem;font-style:normal}
+.sp-hero-sub{
+  font-family:var(--sans);font-size:clamp(.78rem,.95vw,.86rem);
+  font-weight:300;
+  color:rgba(232,224,208,.62);line-height:1.85;
+  display:block;max-width:430px;margin:0 auto;
+  opacity:0;
+  animation:h-up 1s ease 1.05s forwards
+}
+/* In-page section nav — icon cells, bordered grid */
+.sp-hero-nav{
+  position:relative;z-index:5;
+  display:flex;align-items:stretch;justify-content:center;
+  max-width:920px;margin:0 auto;
+  padding:0 5vw;
+  opacity:0;animation:h-up .8s ease 1.4s forwards;
+  flex-wrap:wrap
+}
+.sp-hn-item{
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  font-family:var(--sans);font-size:.5rem;font-weight:400;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(220,212,196,.5);
+  background:transparent;border:1px solid rgba(201,165,82,.14);
+  border-left:none;cursor:pointer;
+  padding:.85rem 1.2rem .8rem;
+  transition:color .3s ease,background .3s ease,border-color .3s ease;
+  white-space:nowrap
+}
+.sp-hn-item:first-child{border-left:1px solid rgba(201,165,82,.14)}
+.sp-hn-item .ms{font-size:.85rem;color:rgba(201,165,82,.5);transition:color .3s ease}
+.sp-hn-item:hover{color:rgba(232,224,208,.92);background:rgba(201,165,82,.06);border-color:rgba(201,165,82,.3)}
+.sp-hn-item:hover .ms{color:var(--gold)}
+/* Scroll cue — circular mouse glyph */
+.sp-hero-scroll{
+  position:relative;z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  padding-bottom:2.2rem;
+  opacity:0;animation:h-up .7s ease 2s forwards
+}
+.sp-hero-scroll-icon{
+  width:22px;height:34px;border-radius:12px;
+  border:1px solid rgba(201,165,82,.45);
+  position:relative
+}
+.sp-hero-scroll-icon::before{
+  content:'';position:absolute;top:6px;left:50%;
+  width:2px;height:6px;border-radius:1px;
+  background:rgba(201,165,82,.7);
+  transform:translateX(-50%);
+  animation:scroll-dot 1.8s ease-in-out infinite
+}
+@keyframes scroll-dot{0%{opacity:1;top:6px}70%{opacity:0;top:16px}100%{opacity:0;top:6px}}
+.sp-hero-scroll span{
+  font-family:var(--sans);font-size:.46rem;
+  letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(201,165,82,.45)
+}
+@keyframes h-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes h-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─────────────────────────────────────────
+   SHARED UTILITIES
+───────────────────────────────────────── */
+.sp-label{
+  display:block;font-family:var(--sans);font-size:.5rem;
+  font-weight:500;letter-spacing:.38em;text-transform:uppercase;
+  color:var(--gold-dim);margin-bottom:.9rem
+}
+.sp-rule{width:2rem;height:1px;background:rgba(201,165,82,.25);margin:1.1rem 0}
+.sp-link{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--sans);font-size:.56rem;font-weight:400;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold-dim);background:transparent;border:none;
+  border-bottom:1px solid rgba(201,165,82,.2);padding-bottom:.3rem;
+  cursor:pointer;text-decoration:none;
+  transition:gap .3s ease,color .3s ease,border-color .3s ease;
+  min-height:36px
+}
+.sp-link:hover{gap:.8rem;color:var(--gold);border-color:var(--gold)}
+
+/* ─────────────────────────────────────────
+   2. EXPLORE OUR SPACES — EDITORIAL LAYOUTS
+───────────────────────────────────────── */
+.sp-spaces{background:var(--bg)}
+
+.sp-spaces-intro{
+  max-width:1160px;margin:0 auto;
+  padding:7rem 5vw 5rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:end
+}
+.sp-spaces-intro h2{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,4.5vw,4rem);
+  font-weight:300;color:var(--cream-dim);
+  line-height:1.06;letter-spacing:-.03em
+}
+.sp-spaces-intro p{
+  font-family:var(--sans);font-size:.9rem;font-weight:300;
+  color:var(--text-soft);line-height:2.05;margin-bottom:1.5rem
+}
+
+/* ── Each space — alternating layout ── */
+.sp-space{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:560px;
+  border-top:1px solid rgba(201,165,82,.06)
+}
+.sp-space.rev .sp-space-img{order:2}
+.sp-space.rev .sp-space-body{order:1}
+
+.sp-space-img{position:relative;overflow:hidden;min-height:480px}
+.sp-space-img img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 1.2s var(--ease)
+}
+.sp-space:hover .sp-space-img img{transform:scale(1.04)}
+.sp-space-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 55%,rgba(8,8,5,.65) 100%);
+  pointer-events:none
+}
+.sp-space.rev .sp-space-img-overlay{
+  background:linear-gradient(to left,transparent 55%,rgba(8,8,5,.65) 100%)
+}
+
+.sp-space-body{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:4.5rem 5rem;background:var(--bg2);position:relative
+}
+/* gold top line on hover */
+.sp-space-body::before{
+  content:'';position:absolute;top:0;left:5rem;
+  width:0;height:1px;background:var(--gold);
+  transition:width .65s var(--ease)
+}
+.sp-space:hover .sp-space-body::before{width:calc(100% - 10rem)}
+.sp-space.rev .sp-space-body::before{left:auto;right:5rem}
+
+/* large ghost number */
+.sp-space-num{
+  position:absolute;top:2.5rem;right:3.5rem;
+  font-family:var(--serif);font-size:7rem;font-weight:300;
+  color:rgba(201,165,82,.04);line-height:1;letter-spacing:-.04em;
+  pointer-events:none
+}
+.sp-space.rev .sp-space-num{right:auto;left:3.5rem}
+
+.sp-space-body h2{
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,3.5vw,3.2rem);
+  font-weight:300;color:var(--cream);
+  letter-spacing:-.025em;line-height:1.06;
+  margin-bottom:.4rem;
+  transition:color .3s ease
+}
+.sp-space:hover .sp-space-body h2{color:#fff}
+
+.sp-space-atmosphere{
+  font-family:var(--serif);font-size:.95rem;
+  font-style:italic;font-weight:300;
+  color:var(--gold-dim);margin-bottom:1rem;display:block
+}
+.sp-space-body p{
+  font-family:var(--sans);font-size:.88rem;font-weight:300;
+  color:var(--text-soft);line-height:2.05;
+  margin-bottom:.9rem;max-width:380px
+}
+.sp-space-hours{
+  font-family:var(--sans);font-size:.5rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(201,165,82,.32);margin:1rem 0 1.6rem;display:block
+}
+.sp-space-highlights{
+  display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.8rem
+}
+.sp-hl{
+  display:flex;align-items:center;gap:.6rem;
+  font-family:var(--sans);font-size:.76rem;font-weight:300;
+  color:rgba(200,192,174,.48)
+}
+.sp-hl .ms{font-size:.95rem;color:rgba(201,165,82,.45)}
+.sp-space-ctas{display:flex;gap:1.2rem;flex-wrap:wrap}
+
+/* ─────────────────────────────────────────
+   3. SIGNATURE MOMENTS
+───────────────────────────────────────── */
+.sp-moments{
+  background:#060504;
+  padding:9rem 0 10rem;
+  position:relative;overflow:hidden
+}
+.sp-moments::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.12),transparent)
+}
+.sp-moments-header{
+  text-align:center;max-width:620px;
+  margin:0 auto 6rem;padding:0 5vw
+}
+.sp-moments-header h2{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,5vw,4.2rem);
+  font-weight:300;color:rgba(240,232,213,.9);
+  line-height:1.04;letter-spacing:-.03em;margin-bottom:1rem
+}
+.sp-moments-header p{
+  font-family:var(--sans);font-size:.88rem;font-weight:300;
+  color:var(--text-soft);line-height:2
+}
+
+/* ── Large hero moment ── */
+.sp-moment-hero{
+  max-width:1200px;margin:0 auto 2px;padding:0 4vw;
+  position:relative;overflow:hidden;height:500px
+}
+.sp-moment-hero-img{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center 40%;
+  filter:brightness(.45) saturate(.8);
+  transition:filter 1s ease
+}
+.sp-moment-hero:hover .sp-moment-hero-img{filter:brightness(.55) saturate(.88)}
+.sp-moment-hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,5,3,.95) 0%,rgba(6,5,3,.4) 45%,transparent 75%)
+}
+.sp-moment-hero-content{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:3.5rem 4rem;z-index:5
+}
+.sp-moment-hero-tag{
+  display:inline-block;
+  font-family:var(--sans);font-size:.46rem;font-weight:400;
+  letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(201,165,82,.6);
+  border:1px solid rgba(201,165,82,.18);
+  padding:.25rem .75rem;margin-bottom:.9rem
+}
+.sp-moment-hero-content h3{
+  font-family:var(--serif);
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:300;color:var(--cream);
+  letter-spacing:-.025em;line-height:1.06;
+  margin-bottom:.6rem
+}
+.sp-moment-hero-content p{
+  font-family:var(--sans);font-size:.86rem;font-weight:300;
+  color:rgba(200,192,174,.6);line-height:1.9;max-width:500px
+}
+
+/* ── 4-col moment grid ── */
+.sp-moments-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;max-width:1200px;
+  margin:2px auto 0;padding:0 4vw
+}
+.sp-moment-card{
+  position:relative;overflow:hidden;
+  height:320px;cursor:default
+}
+.sp-moment-card-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  filter:brightness(.4) saturate(.75);
+  transition:filter .8s ease,transform .9s var(--ease)
+}
+.sp-moment-card:hover .sp-moment-card-bg{
+  filter:brightness(.58) saturate(.9);transform:scale(1.06)
+}
+.sp-moment-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,5,3,.9) 0%,rgba(6,5,3,.2) 50%,transparent 100%);
+  pointer-events:none
+}
+.sp-moment-card-body{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:1.8rem 1.6rem;z-index:5
+}
+.sp-moment-card-time{
+  display:block;font-family:var(--sans);font-size:.44rem;
+  letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(201,165,82,.55);margin-bottom:.45rem
+}
+.sp-moment-card-body h4{
+  font-family:var(--serif);font-size:1.35rem;font-weight:300;
+  color:rgba(240,232,213,.9);letter-spacing:-.01em;line-height:1.15;
+  margin-bottom:.4rem
+}
+.sp-moment-card-body p{
+  font-family:var(--sans);font-size:.74rem;font-weight:300;
+  color:rgba(200,192,174,.5);line-height:1.8;
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease,opacity .4s ease;opacity:0
+}
+.sp-moment-card:hover .sp-moment-card-body p{max-height:60px;opacity:1}
+
+/* ─────────────────────────────────────────
+   4. CORPORATE & GROUPS
+───────────────────────────────────────── */
+.sp-corp{
+  background:var(--bg);
+  border-top:1px solid rgba(201,165,82,.07)
+}
+.sp-corp-header{
+  max-width:1160px;margin:0 auto;
+  padding:7rem 5vw 5rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:end
+}
+.sp-corp-header-left h2{
+  font-family:var(--serif);
+  font-size:clamp(2.5rem,4.5vw,4rem);
+  font-weight:300;color:var(--cream-dim);
+  line-height:1.04;letter-spacing:-.03em
+}
+.sp-corp-header-right p{
+  font-family:var(--sans);font-size:.88rem;font-weight:300;
+  color:var(--text-soft);line-height:2;margin-bottom:1.5rem
+}
+/* Two venue panels side by side */
+.sp-corp-panels{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:rgba(201,165,82,.07);
+  max-width:1160px;margin:0 auto;
+  border-top:1px solid rgba(201,165,82,.07)
+}
+.sp-corp-panel{
+  background:var(--bg2);
+  display:flex;flex-direction:column;overflow:hidden
+}
+.sp-corp-panel-img{
+  height:320px;overflow:hidden;position:relative;flex-shrink:0
+}
+.sp-corp-panel-img img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .9s var(--ease)
+}
+.sp-corp-panel:hover .sp-corp-panel-img img{transform:scale(1.04)}
+.sp-corp-panel-img-ph{
+  width:100%;height:100%;background:#0d0c09;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:.8rem
+}
+.sp-corp-panel-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(14,13,10,.7) 0%,transparent 55%);
+  pointer-events:none
+}
+.sp-corp-panel-body{flex:1;padding:3rem 3.5rem 3.5rem;position:relative}
+.sp-corp-panel-body::before{
+  content:'';position:absolute;top:0;left:3.5rem;
+  width:0;height:1px;background:var(--gold);
+  transition:width .6s var(--ease)
+}
+.sp-corp-panel:hover .sp-corp-panel-body::before{width:calc(100% - 7rem)}
+.sp-corp-tag{
+  font-family:var(--sans);font-size:.48rem;font-weight:500;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold-dim);display:block;margin-bottom:.6rem
+}
+.sp-corp-panel-body h3{
+  font-family:var(--serif);
+  font-size:clamp(1.7rem,2.5vw,2.4rem);
+  font-weight:300;color:var(--cream);
+  letter-spacing:-.02em;margin-bottom:.5rem
+}
+.sp-corp-panel-body p{
+  font-family:var(--sans);font-size:.86rem;font-weight:300;
+  color:var(--text-soft);line-height:2;margin-bottom:1.5rem
+}
+.sp-corp-features{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}
+.sp-corp-feat{
+  display:flex;align-items:center;gap:.6rem;
+  font-family:var(--sans);font-size:.76rem;font-weight:300;
+  color:rgba(200,192,174,.45)
+}
+.sp-corp-feat .ms{font-size:.95rem;color:rgba(201,165,82,.4)}
+/* Use-case tags */
+.sp-corp-uses{display:flex;flex-wrap:wrap;gap:.4rem}
+.sp-corp-use{
+  font-family:var(--sans);font-size:.5rem;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(200,192,174,.38);
+  border:1px solid rgba(201,165,82,.1);
+  padding:.24rem .65rem
+}
+
+/* ─────────────────────────────────────────
+   5. COMING SOON
+───────────────────────────────────────── */
+.sp-soon{
+  background:#060504;
+  border-top:1px solid rgba(201,165,82,.07);
+  padding:8rem 0 9rem;overflow:hidden
+}
+.sp-soon-inner{max-width:1160px;margin:0 auto;padding:0 5vw}
+.sp-soon-header{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:end;margin-bottom:5rem
+}
+.sp-soon-header h2{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,4.5vw,4rem);
+  font-weight:300;color:rgba(240,232,213,.85);
+  line-height:1.04;letter-spacing:-.03em
+}
+.sp-soon-header p{
+  font-family:var(--sans);font-size:.88rem;font-weight:300;
+  color:var(--text-soft);line-height:2
+}
+.sp-soon-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,165,82,.07)}
+.sp-soon-card{
+  background:#060504;padding:4.5rem;
+  position:relative;overflow:hidden;
+  min-height:380px;display:flex;flex-direction:column;justify-content:flex-end
+}
+.sp-soon-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 0% 100%,rgba(201,165,82,.04) 0%,transparent 60%);
+  pointer-events:none
+}
+.sp-soon-badge{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--sans);font-size:.46rem;font-weight:500;
+  letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(201,165,82,.45);
+  border:1px solid rgba(201,165,82,.15);
+  padding:.32rem .9rem;margin-bottom:2rem;width:fit-content
+}
+.sp-soon-badge .ms{font-size:.88rem;color:rgba(201,165,82,.4)}
+.sp-soon-bg-num{
+  position:absolute;top:2rem;right:3rem;
+  font-family:var(--serif);font-size:9rem;font-weight:300;
+  color:rgba(201,165,82,.03);line-height:1;
+  letter-spacing:-.04em;pointer-events:none
+}
+.sp-soon-card h3{
+  font-family:var(--serif);
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:300;color:rgba(240,232,213,.65);
+  letter-spacing:-.025em;line-height:1.06;margin-bottom:.8rem
+}
+.sp-soon-rule{width:2rem;height:1px;background:rgba(201,165,82,.15);margin-bottom:1.2rem}
+.sp-soon-card p{
+  font-family:var(--sans);font-size:.86rem;font-weight:300;
+  color:rgba(200,192,174,.38);line-height:1.95;
+  max-width:380px;margin-bottom:1.6rem
+}
+.sp-soon-features{display:flex;flex-direction:column;gap:.5rem}
+.sp-soon-feat{
+  display:flex;align-items:center;gap:.6rem;
+  font-family:var(--sans);font-size:.76rem;font-weight:300;
+  color:rgba(200,192,174,.3)
+}
+.sp-soon-feat .ms{font-size:.95rem;color:rgba(201,165,82,.25)}
+
+/* ─────────────────────────────────────────
+   6. EXPLORE MORE — image-based nav
+───────────────────────────────────────── */
+.sp-explore{
+  background:var(--bg);
+  border-top:1px solid rgba(201,165,82,.07);
+  padding:7rem 0 0
+}
+.sp-explore-header{
+  text-align:center;max-width:520px;
+  margin:0 auto 4rem;padding:0 5vw
+}
+.sp-explore-header h2{
+  font-family:var(--serif);
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:300;color:var(--cream-dim);
+  letter-spacing:-.025em;line-height:1.06;margin-bottom:.8rem
+}
+.sp-explore-header p{
+  font-family:var(--sans);font-size:.86rem;font-weight:300;
+  color:var(--text-soft);line-height:1.9
+}
+.sp-explore-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:rgba(201,165,82,.07)
+}
+.sp-explore-item{
+  position:relative;overflow:hidden;
+  height:360px;text-decoration:none;display:block
+}
+.sp-explore-item-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  filter:brightness(.35) saturate(.75);
+  transition:filter .8s ease,transform .9s var(--ease)
+}
+.sp-explore-item:hover .sp-explore-item-bg{
+  filter:brightness(.52) saturate(.88);transform:scale(1.05)
+}
+.sp-explore-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,5,3,.92) 0%,rgba(6,5,3,.2) 50%,transparent 100%);
+  pointer-events:none
+}
+.sp-explore-item-line{
+  position:absolute;top:0;left:0;right:0;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transition:transform .55s var(--ease)
+}
+.sp-explore-item:hover .sp-explore-item-line{transform:scaleX(1)}
+.sp-explore-item-body{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:2.2rem 2rem;z-index:5
+}
+.sp-explore-item-label{
+  display:block;font-family:var(--sans);font-size:.44rem;
+  letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(201,165,82,.5);margin-bottom:.5rem
+}
+.sp-explore-item-body h4{
+  font-family:var(--serif);font-size:1.6rem;font-weight:300;
+  color:rgba(240,232,213,.9);letter-spacing:-.01em;
+  line-height:1.1;margin-bottom:.5rem;
+  transition:color .3s ease
+}
+.sp-explore-item:hover .sp-explore-item-body h4{color:#fff}
+.sp-explore-item-arrow{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--sans);font-size:.46rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(201,165,82,.4);
+  transition:gap .3s ease,color .3s ease
+}
+.sp-explore-item:hover .sp-explore-item-arrow{gap:.7rem;color:rgba(201,165,82,.8)}
+
+/* ─────────────────────────────────────────
+   MENU POPUP (Fine Dining / Evening Lounge)
+───────────────────────────────────────── */
+.gm-overlay{
+  position:fixed;inset:0;z-index:1100;
+  background:rgba(6,5,3,.93);backdrop-filter:blur(14px);
+  opacity:0;pointer-events:none;transition:opacity .4s ease;
+  display:flex;align-items:flex-end;justify-content:center
+}
+@media(min-width:700px){.gm-overlay{align-items:center;padding:1.5rem}}
+.gm-overlay.open{opacity:1;pointer-events:all}
+.gm-overlay-bg{position:absolute;inset:0}
+.gm-sheet{
+  position:relative;background:#0d0c09;border:1px solid rgba(201,165,82,.12);
+  border-bottom:none;width:100%;max-width:760px;
+  max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  transform:translateY(24px) scale(.98);
+  transition:transform .45s var(--ease);
+  border-radius:2px 2px 0 0;outline:none
+}
+@media(min-width:700px){.gm-sheet{border-bottom:1px solid rgba(201,165,82,.12);border-radius:2px;max-height:88vh}}
+.gm-overlay.open .gm-sheet{transform:translateY(0) scale(1)}
+.gm-sheet::-webkit-scrollbar{width:3px}
+.gm-sheet::-webkit-scrollbar-thumb{background:rgba(201,165,82,.2);border-radius:2px}
+.gm-chrome{position:sticky;top:0;z-index:10;background:#0d0c09;border-bottom:1px solid rgba(201,165,82,.07)}
+.gm-sheet-head{padding:2.2rem 1.6rem 1.4rem}
+@media(min-width:700px){.gm-sheet-head{padding:2.6rem 3rem 1.6rem}}
+.gm-eyebrow{
+  font-family:var(--sans);font-size:.52rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(201,165,82,.5);display:block;margin-bottom:.5rem
+}
+.gm-title{
+  font-family:var(--serif);font-size:clamp(2rem,5vw,2.9rem);font-weight:300;
+  color:#e8e0d0;line-height:1.04
+}
+.gm-close{
+  position:absolute;top:1.3rem;right:1.4rem;
+  background:none;border:1px solid rgba(201,165,82,.16);cursor:pointer;
+  font-family:var(--sans);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(200,192,174,.4);padding:.4rem .85rem;
+  transition:color .3s ease,border-color .3s ease
+}
+@media(min-width:700px){.gm-close{top:1.6rem;right:1.8rem}}
+.gm-close:hover{color:rgba(200,192,174,.85);border-color:rgba(201,165,82,.35)}
+.gm-pills{
+  display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;
+  padding:1.3rem 1.6rem 0;margin:0
+}
+@media(min-width:700px){.gm-pills{padding:1.4rem 3rem 0}}
+.gm-pill{
+  background:none;border:none;cursor:pointer;
+  font-family:var(--sans);font-size:.5rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(200,192,174,.38);padding:0 0 .8rem;border-bottom:1px solid transparent;
+  transition:color .3s ease,border-color .3s ease
+}
+.gm-pill:hover{color:rgba(201,165,82,.75)}
+.gm-pill.active{color:var(--gold);border-color:var(--gold)}
+.gm-sheet-body{padding:2.2rem 1.6rem 3rem}
+@media(min-width:700px){.gm-sheet-body{padding:2.6rem 3rem 3.5rem}}
+.gm-footnote{
+  font-size:.74rem;color:rgba(200,192,174,.3);font-style:italic;text-align:center;
+  margin-top:2.5rem;padding-top:1.8rem;border-top:1px solid rgba(201,165,82,.06)
+}
+.menu-chapter{margin-bottom:3.4rem}
+.menu-chapter:last-child{margin-bottom:0}
+.menu-chapter-title{
+  font-family:var(--serif);font-size:1.4rem;font-style:italic;font-weight:300;
+  color:rgba(201,165,82,.65);margin-bottom:1.8rem;scroll-margin-top:7rem
+}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 3.5rem}
+.menu-sub{margin-bottom:2rem}
+.menu-sub-title{
+  font-family:var(--sans);font-size:.54rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(201,165,82,.5);margin-bottom:.9rem;padding-bottom:.55rem;
+  border-bottom:1px solid rgba(201,165,82,.1)
+}
+.menu-item{padding:.6rem 0;border-bottom:1px solid rgba(201,165,82,.04)}
+.menu-item:last-child{border-bottom:none}
+.menu-item-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.menu-item-name{font-family:var(--serif);font-size:1rem;font-weight:400;color:#e0d8c8;line-height:1.3}
+.menu-item-price{font-family:var(--serif);font-size:.86rem;color:rgba(201,165,82,.7);white-space:nowrap;padding-top:.05rem}
+.menu-item-desc{font-size:.73rem;color:rgba(220,212,196,.36);line-height:1.68;margin-top:.2rem}
+.menu-item-note{font-size:.6rem;color:rgba(201,165,82,.46);font-style:italic;margin-top:.2rem}
+.menu-item-prices{display:flex;gap:1.1rem;flex-shrink:0}
+.menu-price-col{display:flex;flex-direction:column;align-items:flex-end}
+.menu-price-label{font-family:var(--sans);font-size:.46rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(200,192,174,.3)}
+.menu-price-val{font-family:var(--serif);font-size:.82rem;color:rgba(201,165,82,.7)}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media(max-width:1100px){
+  .sp-spaces-intro,.sp-corp-header,.sp-soon-header{grid-template-columns:1fr;gap:2.5rem}
+  .sp-space{grid-template-columns:1fr;min-height:auto}
+  .sp-space.rev .sp-space-img,.sp-space.rev .sp-space-body{order:unset}
+  .sp-space-img{min-height:360px}
+  .sp-space-body{padding:3.5rem 3.5rem}
+  .sp-space-body::before{left:3.5rem}
+  .sp-space.rev .sp-space-body::before{right:auto;left:3.5rem}
+  .sp-space-num{display:none}
+  .sp-corp-panels{grid-template-columns:1fr}
+  .sp-soon-header{grid-template-columns:1fr;gap:2rem}
+}
+@media(max-width:900px){
+  .sp-moments-grid{grid-template-columns:1fr 1fr}
+  .sp-explore-grid{grid-template-columns:1fr 1fr}
+  .sp-soon-cards{grid-template-columns:1fr}
+  .sp-moment-hero{height:380px;padding:0}
+  .sp-moment-hero-content{padding:2.5rem 2.2rem}
+  .menu-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  /* Hero */
+  .sp-hero-eyebrow-row{padding:4.2rem 6vw 0}
+  .sp-hero-eyebrow{font-size:.5rem;gap:.6rem}
+  .sp-hero-eyebrow::before,.sp-hero-eyebrow::after{width:14px}
+  .sp-hero-content{padding:0 6vw;max-width:100%}
+  .sp-hero-content h1{font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.18;margin-bottom:1rem}
+  .sp-hero-sub{font-size:.78rem;max-width:100%}
+  .sp-hero-nav{
+    justify-content:flex-start;
+    max-width:100%;
+    padding:0 6vw;
+    flex-wrap:nowrap;overflow-x:auto;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch
+  }
+  .sp-hero-nav::-webkit-scrollbar{display:none}
+  .sp-hn-item{font-size:.46rem;padding:.7rem .9rem .65rem}
+  .sp-hero-scroll{padding-bottom:1.6rem}
+  /* Space bodies */
+  .sp-space-img{min-height:280px}
+  .sp-space-body{padding:2.8rem 1.6rem}
+  .sp-space-body h2{font-size:clamp(1.9rem,8vw,2.6rem)}
+  .sp-space-body p{font-size:.92rem;max-width:100%}
+  .sp-space-ctas{flex-direction:column;gap:.7rem}
+  .sp-link{min-height:44px;padding:.6rem 0}
+  /* Corp */
+  .sp-corp-panel-body{padding:2.2rem 1.8rem 2.5rem}
+  /* Soon */
+  .sp-soon-card{padding:3rem 1.8rem}
+  .sp-soon-card h3{font-size:clamp(1.8rem,7vw,2.5rem)}
+  .sp-soon-card p{font-size:.9rem}
+  /* Moments */
+  .sp-moments-grid{grid-template-columns:1fr}
+  .sp-moment-card{height:260px}
+  .sp-moment-hero{height:300px}
+  .sp-moment-hero-content h3{font-size:clamp(1.7rem,7vw,2.5rem)}
+  /* Explore */
+  .sp-explore-grid{grid-template-columns:1fr 1fr}
+  .sp-explore-item{height:260px}
+  /* Sections */
+  .sp-spaces-intro,.sp-corp-header{padding:5rem 5vw 3rem}
+  .sp-corp-panels{margin:0 0}
+  .sp-soon-inner{padding:0 5vw}
+  .sp-moments-header{margin-bottom:4rem}
+  .sp-explore-header{padding:0 5vw}
+  /* Menu popup — full-screen on small viewports */
+  .gm-overlay{align-items:stretch}
+  .gm-sheet{max-width:100%;max-height:100vh;height:100%;border-radius:0;border:none}
+  .gm-sheet-head{padding:2rem 1.4rem 1.2rem}
+  .gm-close{top:1.1rem;right:1.2rem}
+  .gm-pills{padding:1.1rem 1.4rem 0;gap:.3rem 1rem}
+  .gm-sheet-body{padding:1.8rem 1.4rem 2.5rem}
+  .menu-chapter{margin-bottom:2.6rem}
+}
+@media(max-width:480px){
+  .sp-explore-grid{grid-template-columns:1fr}
+  .sp-explore-item{height:240px}
+  .sp-soon-card{padding:2.5rem 1.5rem}
+}
+
+
+/* ══ DINING ENQUIRY MODAL ══ */
+.sp-enq-bd {
+  position:fixed;inset:0;z-index:1100;
+  background:rgba(6,5,3,.93);backdrop-filter:blur(14px);
+  opacity:0;pointer-events:none;
+  transition:opacity .4s ease;
+  display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;
+}
+.sp-enq-bd.open{opacity:1;pointer-events:all}
+.sp-enq-modal{
+  background:#0d0c09;border:1px solid rgba(201,165,82,.15);
+  max-width:520px;width:100%;
+  max-height:92vh;overflow-y:auto;
+  transform:translateY(24px) scale(.97);
+  transition:transform .45s var(--ease);
+  scrollbar-width:thin;scrollbar-color:rgba(201,165,82,.2) transparent;
+  box-shadow:0 40px 100px rgba(0,0,0,.7);
+}
+.sp-enq-bd.open .sp-enq-modal{transform:translateY(0) scale(1)}
+.sp-enq-modal::-webkit-scrollbar{width:3px}
+.sp-enq-modal::-webkit-scrollbar-thumb{background:rgba(201,165,82,.2)}
+.sp-enq-top{padding:2.8rem 3rem 0;position:relative}
+.sp-enq-close{
+  position:absolute;top:1.4rem;right:1.4rem;
+  background:none;border:1px solid rgba(201,165,82,.15);cursor:pointer;
+  font-family:var(--sans);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(200,192,174,.38);padding:.38rem .85rem;
+  transition:color .3s,border-color .3s;
+}
+.sp-enq-close:hover{color:rgba(200,192,174,.8);border-color:rgba(201,165,82,.35)}
+.sp-enq-lbl{
+  font-family:var(--sans);font-size:.5rem;font-weight:500;
+  letter-spacing:.36em;text-transform:uppercase;
+  color:rgba(201,165,82,.48);display:block;margin-bottom:.6rem;
+}
+.sp-enq-title{
+  font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.4rem);
+  font-weight:300;color:#e8e0d0;line-height:1.08;margin-bottom:.5rem;
+}
+.sp-enq-sub{font-size:.78rem;color:rgba(200,192,174,.42);line-height:1.85}
+.sp-enq-div{
+  height:1px;margin:2rem 3rem;
+  background:linear-gradient(to right,rgba(201,165,82,.2),transparent);
+}
+.sp-enq-form{padding:0 3rem 3rem}
+.sp-enq-field{margin-bottom:1.8rem;position:relative}
+.sp-enq-field::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;background:var(--gold);
+  transition:width .4s var(--ease);
+}
+.sp-enq-field:focus-within::after{width:100%}
+.sp-enq-field-lbl{
+  font-family:var(--sans);font-size:.5rem;font-weight:500;
+  letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(201,165,82,.48);display:block;margin-bottom:.65rem;
+}
+.sp-enq-input{
+  width:100%;background:transparent;border:none;
+  border-bottom:1px solid rgba(200,192,174,.14);
+  color:#e8e0d0;font-family:var(--sans);
+  font-size:.88rem;font-weight:300;
+  padding:.65rem 0;outline:none;caret-color:var(--gold);
+  transition:border-color .35s;
+}
+.sp-enq-input::placeholder{color:rgba(200,192,174,.22)}
+.sp-enq-input:focus{border-bottom-color:var(--gold)}
+.sp-enq-textarea{min-height:68px;resize:vertical}
+.sp-enq-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.sp-enq-pill-input{display:none}
+.sp-enq-pill-lbl{
+  font-family:var(--sans);font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(200,192,174,.42);border:1px solid rgba(201,165,82,.14);
+  padding:.36rem .95rem;cursor:pointer;
+  transition:border-color .25s,color .25s,background .25s;
+}
+.sp-enq-pill-input:checked + .sp-enq-pill-lbl{
+  border-color:var(--gold);color:var(--gold);background:rgba(201,165,82,.06);
+}
+.sp-enq-pill-lbl:hover{border-color:rgba(201,165,82,.4);color:rgba(201,165,82,.8)}
+.sp-enq-submit{
+  width:100%;padding:1.1rem;margin-top:.5rem;
+  font-family:var(--sans);font-size:.62rem;font-weight:500;
+  letter-spacing:.24em;text-transform:uppercase;
+  color:#080805;background:var(--gold);border:none;cursor:pointer;
+  position:relative;overflow:hidden;transition:transform .25s,box-shadow .3s;
+}
+.sp-enq-submit::before{
+  content:'';position:absolute;inset:0;background:#e2c97e;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease);z-index:0;
+}
+.sp-enq-submit span{position:relative;z-index:1}
+.sp-enq-submit:hover::before{transform:scaleX(1)}
+.sp-enq-submit:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,165,82,.3)}
+.sp-enq-confirm{display:none;text-align:center;padding:3.5rem 3rem}
+.sp-enq-confirm.show{display:block}
+.sp-enq-confirm-icon{
+  width:58px;height:58px;border-radius:50%;
+  border:1px solid rgba(201,165,82,.3);background:rgba(201,165,82,.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;color:var(--gold);margin:0 auto 1.8rem;
+}
+.sp-enq-confirm h3{
+  font-family:var(--serif);font-size:1.8rem;
+  font-weight:300;color:#e8e0d0;margin-bottom:.7rem;
+}
+.sp-enq-confirm p{font-size:.82rem;color:rgba(200,192,174,.48);line-height:2}
+@media(max-width:600px){
+  .sp-enq-top,.sp-enq-form{padding-left:1.8rem;padding-right:1.8rem}
+  .sp-enq-div{margin-left:1.8rem;margin-right:1.8rem}
+}
+
+</style>
+</head>
+<body>
+<div id="nav-holder"></div>
+
+<!-- ══════════════════════════════════════
+     1. HERO
+══════════════════════════════════════════ -->
+<section class="sp-hero" id="sp-hero">
+  <div class="sp-hero-bg" id="sp-hero-bg"></div>
+  <div class="sp-hero-overlay"></div>
+
+  <div class="sp-hero-eyebrow-row">
+    <span class="sp-hero-eyebrow">Grotta Resort · Musanze, Rwanda</span>
+  </div>
+
+  <div class="sp-hero-content">
+    <h1>Discover the<br><em>Spaces</em> of Grotta Resort</h1>
+    <div class="sp-hero-divider" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+    <span class="sp-hero-sub">Volcanic dining, gardens, gathering places and future wellness experiences.</span>
+  </div>
+
+  <div>
+    <nav class="sp-hero-nav" aria-label="Spaces navigation">
+      <button class="sp-hn-item" onclick="goTo('sp-dining')"><span class="ms">restaurant</span>Dining</button>
+      <button class="sp-hn-item" onclick="goTo('sp-relaxation')"><span class="ms">spa</span>Relaxation</button>
+      <button class="sp-hn-item" onclick="goTo('sp-recreation')"><span class="ms">fitness_center</span>Recreation</button>
+      <button class="sp-hn-item" onclick="goTo('sp-moments')"><span class="ms">photo_camera</span>Moments</button>
+      <button class="sp-hn-item" onclick="goTo('sp-corporate')"><span class="ms">groups</span>Corporate</button>
+      <button class="sp-hn-item" onclick="goTo('sp-soon')"><span class="ms">schedule</span>Coming Soon</button>
+    </nav>
+    <div class="sp-hero-scroll" aria-hidden="true">
+      <div class="sp-hero-scroll-icon"></div>
+      <span>Scroll to Explore</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     2. DINING SPACES
+══════════════════════════════════════════ -->
+<section class="sp-spaces" id="sp-dining">
+  <div class="sp-spaces-intro rv">
+    <div>
+      <span class="sp-label">Dining & Drinks</span>
+      <h2>Two spaces for every moment of the evening.</h2>
+    </div>
+    <div>
+      <p>From the full wine and bar list at Fine Dining to the complete dinner menu at the Evening Lounge, Grotta Resort offers two distinct dining spaces that feel unlike anything else in the region.</p>
+      <button onclick="openEnquiry('general')" class="sp-link">Enquire Now →</button>
+    </div>
+  </div>
+
+  <!-- Fine Dining -->
+  <div class="sp-space rv" id="sp-restaurant">
+    <div class="sp-space-img">
+      <img src="images/finedining.png" alt="Fine Dining" loading="lazy" style="object-position:center 38%">
+      <div class="sp-space-img-overlay"></div>
+    </div>
+    <div class="sp-space-body">
+      <span class="sp-space-num">01</span>
+      <span class="sp-label">The Restaurant</span>
+      <h2>Fine Dining</h2>
+      <span class="sp-space-atmosphere">Where local ingredients meet considered cooking.</span>
+      <div class="sp-rule"></div>
+      <p>Our main restaurant is open for dinner every evening, serving Grotta's signature dishes alongside Rwandan and regional comfort food made with highland ingredients.</p>
+      <p>Guests order à la carte from the full dinner menu. Private dining is available on request.</p>
+      <span class="sp-space-hours">Dinner only · Open from 6:00 PM · Reservations recommended</span>
+      <div class="sp-space-highlights">
+        <span class="sp-hl"><span class="ms">restaurant_menu</span> À la carte dinner menu</span>
+        <span class="sp-hl"><span class="ms">eco</span> Seasonal local ingredients</span>
+        <span class="sp-hl"><span class="ms">local_pizza</span> Pasta, pizza & regional comfort food</span>
+        <span class="sp-hl"><span class="ms">groups</span> Private dining on request</span>
+      </div>
+      <div class="sp-space-ctas">
+        <button class="sp-link" onclick="openGrottaMenu('dining', this)">View Menu →</button>
+        <button onclick="openEnquiry('restaurant')" class="sp-link">Enquire Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evening Lounge -->
+  <div class="sp-space rev rv" id="sp-bar">
+    <div class="sp-space-img">
+      <img src="images/evening.png" alt="Evening Lounge" loading="lazy" style="object-position:center 45%">
+      <div class="sp-space-img-overlay"></div>
+    </div>
+    <div class="sp-space-body">
+      <span class="sp-space-num">02</span>
+      <span class="sp-label">Cocktail Bar & Lounge</span>
+      <h2>Evening Lounge</h2>
+      <span class="sp-space-atmosphere">Wine, cocktails and spirits as the highland evening settles in.</span>
+      <div class="sp-rule"></div>
+      <p>Open every evening, the Evening Lounge is home to Grotta's full bar and wine program — the wine cellar, signature and classic cocktails, premium spirits and beer.</p>
+      <p>Open to all guests from 5PM.</p>
+      <span class="sp-space-hours">Open Daily · From 5:00 PM · Open to all guests</span>
+      <div class="sp-space-highlights">
+        <span class="sp-hl"><span class="ms">wine_bar</span> Wine cellar, by the glass or bottle</span>
+        <span class="sp-hl"><span class="ms">local_bar</span> Signature & classic cocktails</span>
+        <span class="sp-hl"><span class="ms">liquor</span> Premium spirits & bottle service</span>
+        <span class="sp-hl"><span class="ms">chair</span> Relaxed lounge seating</span>
+      </div>
+      <div class="sp-space-ctas">
+        <button class="sp-link" onclick="openGrottaMenu('drinks', this)">View Menu →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     RELAXATION SPACES
+══════════════════════════════════════════ -->
+<section class="sp-spaces" id="sp-relaxation" style="background:var(--bg2);border-top:1px solid rgba(201,165,82,.06)">
+  <div class="sp-spaces-intro rv">
+    <div>
+      <span class="sp-label">Relaxation</span>
+      <h2>Pool and gardens for every part of your stay.</h2>
+    </div>
+    <div>
+      <p>The swimming pool and outdoor gardens are available to all guests throughout the day. Both spaces are included with every room and require no reservation.</p>
+    </div>
+  </div>
+
+  <!-- Pool -->
+  <div class="sp-space rev rv" id="sp-gardens" style="background:var(--bg2)">
+    <div class="sp-space-img">
+      <img src="images/DSC04007.JPG" alt="Outdoor Gardens & Terraces" loading="lazy" style="object-position:center 55%">
+      <div class="sp-space-img-overlay"></div>
+    </div>
+    <div class="sp-space-body" style="background:#0e0d0a">
+      <span class="sp-space-num">03</span>
+      <span class="sp-label">Swimming Pool</span>
+      <h2>The Pool</h2>
+      <span class="sp-space-atmosphere">Open every day, included with every room.</span>
+      <div class="sp-rule"></div>
+      <p>The resort swimming pool is open daily and available to all guests at no extra charge. It sits within the resort grounds with views of the surrounding highland landscape.</p>
+      <p>Towels are provided. No booking required.</p>
+      <span class="sp-space-hours">Open Daily · Included with all rooms · No reservation required</span>
+      <div class="sp-space-highlights">
+        <span class="sp-hl"><span class="ms">pool</span> Included with every room</span>
+        <span class="sp-hl"><span class="ms">landscape</span> Highland landscape views</span>
+        <span class="sp-hl"><span class="ms">dry_cleaning</span> Towels provided</span>
+        <span class="sp-hl"><span class="ms">wb_sunny</span> Open from dawn</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gardens -->
+  <div class="sp-space rev rv" id="sp-gardens" style="background:var(--bg2)">
+    <div class="sp-space-img">
+      <img src="images/thegardens.png" alt="Outdoor Gardens & Terraces" loading="lazy" style="object-position:center 55%">
+      <div class="sp-space-img-overlay"></div>
+    </div>
+    <div class="sp-space-body" style="background:#0e0d0a">
+      <span class="sp-space-num">04</span>
+      <span class="sp-label">Outdoor Gardens & Terraces</span>
+      <h2>The Gardens</h2>
+      <span class="sp-space-atmosphere">Landscaped grounds open throughout the day and evening.</span>
+      <div class="sp-rule"></div>
+      <p>The resort gardens and terraces surround the property and are open to all guests. Walk through the farm garden, sit on the highland terraces, or gather at the evening bonfire.</p>
+      <p>The gardens are also used for outdoor dining and private events during warmer months.</p>
+      <span class="sp-space-hours">Always Open · Included with all rooms</span>
+      <div class="sp-space-highlights">
+        <span class="sp-hl"><span class="ms">yard</span> Landscaped gardens & terraces</span>
+        <span class="sp-hl"><span class="ms">grass</span> Working farm garden</span>
+        <span class="sp-hl"><span class="ms">local_fire_department</span> Evening bonfire area</span>
+        <span class="sp-hl"><span class="ms">outdoor_garden</span> Outdoor dining space</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     RECREATION
+══════════════════════════════════════════ -->
+<section class="sp-spaces" id="sp-recreation" style="border-top:1px solid rgba(201,165,82,.06)">
+  <div class="sp-spaces-intro rv">
+    <div>
+      <span class="sp-label">Recreation</span>
+      <h2>An outdoor area for active guests.</h2>
+    </div>
+    <div>
+      <p>The outdoor sports area is available throughout the day. Guided activities and trail access are available nearby through the resort's experiences programme.</p>
+      <a href="experiences.html" class="sp-link">View Activities →</a>
+    </div>
+  </div>
+
+  <!-- Sports Area -->
+  <div class="sp-space rv" id="sp-sports">
+    <div class="sp-space-img">
+      <img src="images/heroexperiences.jpg" alt="Outdoor Sports Area" loading="lazy">
+      <div class="sp-space-img-overlay"></div>
+    </div>
+    <div class="sp-space-body">
+      <span class="sp-space-num">05</span>
+      <span class="sp-label">Outdoor Sports Area</span>
+      <h2>Sports & Activity</h2>
+      <span class="sp-space-atmosphere">Open grounds with highland trail access nearby.</span>
+      <div class="sp-rule"></div>
+      <p>The outdoor sports area is available to all guests during daylight hours. Use the space for informal sport or join a guided activity arranged through the resort.</p>
+      <p>The resort also connects to highland walking trails and cycling routes. Guided and self-guided options are available on request.</p>
+      <span class="sp-space-hours">Open Daily · Daylight Hours · Equipment available on request</span>
+      <div class="sp-space-highlights">
+        <span class="sp-hl"><span class="ms">sports_tennis</span> Open sports area</span>
+        <span class="sp-hl"><span class="ms">hiking</span> Trail access nearby</span>
+        <span class="sp-hl"><span class="ms">electric_bolt</span> E-bike routes available</span>
+        <span class="sp-hl"><span class="ms">fitness_center</span> Guided activities on request</span>
+      </div>
+      <div class="sp-space-ctas">
+        <a href="experiences.html" class="sp-link">View All Activities →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     3. SIGNATURE MOMENTS
+══════════════════════════════════════════ -->
+<section id="sp-moments" style="background:#060504;border-top:1px solid rgba(201,165,82,.07);padding:9rem 0 0">
+  <div class="sp-moments-header rv" style="text-align:center;max-width:620px;margin:0 auto 6rem;padding:0 5vw">
+    <span class="sp-label" style="text-align:center;display:block">Signature Moments</span>
+    <h2 style="font-family:var(--serif);font-size:clamp(2.4rem,5vw,4.2rem);font-weight:300;color:rgba(240,232,213,.9);line-height:1.04;letter-spacing:-.03em;margin-bottom:1rem">How guests experience<br>the spaces at Grotta.</h2>
+    <p style="font-family:var(--sans);font-size:.88rem;font-weight:300;color:var(--text-soft);line-height:2">From a first morning coffee to a final evening cocktail these are the moments that make a stay at Grotta Resort memorable.</p>
+  </div>
+
+  <!-- Hero moment -->
+  <div class="sp-moment-hero rv" style="max-width:1200px;margin:0 auto 2px;padding:0 4vw">
+    <div class="sp-moment-hero-img" style="background-image:url('images/DSC03278.JPG')"></div>
+    <div class="sp-moment-hero-overlay"></div>
+    <div class="sp-moment-hero-content">
+      <span class="sp-moment-hero-tag">Morning · Grotta Resort</span>
+      <h3>Morning in the Highlands</h3>
+      <p>Start your day in the cool highland air — a walk through the gardens, time by the pool, or a quiet moment before the day begins. A good way to begin a stay at Grotta Resort.</p>
+    </div>
+  </div>
+
+  <!-- 4-col grid -->
+  <div class="sp-moments-grid rv" style="max-width:1200px;margin:2px auto 0;padding:0 4vw">
+    <div class="sp-moment-card">
+      <div class="sp-moment-card-bg" style="background-image:url('images/DSC03832.JPG');background-position:center 55%"></div>
+      <div class="sp-moment-card-body">
+        <span class="sp-moment-card-time">Afternoon · The Pool</span>
+        <h4>Time by<br>the Pool</h4>
+        <p>An afternoon without a schedule. The pool is quiet on most days. The highland air keeps things cool.</p>
+      </div>
+    </div>
+    <div class="sp-moment-card">
+      <div class="sp-moment-card-bg" style="background-image:url('images/AV7I3358.jpg');background-position:center 42%"></div>
+      <div class="sp-moment-card-body">
+        <span class="sp-moment-card-time">Sunset · Cocktail Bar</span>
+        <h4>Sunset<br>Cocktails</h4>
+        <p>The bar opens at 5PM. The light changes in the highlands at this hour. A good time for a first drink.</p>
+      </div>
+    </div>
+    <div class="sp-moment-card">
+      <div class="sp-moment-card-bg" style="background-image:url('images/AV7I5065.jpg');background-position:center 40%"></div>
+      <div class="sp-moment-card-body">
+        <span class="sp-moment-card-time">Evening · The Restaurant</span>
+        <h4>Dinner at<br>the Restaurant</h4>
+        <p>An unhurried dinner using ingredients from the highland farms, ordered à la carte. Book ahead.</p>
+      </div>
+    </div>
+    <div class="sp-moment-card">
+      <div class="sp-moment-card-bg" style="background-image:url('images/DSC02796.JPG');background-position:center 35%"></div>
+      <div class="sp-moment-card-body">
+        <span class="sp-moment-card-time">Morning · The Gardens</span>
+        <h4>Garden<br>Walks</h4>
+        <p>The resort gardens are open from early morning. Walk through the farm, sit on the terrace, or find a quiet spot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     4. CORPORATE & GROUPS
+══════════════════════════════════════════ -->
+<section class="sp-corp" id="sp-corporate">
+  <div class="sp-corp-header">
+    <div class="sp-corp-header-left rv from-l">
+      <span class="sp-label">Corporate & Group Gatherings</span>
+      <h2>Professional spaces in a unique highland setting.</h2>
+    </div>
+    <div class="rv from-r d1">
+      <p>Grotta Resort offers two dedicated spaces for corporate groups, conferences, workshops, and large gatherings. Both venues combine a professional setup with the unique environment of a highland volcanic resort.</p>
+      <p>Our events team handles all logistics. Groups can focus on the work or the relaxation — while we take care of everything else.</p>
+      <a href="events.html" class="sp-link">Enquire About Group Bookings →</a>
+    </div>
+  </div>
+
+  <div class="sp-corp-panels">
+    <!-- Conference Room -->
+    <div class="sp-corp-panel rv">
+      <div class="sp-corp-panel-img">
+        <div class="sp-corp-panel-img-ph">
+          <span class="ms" style="font-size:2.8rem;color:rgba(201,165,82,.12);font-variation-settings:'FILL' 0,'wght' 200,'GRAD' 0,'opsz' 40">meeting_room</span>
+          <span style="font-family:var(--sans);font-size:.44rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(201,165,82,.18)">Photo Coming Soon</span>
+        </div>
+      </div>
+      <div class="sp-corp-panel-body">
+        <span class="sp-corp-tag">Indoor Venue</span>
+        <h3>Conference Room</h3>
+        <div class="sp-rule"></div>
+        <p>A dedicated indoor meeting room suitable for presentations, workshops, strategy sessions, and smaller group meetings. Climate-controlled with full presentation facilities.</p>
+        <div class="sp-corp-features">
+          <span class="sp-corp-feat"><span class="ms">present_to_all</span> Presentation screen & equipment</span>
+          <span class="sp-corp-feat"><span class="ms">wifi</span> High-speed Wi-Fi</span>
+          <span class="sp-corp-feat"><span class="ms">ac_unit</span> Climate controlled</span>
+          <span class="sp-corp-feat"><span class="ms">lunch_dining</span> Catering & refreshments available</span>
+        </div>
+        <div class="sp-corp-uses">
+          <span class="sp-corp-use">Meetings</span>
+          <span class="sp-corp-use">Workshops</span>
+          <span class="sp-corp-use">Presentations</span>
+          <span class="sp-corp-use">Strategy Sessions</span>
+          <span class="sp-corp-use">Training</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outdoor Event Tent -->
+    <div class="sp-corp-panel rv d1">
+      <div class="sp-corp-panel-img">
+        <div class="sp-corp-panel-img-ph">
+          <span class="ms" style="font-size:2.8rem;color:rgba(201,165,82,.12);font-variation-settings:'FILL' 0,'wght' 200,'GRAD' 0,'opsz' 40">outdoor_garden</span>
+          <span style="font-family:var(--sans);font-size:.44rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(201,165,82,.18)">Photo Coming Soon</span>
+        </div>
+      </div>
+      <div class="sp-corp-panel-body">
+        <span class="sp-corp-tag">Outdoor Venue</span>
+        <h3>Large Outdoor<br>Event Tent</h3>
+        <div class="sp-rule"></div>
+        <p>A large outdoor event space with tent structure, set in the resort grounds. Suitable for conferences, group dinners, team-building events, and full-resort gatherings with a highland backdrop.</p>
+        <div class="sp-corp-features">
+          <span class="sp-corp-feat"><span class="ms">landscape</span> Set in the resort grounds</span>
+          <span class="sp-corp-feat"><span class="ms">groups</span> Large group capacity</span>
+          <span class="sp-corp-feat"><span class="ms">restaurant</span> Full catering setup available</span>
+          <span class="sp-corp-feat"><span class="ms">tune</span> Flexible configuration</span>
+        </div>
+        <div class="sp-corp-uses">
+          <span class="sp-corp-use">Conferences</span>
+          <span class="sp-corp-use">Team Building</span>
+          <span class="sp-corp-use">Group Dinners</span>
+          <span class="sp-corp-use">Corporate Retreats</span>
+          <span class="sp-corp-use">Private Events</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     5. COMING SOON
+══════════════════════════════════════════ -->
+<section class="sp-soon" id="sp-soon">
+  <div class="sp-soon-inner">
+    <div class="sp-soon-header rv">
+      <div>
+        <span class="sp-label">Coming Soon</span>
+        <h2>Future spaces currently in development.</h2>
+      </div>
+      <div>
+        <p>Grotta Resort is expanding. The two facilities below are currently under development and will open in the coming years. They are not yet available but we are sharing them here so guests can plan future visits.</p>
+      </div>
+    </div>
+    <div class="sp-soon-cards">
+      <!-- Spa -->
+      <div class="sp-soon-card rv">
+        <span class="sp-soon-bg-num">06</span>
+        <span class="sp-soon-badge"><span class="ms">schedule</span> Opening 2027</span>
+        <h3>Spa & Wellness Center</h3>
+        <div class="sp-soon-rule"></div>
+        <p>A full spa and wellness facility inspired by the volcanic highland environment. The space will offer massages, body treatments, and relaxation therapies. Not yet open.</p>
+        <div class="sp-soon-features">
+          <span class="sp-soon-feat"><span class="ms">spa</span> Massage & body treatments</span>
+          <span class="sp-soon-feat"><span class="ms">self_improvement</span> Relaxation & wellness therapies</span>
+          <span class="sp-soon-feat"><span class="ms">volcano</span> Volcanic stone treatments</span>
+          <span class="sp-soon-feat"><span class="ms">water_drop</span> Hydrotherapy facilities</span>
+        </div>
+      </div>
+      <!-- Gaming Room -->
+      <div class="sp-soon-card rv d1">
+        <span class="sp-soon-bg-num">07</span>
+        <span class="sp-soon-badge"><span class="ms">schedule</span> Coming Soon</span>
+        <h3>Teenager Gaming Room</h3>
+        <div class="sp-soon-rule"></div>
+        <p>A dedicated entertainment room for teenage guests. The space will include gaming consoles, large screens, and a social area designed specifically for younger guests. Not yet open.</p>
+        <div class="sp-soon-features">
+          <span class="sp-soon-feat"><span class="ms">sports_esports</span> Gaming consoles & screens</span>
+          <span class="sp-soon-feat"><span class="ms">movie</span> Entertainment area</span>
+          <span class="sp-soon-feat"><span class="ms">groups</span> Social space for teenage guests</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     6. EXPLORE MORE
+══════════════════════════════════════════ -->
+<section class="sp-explore" id="sp-explore-more">
+  <div class="sp-explore-header rv">
+    <h2>Explore More of Grotta Resort</h2>
+    <p>Discover our rooms, experiences, events, and wedding spaces.</p>
+  </div>
+  <div class="sp-explore-grid">
+    <a class="sp-explore-item" href="stay.html">
+      <div class="sp-explore-item-bg" style="background-image:url('images/DSC03527.JPG')"></div>
+      <div class="sp-explore-item-line"></div>
+      <div class="sp-explore-item-body">
+        <span class="sp-explore-item-label">Accommodation</span>
+        <h4>Stay</h4>
+        <span class="sp-explore-item-arrow">View Rooms <span class="ms" style="font-size:.85rem">arrow_forward</span></span>
+      </div>
+    </a>
+    <a class="sp-explore-item" href="weddings.html">
+      <div class="sp-explore-item-bg" style="background-image:url('images/newtent.png');background-position:center 45%"></div>
+      <div class="sp-explore-item-line"></div>
+      <div class="sp-explore-item-body">
+        <span class="sp-explore-item-label">Celebrations</span>
+        <h4>Weddings</h4>
+        <span class="sp-explore-item-arrow">View Venues <span class="ms" style="font-size:.85rem">arrow_forward</span></span>
+      </div>
+    </a>
+    <a class="sp-explore-item" href="experiences.html">
+      <div class="sp-explore-item-bg" style="background-image:url('images/AV7I2003.jpg')"></div>
+      <div class="sp-explore-item-line"></div>
+      <div class="sp-explore-item-body">
+        <span class="sp-explore-item-label">Activities</span>
+        <h4>Experiences</h4>
+        <span class="sp-explore-item-arrow">View Activities <span class="ms" style="font-size:.85rem">arrow_forward</span></span>
+      </div>
+    </a>
+    <a class="sp-explore-item" href="events.html">
+      <div class="sp-explore-item-bg" style="background-image:url('images/AV7I4554.jpg');background-position:center 55%"></div>
+      <div class="sp-explore-item-line"></div>
+      <div class="sp-explore-item-body">
+        <span class="sp-explore-item-label">Gatherings</span>
+        <h4>Events & Retreats</h4>
+        <span class="sp-explore-item-arrow">View Events <span class="ms" style="font-size:.85rem">arrow_forward</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- MENU POPUP (Fine Dining → Dining menu · Evening Lounge → Beverage menu) -->
+<div class="gm-overlay" id="gmOverlay" aria-hidden="true">
+  <div class="gm-overlay-bg" data-gm-close></div>
+  <div class="gm-sheet" role="dialog" aria-modal="true" aria-labelledby="gmTitle" tabindex="-1">
+    <div class="gm-chrome">
+      <div class="gm-sheet-head">
+        <button type="button" class="gm-close" data-gm-close>Close <span aria-hidden="true">✕</span></button>
+        <span class="gm-eyebrow" id="gmEyebrow"></span>
+        <h2 class="gm-title" id="gmTitle"></h2>
+      </div>
+      <nav class="gm-pills" id="gmPills" aria-label="Menu chapters"></nav>
+    </div>
+    <div class="gm-sheet-body" id="gmBody">
+      <div id="gmChapters"></div>
+      <p class="gm-footnote">All prices are in RWF. Please advise us of any dietary requirements or food allergies.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DINING ENQUIRY MODAL ══ -->
+<div class="sp-enq-bd" id="sp-enq-bd" onclick="if(event.target===this)closeEnquiry()">
+  <div class="sp-enq-modal" id="sp-enq-modal">
+    <div class="sp-enq-top">
+      <button class="sp-enq-close" onclick="closeEnquiry()">Close ✕</button>
+      <span class="sp-enq-lbl">Dining Enquiry</span>
+      <h2 class="sp-enq-title">Make a<br>Reservation</h2>
+      <p class="sp-enq-sub">Our team will confirm your reservation within 48 hours.</p>
+    </div>
+    <div class="sp-enq-div"></div>
+    <div class="sp-enq-form" id="sp-enq-form-content">
+      <div class="sp-enq-field">
+        <label class="sp-enq-field-lbl">Full Name</label>
+        <input class="sp-enq-input" type="text" id="sp-enq-name" placeholder="Your name">
+      </div>
+      <div class="sp-enq-field">
+        <label class="sp-enq-field-lbl">Email</label>
+        <input class="sp-enq-input" type="email" id="sp-enq-email" placeholder="your@email.com">
+      </div>
+      <div class="sp-enq-field">
+        <label class="sp-enq-field-lbl">Preferred Date</label>
+        <input class="sp-enq-input" type="text" id="sp-enq-date" placeholder="e.g. Saturday 12 July, 7PM">
+      </div>
+      <div class="sp-enq-field">
+        <label class="sp-enq-field-lbl">Space</label>
+        <div class="sp-enq-pills">
+          <div>
+            <input type="radio" name="sp-enq-space" id="sp-enq-restaurant" class="sp-enq-pill-input" value="Fine Dining">
+            <label class="sp-enq-pill-lbl" for="sp-enq-restaurant">Fine Dining</label>
+          </div>
+          <div>
+            <input type="radio" name="sp-enq-space" id="sp-enq-bar" class="sp-enq-pill-input" value="Evening Lounge">
+            <label class="sp-enq-pill-lbl" for="sp-enq-bar">Evening Lounge</label>
+          </div>
+          <div>
+            <input type="radio" name="sp-enq-space" id="sp-enq-general" class="sp-enq-pill-input" value="General Enquiry" checked>
+            <label class="sp-enq-pill-lbl" for="sp-enq-general">Not Sure Yet</label>
+          </div>
+        </div>
+      </div>
+      <div class="sp-enq-field">
+        <label class="sp-enq-field-lbl">Additional Notes (Optional)</label>
+        <textarea class="sp-enq-input sp-enq-textarea" id="sp-enq-notes" placeholder="Group size, dietary requirements, special occasion..."></textarea>
+      </div>
+      <button class="sp-enq-submit" onclick="submitEnquiry(this)"><span>Send Enquiry →</span></button>
+    </div>
+    <div class="sp-enq-confirm" id="sp-enq-confirm">
+      <div class="sp-enq-confirm-icon">✦</div>
+      <h3>Enquiry Received</h3>
+      <p>Our team will be in touch within 48 hours to confirm your reservation at Grotta Resort.</p>
+    </div>
+  </div>
+</div>
+
+<div id="footer-holder"></div>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+/* ── Official menu data — synced from https://menu.grottaresort.rw/js/main.js ── */
+function mItem(name, price, desc, note) { return { name: name, price: price || "", desc: desc || "", note: note || "" }; }
+function mItem2(name, tot, bottle) { return { name: name, tot: tot, bottle: bottle }; }
+
+const GROTTA_MENU = {
+  dining: {
+    chapters: [
+      {
+        name: "Signature, Starters & Mains",
+        subs: [
+          { name: "Grotta Signature Picks", items: [
+            mItem("Grotta Signature Salad", "16,000 RWF", "Chayote, carrots, onions, lettuce, ginger, candied cashews, orange zest, coriander, mint, citrus dressing."),
+            mItem("Grotta Stlye Fish/Chicken/Pork", "29,000 RWF", "Tossed in our signature glaze and fresh vegetables served with plain rice."),
+            mItem("Barbecue Pork", "27,500 RWF", "Grilled pork fillet finished with our BBQ sauce served with avocado salad and your choice of fried green bananas, plantain, or potato wedges.")
+          ]},
+          { name: "Starters", items: [
+            mItem("Avocado Salad", "15,500 RWF", "Avocados, lettuce, tomatoes, onions, carrots served with garlic bread."),
+            mItem("+ Crispy Chicken Breast", "5,000 RWF"),
+            mItem("Ginger & Carrot Soup", "15,000 RWF", "Served with toasted bread"),
+            mItem("Creamy Pumpkin Soup", "15,000 RWF", "Served with toasted bread")
+          ]},
+          { name: "Resort Mains", items: [
+            mItem("Steak & Fries", "28,500 RWF", "Pan seared beef fillet served with fries, mixed vegetables and creamy pepper sauce."),
+            mItem("Roasted Chicken Tigh", "23,500 RWF", "Deboned chicken leg, creamy mushroom sauce mixed vegetables and your choice of rice, plantain fries or mashed potatoes."),
+            mItem("Grilled Chicken Breast", "23,500 RWF", "Vegetables, tomato sauce and your choice of rice, fries, plantain, or mashed potatoes"),
+            mItem("Sweet & Tangy Barbecue Chicken Wings", "21,500 RWF", "Chicken wings finished with rich BBQ sauce served with fries, or plantain."),
+            mItem("Loaded Fries with Crispy Chicken", "20,500 RWF", "Fries, crispy chicken, cheese drizzled with our house sauce."),
+            mItem("Avocado Chicken Club Sandwich", "21,500 RWF", "Avocado, chicken, onion, tomato, lettuce, fried egg, house sauce, toasted breads, and fries."),
+            mItem("Club Wrap", "22,500 RWF", "Avocado, tomato, cucumber, onion, lettuce, and your choice of chicken, beef or fish wrapped in tortilla with our house sauce"),
+            mItem("Double Cheeseburger", "20,000 RWF", "Served with fries"),
+            mItem("Panseared Tilapia", "24,500 RWF", "Served with root vegetables, creamy mushroom sauce and your choice of mashed potatoes, plantain, fries or rice."),
+            mItem("Vegetable Curry", "19,500 RWF", "Sweetpotato, green banana, seasonal vegetables, curry and coconut milk.")
+          ]}
+        ]
+      },
+      {
+        name: "Pasta, Regional, Platters & Sweets",
+        subs: [
+          { name: "Pasta", items: [
+            mItem("Chicken & Mushroom Creamy Penne", "19,500 RWF", "Served with garlic bread"),
+            mItem("Classic Spaghetti Bolognese", "19,500 RWF", "Served with garlic bread.")
+          ]},
+          { name: "Our Pizza Selection", items: [
+            mItem("Margherita Pizza", "15,000 RWF"),
+            mItem("Hawaiian Pizza", "16,500 RWF")
+          ]},
+          { name: "Rwandan & Regional Comfort", items: [
+            mItem("Agatogo", "20,000 RWF", "Green banana stew with your choice of beef or chicken."),
+            mItem("Beef Boilo", "25,000 RWF", "With vegetable, green banana and potatoes"),
+            mItem("Ubugali & Isombe", "22,500 RWF", "With peanut sauce.")
+          ]},
+          { name: "Family Platters", items: [
+            mItem("Whole Baked Tilapia (3kg)", "60,000 RWF", "Served with 3 portions of french fries (1 hour)"),
+            mItem("Whole Oven-Roasted Chicken", "55,000 RWF", "Served with 3 portions of french fries (1 hour)")
+          ]},
+          { name: "Sweet Treats", items: [
+            mItem("Double Chocolate Cake", "18,000 RWF"),
+            mItem("Fruit Salad with Mint and Honey", "9,500 RWF"),
+            mItem("Ice Cream Sundae", "14,000 RWF")
+          ]},
+          { name: "Kids' Corner", items: [
+            mItem("Mini Sliders", "15,000 RWF", "With french fries and coleslaw"),
+            mItem("Mini Margherita Pizza", "10,000 RWF"),
+            mItem("Chicken Nuggets", "14,000 RWF", "Served with fries"),
+            mItem("Penne Pasta with Tomato Sauce", "10,000 RWF")
+          ]}
+        ]
+      }
+    ]
+  },
+  drinks: {
+    chapters: [
+      {
+        name: "Non-Alcoholic Selection",
+        subs: [
+          { name: "Classic Mocktails", items: [
+            mItem("Virgin Mojito","9,000 RWF"), mItem("Virgin Grotta Lagoon","10,000 RWF"), mItem("Virgin Rainbow Paradise","10,000 RWF"),
+            mItem("Lemonade Classic","16,000 RWF","Soda, simple syrup, lemon"),
+            mItem("Lemonade Flavored","17,000 RWF","Soda, simple syrup, lemon and your choice of flavour"),
+            mItem("Detox","20,000 RWF","Cucumber, lemon, pineapple, ginger, simple syrup"),
+            mItem("Virgin Piña Colada","20,000 RWF","Pineapple juice, cream of coconut, lime juice")
+          ]},
+          { name: "Fresh Juices", items: [ mItem("Passion Fruit Juice","7,000 RWF"), mItem("Cucumber & Pineapple Juice","7,000 RWF"), mItem("Mango Juice","7,000 RWF"), mItem("Watermelon Juice","7,000 RWF"), mItem("Mixed Fruit Juice (3 fruits of your choice)","9,000 RWF") ]},
+          { name: "Smoothies", items: [ mItem("Gym Smoothie","10,000 RWF"), mItem("Mango Banana Smoothie","9,000 RWF"), mItem("Avocado Smoothie","9,000 RWF") ]},
+          { name: "Milkshakes", items: [ mItem("Vanilla Milkshake","9,000 RWF"), mItem("Strawberry Milkshake","9,000 RWF"), mItem("Chocolate Milkshake","9,000 RWF") ]},
+          { name: "Soft Drinks", items: [ mItem("Water","3,000 RWF"), mItem("Sparkling Water","3,000 RWF"), mItem("Soda","3,000 RWF"), mItem("Panaché","3,000 RWF") ]},
+          { name: "Coffee", items: [
+            mItem("Espresso","3,000 RWF"), mItem("Double Espresso","3,000 RWF"), mItem("Americano","5,000 RWF"), mItem("Grotta Africana","5,000 RWF"), mItem("Cappuccino","5,000 RWF"), mItem("Café Latte","5,000 RWF"), mItem("Caramel Latte","8,000 RWF"), mItem("Café Mocha","5,000 RWF"),
+            mItem("Vanilla Latte","6,000 RWF"), mItem("Cortado","5,000 RWF"), mItem("Piccolo","5,000 RWF"), mItem("Flat White","5,500 RWF"), mItem("Macchiato","4,500 RWF")
+          ]},
+          { name: "Iced Coffee", items: [
+            mItem("Iced Americano","5,000 RWF"), mItem("Iced Latte","5,500 RWF"), mItem("Iced Vanilla Latte","6,000 RWF"),
+            mItem("Iced Mocha","6,000 RWF"), mItem("Frappuccino","6,500 RWF"), mItem("Affogato Coffee","7,000 RWF"),
+            mItem("Coffee Milkshake","10,000 RWF","Vanilla ice cream blended with chilled coffee and vanilla syrup"),
+            mItem("Vanilla Iced Coffee Float","7,000 RWF","A scoop of vanilla ice cream floating on sweet iced coffee"),
+            mItem("Coffee Frappe","8,000 RWF","Blended with ice until smooth, topped with whipped cream")
+          ]},
+          { name: "Signature Coffee", items: [
+            mItem("Grotta Sunrise Latte","7,000 RWF"), mItem("Champions Espresso Cream","7,000 RWF"),
+            mItem("Grotta Bloom Coffee Latte","8,000 RWF"), mItem("Grotta Cinnamon Latte","7,000 RWF")
+          ]},
+          { name: "Cocktail Coffee", items: [
+            mItem("Iced Coffee Lemon Soda","10,000 RWF"), mItem("Espresso Bomb","10,000 RWF"), mItem("Grotta Kissed Espresso","10,000 RWF"),
+            mItem("Coffee Mojito","10,000 RWF"), mItem("Iced Tonic Espresso","10,000 RWF")
+          ]},
+          { name: "Tea", items: [
+            mItem("African Tea","5,000 RWF"), mItem("Dawa Tea","5,000 RWF"), mItem("Hibiscus Tea","4,000 RWF"), mItem("Lemon & Black Tea","4,000 RWF"), mItem("Herbal Tea (Rosemary, Lemongrass, Mint)","4,000 RWF"), mItem("Hot Chocolate","6,000 RWF"),
+            mItem("Black Tea","5,000 RWF"), mItem("Lemon Tea","7,500 RWF"), mItem("Ginger Tea","7,500 RWF"), mItem("Mint Tea","7,500 RWF"),
+            mItem("Green Tea","6,000 RWF"), mItem("Spiced Tea","6,500 RWF"), mItem("Cinnamon Tea","7,500 RWF"), mItem("Masala Chai","6,500 RWF"),
+            mItem("Hot Milk","4,500 RWF"), mItem("Hot Water","3,600 RWF")
+          ]},
+          { name: "Premier & Special Tea", items: [
+            mItem("Mango, Lemon & Ginger Tea","7,000 RWF"), mItem("Chamomile Flowers Tea","6,500 RWF"),
+            mItem("Detox Herbal Tea","6,500 RWF"), mItem("Passion Fruit Iced Tea","7,500 RWF")
+          ]}
+        ]
+      },
+      {
+        name: "Wine Cellar",
+        subs: [
+          { name: "Red Wine — By the Glass", items: [ mItem("Drostdy Hof Red Dry Wine","10,000 RWF"), mItem("Cellar Cask Red Sweet Wine","10,000 RWF") ]},
+          { name: "Red Wine — By the Bottle", items: [
+            mItem("Robertson Winery Sweet Red","80,000 RWF"), mItem("Gérard Bertrand Réserve Spéciale Merlot","90,000 RWF"),
+            mItem("Principato Merlot","80,000 RWF"), mItem("Gérard Bertrand Or & Azur Rouge Shiraz","90,000 RWF"),
+            mItem("Grand Sud Merlot","80,000 RWF"), mItem("Bosman Generation 8 Cabernet Sauvignon","100,000 RWF"),
+            mItem("Bosman Generation 8 Shiraz","100,000 RWF"), mItem("Spier Signature Pinotage","70,000 RWF"),
+            mItem("Kanonkop Kadette Cape Blend","120,000 RWF")
+          ]},
+          { name: "Rosé", items: [ mItem("Provence Rose","40,000 RWF"), mItem("White Zinfandel","35,000 RWF") ]},
+          { name: "White Wine — By the Glass", items: [ mItem("Drostdy Hof Dry White Wine","10,000 RWF"), mItem("Cellar Cask Sweet White Wine","10,000 RWF") ]},
+          { name: "White Wine — By the Bottle", items: [
+            mItem("Paul Cluver Village Riesling (Sweet)","100,000 RWF"), mItem("Robertson Sweet White","80,000 RWF"),
+            mItem("Secret Safari Sweet White","80,000 RWF"), mItem("Kaapzicht Chenin Blanc (Medium)","100,000 RWF"),
+            mItem("Bruce Jack Lifestyle Sauvignon Blanc (Dry)","80,000 RWF"), mItem("Spier Signature Chardonnay (Dry)","80,000 RWF"),
+            mItem("Robertson Dry White Wine","80,000 RWF")
+          ]},
+          { name: "Sparkling Wine", items: [
+            mItem("Signore Prosecco","120,000 RWF"), mItem("Mionetto Prosecco","120,000 RWF"), mItem("Masottina","120,000 RWF"),
+            mItem("Freixenet","120,000 RWF"), mItem("Châteaux de Mauny","120,000 RWF"), mItem("Pinta Negra Sparkling","120,000 RWF")
+          ]},
+          { name: "Champagne", items: [ mItem("Moët & Chandon","400,000 RWF"), mItem("Laurent-Perrier","300,000 RWF") ]}
+        ]
+      },
+      {
+        name: "Cocktail & Beer",
+        subs: [
+          { name: "Grotta Signature Cocktails", items: [
+            mItem("Kari Kiss","25,000 RWF","Kari gin, tree tomato, tonic soda, simple syrup"),
+            mItem("Kari Kalon","25,000 RWF","Kari gin, fresh lime juice, simple syrup, champagne"),
+            mItem("Grotta Kari","25,000 RWF","Kari vodka, passion juice, chili, simple syrup, sparkling water"),
+            mItem("Kivu Kari","25,000 RWF","Kari gin, sweet vermouth, Campari, muddled orange, sprig of rosemary"),
+            mItem("Bright Kari","25,000 RWF","Kari vodka, Kari gin, strawberry syrup, chickpea brine")
+          ]},
+          { name: "Classic Cocktails", items: [
+            mItem("Long Island Iced Tea","25,000 RWF","Vodka, gin, rum, tequila, triple sec, cola"),
+            mItem("Margarita","20,000 RWF","Tequila, triple sec, lime juice, salt rim"),
+            mItem("Classic Mojito","20,000 RWF","White rum, lime, mint, sugar, soda water"),
+            mItem("Blue Lagoon","20,000 RWF","White rum, coconut cream, pineapple juice"),
+            mItem("Classic Vodka","20,000 RWF","White rum, lime juice, simple syrup")
+          ]},
+          { name: "Whiskey-Based Cocktails", items: [
+            mItem("Old Fashioned","25,000 RWF","Classic mix of bourbon, sugar and bitters"),
+            mItem("Manhattan","25,000 RWF","Bold blend of bourbon and sweet vermouth"),
+            mItem("Whiskey Sour","25,000 RWF","Tangy and smooth, with fresh lemon and sugar"),
+            mItem("Boulevardier","25,000 RWF","Bourbon, Campari and sweet vermouth")
+          ]},
+          { name: "Vodka-Based Cocktails", items: [
+            mItem("Espresso Martini","25,000 RWF","Chilled vodka and espresso"),
+            mItem("Cosmopolitan","25,000 RWF","Stylish vodka, cranberry and citrus"),
+            mItem("Dirty Martini","25,000 RWF","Vodka with a savory olive twist")
+          ]},
+          { name: "Gin-Based Cocktails", items: [
+            mItem("Dry Martini","25,000 RWF","Gin and vermouth, plain and classic"),
+            mItem("Negroni","25,000 RWF","Bold mix of gin, Campari and vermouth"),
+            mItem("French 75","25,000 RWF","Bubbly blend of gin and champagne"),
+            mItem("Tom Collins","25,000 RWF","Citrusy gin fizz with soda")
+          ]},
+          { name: "Rum-Based Cocktails", items: [
+            mItem("Daiquiri","25,000 RWF","Simple mix of rum, lime and sugar"),
+            mItem("Mai Tai","25,000 RWF","Tropical blend of rums and citrus")
+          ]},
+          { name: "Brandy / Cognac-Based Cocktails", items: [
+            mItem("Sidecar","40,000 RWF","Citrusy and smooth with a cognac base"),
+            mItem("Vieux Carré","40,000 RWF","Rich, complex New Orleans classic")
+          ]},
+          { name: "Spritz & Sparkling Cocktails", items: [
+            mItem("Aperol Spritz","30,000 RWF","Bright and bubbly with orange notes"),
+            mItem("Campari Spritz","30,000 RWF","Bitter and refreshing sparkling blend"),
+            mItem("Limoncello Spritz","30,000 RWF","Zesty lemon with bubbly prosecco"),
+            mItem("Negroni Sbagliato","30,000 RWF","A lighter, sparkling Negroni"),
+            mItem("Passion Fruit Spritz","30,000 RWF","Tropical and fruity prosecco cocktail")
+          ]},
+          { name: "Strong Cocktails (Up to 5 Shorts)", items: [
+            mItem("Adios MF","25,000 RWF","Powerful mix of spirits with a blue twist")
+          ]},
+          { name: "Tequila-Based Cocktails", items: [
+            mItem("Tequila Sunrise","25,000 RWF","Vibrant tequila, orange and grenadine")
+          ]},
+          { name: "Beer", items: [
+            mItem("Mutzig","7,000 RWF"), mItem("Amstel","5,000 RWF"), mItem("Mutzig","5,000 RWF"),
+            mItem("Heineken","5,000 RWF"), mItem("Virunga","5,000 RWF"), mItem("Skol Malt","5,000 RWF")
+          ]}
+        ]
+      },
+      {
+        name: "Bar Bottle Service",
+        twoPrice: true,
+        subs: [
+          { name: "Rum", items: [ mItem2("Bacardi White","7,000","100,000"), mItem2("Bacardi Black","7,000","100,000"), mItem2("Captain Morgan","7,000","100,000") ]},
+          { name: "Vodka", items: [
+            mItem2("Kari Vodka","8,000","200,000"), mItem2("Absolut Vodka","8,000","120,000"), mItem2("Absolut Mandrin","7,000","100,000"),
+            mItem2("Absolut Mango","7,000","100,000"), mItem2("Absolut Vanilla","7,000","100,000"), mItem2("Smirnoff Vodka","5,000","60,000")
+          ]},
+          { name: "Liqueur", items: [
+            mItem2("Amarula","20,000","110,000"), mItem2("Jägermeister","20,000","150,000"), mItem2("Baileys Cream","30,000","200,000"),
+            mItem2("Malibu","12,000","140,000"), mItem2("Kahlúa","12,000","120,000"), mItem2("Cointreau","10,000","250,000"),
+            mItem2("Limoncello","16,000","150,000"), mItem2("Dicapri","16,000","150,000")
+          ]}
+        ]
+      },
+      {
+        name: "Premium Spirits",
+        twoPrice: true,
+        subs: [
+          { name: "Gin", items: [ mItem2("Gordon's","7,000","120,000"), mItem2("Beefeater Dry Gin","7,000","120,000"), mItem2("Beefeater Pink Gin","5,000","90,000"), mItem2("Hendrick's Gin","10,000","300,000") ]},
+          { name: "Aperitif", items: [ mItem2("Martini Bianco","15,000","110,000"), mItem2("Campari","8,000","120,000") ]},
+          { name: "Tequila", items: [ mItem2("Tequila Camino","5,000","100,000"), mItem2("Olmeca Tequila","10,000","150,000"), mItem2("Olmeca Tequila Silver","10,000","150,000") ]},
+          { name: "Whisky", items: [
+            mItem2("Glenfiddich 12","10,000","300,000"), mItem2("Glenfiddich 15","15,000","350,000"), mItem2("Chivas Regal","10,000","220,000"),
+            mItem2("Jack Daniel's","12,000","180,000"), mItem2("Jameson Irish","8,000","220,000"), mItem2("Jameson Irish Barrel","10,000","180,000"),
+            mItem2("Johnnie Walker Black Label","12,000","180,000"), mItem2("Johnnie Walker Red Label","7,000","160,000"),
+            mItem2("Johnnie Walker Double Black","12,000","220,000"), mItem2("Grant's","12,000","180,000")
+          ]},
+          { name: "Cognac", items: [
+            mItem2("Martell VS","20,000","350,000"), mItem2("Martell VSOP","25,000","500,000"), mItem2("St-Rémy XO","30,000","850,000"),
+            mItem2("Courvoisier","24,000","400,000"), mItem2("Rémy Martin VSOP","25,000","500,000"), mItem2("Rémy Martin XO","28,000","650,000"),
+            mItem2("Hennessy VS","20,000","350,000"), mItem2("Hennessy VSOP","25,000","400,000")
+          ]}
+        ]
+      },
+      {
+        name: "Breakfast Buffet",
+        subs: [
+          { name: "Daily Hot Breakfast", items: [
+            mItem("Monday", "", "French toast · Chipolata · Fried green bananas · Mushrooms · Baked beans · Grilled tomatoes"),
+            mItem("Tuesday", "", "Pancake with banana · Chicken sausage · Mushrooms · Grilled tomatoes · Baked beans · Fried Mizuzu"),
+            mItem("Wednesday", "", "Waffles · Mini beef burger · Hash browns · Vegetable ratatouille · Creamy spinach · Fried green bananas"),
+            mItem("Thursday", "", "Roasted potatoes · Mushrooms · Scrambled eggs · Baked beans · French toast with banana · Pork sausage"),
+            mItem("Friday", "", "Mushroom quiche · Roasted potatoes · Pancakes · Roasted baby zucchini · Green bananas with onions · Mini beef burger"),
+            mItem("Saturday", "", "Waffles · Mushrooms · Baked beans · Hash browns · Beef sausage · Grilled tomatoes"),
+            mItem("Sunday", "", "Scrambled eggs · Vegetable ratatouille · Mini beef burgers · Pancakes · Roasted potatoes · Spinach quiche")
+          ]},
+          { name: "Served Every Day", items: [
+            mItem("From the Cheese & Deli Table", "", "Cheeseboard"),
+            mItem("Fresh & Healthy", "", "Avocado plate · Selection of yogurts · Fresh fruit · Breakfast salad"),
+            mItem("Bakery", "", "Pastry selection · Assortment of breads"),
+            mItem("Juice Bar", "", "Three fresh juices", "Please ask our breakfast team about today's selection.")
+          ]}
+        ]
+      }
+    ]
+  }
+};
+
+/* ── Menu popup: Fine Dining → dining menu · Evening Lounge → drinks (beverage) menu ── */
+const GM_META = {
+  dining: { eyebrow: 'Grotta Resort · Dining Menu', title: 'Dining' },
+  drinks: { eyebrow: 'Grotta Resort · Beverage Menu', title: 'Beverage' }
+};
+
+function gmSlug(str){ return str.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }
+
+const gmOverlay = document.getElementById('gmOverlay');
+const gmSheet = gmOverlay.querySelector('.gm-sheet');
+const gmEyebrowEl = document.getElementById('gmEyebrow');
+const gmTitleEl = document.getElementById('gmTitle');
+const gmPillsEl = document.getElementById('gmPills');
+const gmChaptersEl = document.getElementById('gmChapters');
+const gmBodyEl = document.getElementById('gmBody');
+let gmLastFocused = null;
+let gmChapterObserver = null;
+
+function gmRenderItem(it, twoPrice){
+  let html = `<div class="menu-item"><div class="menu-item-row"><span class="menu-item-name">${it.name}</span>`;
+  if(twoPrice){
+    html += `<div class="menu-item-prices">
+      <div class="menu-price-col"><span class="menu-price-label">Tot</span><span class="menu-price-val">${it.tot} RWF</span></div>
+      <div class="menu-price-col"><span class="menu-price-label">Bottle</span><span class="menu-price-val">${it.bottle} RWF</span></div>
+    </div>`;
+  } else if(it.price){
+    html += `<span class="menu-item-price">${it.price}</span>`;
+  }
+  html += `</div>`;
+  if(it.desc) html += `<p class="menu-item-desc">${it.desc}</p>`;
+  if(it.note) html += `<p class="menu-item-note">${it.note}</p>`;
+  html += `</div>`;
+  return html;
+}
+
+function gmRenderMenu(key){
+  const meta = GM_META[key];
+  const data = GROTTA_MENU[key];
+  if(!meta || !data) return;
+
+  gmEyebrowEl.textContent = meta.eyebrow;
+  gmTitleEl.textContent = meta.title;
+
+  let pillsHtml = '';
+  let chaptersHtml = '';
+  data.chapters.forEach((chapter, i)=>{
+    const chapId = 'gm-' + key + '-' + gmSlug(chapter.name);
+    pillsHtml += `<button type="button" class="gm-pill${i===0?' active':''}" data-target="${chapId}">${chapter.name}</button>`;
+    chaptersHtml += `<div class="menu-chapter" id="${chapId}"><div class="menu-chapter-title">${chapter.name}</div><div class="menu-grid">`;
+    chapter.subs.forEach(sub=>{
+      chaptersHtml += `<div class="menu-sub"><div class="menu-sub-title">${sub.name}</div>`;
+      sub.items.forEach(it=>{ chaptersHtml += gmRenderItem(it, !!chapter.twoPrice); });
+      chaptersHtml += `</div>`;
+    });
+    chaptersHtml += `</div></div>`;
+  });
+
+  gmPillsEl.innerHTML = pillsHtml;
+  gmChaptersEl.innerHTML = chaptersHtml;
+
+  gmPillsEl.querySelectorAll('.gm-pill').forEach(pill=>{
+    pill.addEventListener('click', ()=>{
+      const target = document.getElementById(pill.getAttribute('data-target'));
+      if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  if(gmChapterObserver) gmChapterObserver.disconnect();
+  const chapters = gmChaptersEl.querySelectorAll('.menu-chapter');
+  if('IntersectionObserver' in window){
+    gmChapterObserver = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const match = gmPillsEl.querySelector(`[data-target="${entry.target.id}"]`);
+          if(match){
+            gmPillsEl.querySelectorAll('.gm-pill').forEach(p=>p.classList.remove('active'));
+            match.classList.add('active');
+          }
+        }
+      });
+    }, { root: gmBodyEl, threshold: 0.2, rootMargin: '-10% 0px -60% 0px' });
+    chapters.forEach(c=>gmChapterObserver.observe(c));
+  }
+}
+
+function gmGetFocusable(){ return gmSheet.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])'); }
+function gmTrapFocus(e){
+  if(e.key !== 'Tab') return;
+  const focusable = gmGetFocusable();
+  if(!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+}
+function gmOnKeydown(e){ if(e.key === 'Escape') closeGrottaMenu(); gmTrapFocus(e); }
+
+function openGrottaMenu(key, trigger){
+  gmLastFocused = trigger || document.activeElement;
+  gmRenderMenu(key);
+  gmBodyEl.scrollTop = 0;
+  gmOverlay.classList.add('open');
+  gmOverlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  document.addEventListener('keydown', gmOnKeydown);
+  const closeBtn = gmSheet.querySelector('.gm-close');
+  if(closeBtn) closeBtn.focus();
+}
+function closeGrottaMenu(){
+  gmOverlay.classList.remove('open');
+  gmOverlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  document.removeEventListener('keydown', gmOnKeydown);
+  if(gmLastFocused && typeof gmLastFocused.focus === 'function') gmLastFocused.focus();
+}
+gmOverlay.querySelectorAll('[data-gm-close]').forEach(el=>el.addEventListener('click', closeGrottaMenu));
+
+function goTo(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Scroll reveal
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');rvObs.unobserve(e.target);}});
+},{threshold:0.07});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+  
+// Parallax hero
+const heroBg=document.getElementById('sp-hero-bg');
+window.addEventListener('scroll',()=>{
+  if(heroBg)heroBg.style.transform=`translateY(${window.scrollY*.28}px)`;
+},{passive:true});
+
+// ── Dining Enquiry Modal ─────────────────────────────────────
+function openEnquiry(space) {
+  document.getElementById('sp-enq-form-content').style.display = 'block';
+  document.getElementById('sp-enq-confirm').classList.remove('show');
+  document.getElementById('sp-enq-name').value = '';
+  document.getElementById('sp-enq-email').value = '';
+  document.getElementById('sp-enq-date').value = '';
+  document.getElementById('sp-enq-notes').value = '';
+
+  const map = {
+    'restaurant': 'sp-enq-restaurant',
+    'bar':        'sp-enq-bar',
+    'general':    'sp-enq-general'
+  };
+  const radioId = map[space] || 'sp-enq-general';
+  const radio = document.getElementById(radioId);
+  if (radio) radio.checked = true;
+
+  document.getElementById('sp-enq-modal').scrollTop = 0;
+  document.getElementById('sp-enq-bd').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEnquiry() {
+  document.getElementById('sp-enq-bd').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeEnquiry(); }
+});
+
+function submitEnquiry(btn) {
+  const name  = document.getElementById('sp-enq-name').value.trim();
+  const email = document.getElementById('sp-enq-email').value.trim();
+  if (!name || !email) {
+    btn.style.outline = '1px solid rgba(201,80,60,.5)';
+    setTimeout(() => btn.style.outline = '', 1400);
+    return;
+  }
+  const date    = document.getElementById('sp-enq-date').value.trim();
+  const notes   = document.getElementById('sp-enq-notes').value.trim();
+  const spaceEl = document.querySelector('input[name="sp-enq-space"]:checked');
+  const space   = spaceEl ? spaceEl.value : 'Not specified';
+
+  const subject = encodeURIComponent('Dining Enquiry - ' + name);
+  const body = encodeURIComponent(
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n' +
+    'Preferred Date: ' + (date || 'Not specified') + '\n' +
+    'Space: ' + space + '\n\n' +
+    'Notes:\n' + (notes || 'None')
+  );
+
+  window.location.href = 'mailto:reservation@grottaresort.rw?subject=' + subject + '&body=' + body;
+
+  document.getElementById('sp-enq-form-content').style.display = 'none';
+  document.getElementById('sp-enq-confirm').classList.add('show');
+}
+
+</script>
+</body>
+</html>

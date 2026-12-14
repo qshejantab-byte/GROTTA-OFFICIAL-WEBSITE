@@ -1,0 +1,1941 @@
+{
+ "meta": {
+  "kb_version": "0.1.0-draft",
+  "review_status": "DRAFT: NOT management approved. Generated from the catalogue; no human has signed off.",
+  "generated_at": "2026-11-19T08:11:18.199Z",
+  "authoritative_source": "js/experiences-data.js",
+  "source_sha256": "f0a0331600991041d891a7bd42a4b48dc3cec0679e1e1b7c2a65e7e41fa800e1",
+  "source_bytes": 42989,
+  "record_count": 42,
+  "last_reviewed": null,
+  "owner": "TO BE NAMED BY MANAGEMENT",
+  "currency": "USD",
+  "status_legend": {
+   "verified": "Published in the catalogue as a management-approved fact, with no open question on this field.",
+   "pending": "Published, but an open management question (Q-code) concerns it. May be stated only with the team-confirms caveat.",
+   "unavailable": "Not published (null or none). Must be answered \"not published; the team can confirm\". Never guessed."
+  },
+  "note": "An empty conditions list means \"no conditions published\", NOT \"no conditions apply\"."
+ },
+ "categories": [
+  {
+   "key": "signature",
+   "scope": "resort",
+   "title": "Signature",
+   "sub": "Underground, at the resort."
+  },
+  {
+   "key": "wellness",
+   "scope": "resort",
+   "title": "Wellness & Fitness",
+   "sub": "Restore, rebalance, and breathe."
+  },
+  {
+   "key": "sport",
+   "scope": "resort",
+   "title": "Sport & Traditional Games",
+   "sub": "Movement and play."
+  },
+  {
+   "key": "dining",
+   "scope": "resort",
+   "title": "Dining & Evenings",
+   "sub": "Taste the highlands. Gather after dark."
+  },
+  {
+   "key": "farm",
+   "scope": "resort",
+   "title": "Farm, Gardens & Heritage",
+   "sub": "Simple, grounded, and close to home."
+  },
+  {
+   "key": "soon",
+   "scope": "resort",
+   "title": "Coming Soon",
+   "sub": "Not yet open. Not available to book."
+  },
+  {
+   "key": "wildlife",
+   "scope": "beyond",
+   "title": "Wildlife & Volcanoes",
+   "sub": "Gorillas, golden monkeys, and the Virunga range."
+  },
+  {
+   "key": "adventure",
+   "scope": "beyond",
+   "title": "Active & Outdoors",
+   "sub": "Move through the landscape."
+  },
+  {
+   "key": "culture",
+   "scope": "beyond",
+   "title": "Culture & People",
+   "sub": "Rwanda as it is lived."
+  },
+  {
+   "key": "taste",
+   "scope": "beyond",
+   "title": "Taste of Rwanda",
+   "sub": "Flavours rooted in the highlands."
+  },
+  {
+   "key": "group",
+   "scope": "beyond",
+   "title": "Group Experiences",
+   "sub": "Shared discoveries."
+  }
+ ],
+ "experiences": [
+  {
+   "id": "cave-exploration",
+   "name": "Cave Exploration",
+   "scope": "resort",
+   "category": "signature",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A guided walk through the volcanic cave chambers at the resort: rock shaped over millennia, cool air, low light and a very particular quiet.",
+   "highlights": [
+    "Expert guide included",
+    "Headlamps & safety equipment provided",
+    "Photography opportunities throughout"
+   ],
+   "price": {
+    "type": "on-request",
+    "amount": null,
+    "currency": "USD",
+    "display": "On request"
+   },
+   "price_basis": null,
+   "duration": "1–2 hours",
+   "inclusion": "on-request",
+   "booking": "on-request",
+   "conditions": [
+    "For in-house guests, subject to safety, availability and management approval."
+   ],
+   "journeys": [
+    "wildlife-explorer",
+    "family-discovery"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "pending",
+    "location": "verified",
+    "conditions": "verified",
+    "journeys": "pending"
+   },
+   "open_questions": [
+    "Q-CAVE-PRICE",
+    "Q-CAVE-PKG"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 159,
+    "record": "cave-exploration"
+   }
+  },
+  {
+   "id": "pool-jacuzzi",
+   "name": "Pool & Outdoor Jacuzzi",
+   "scope": "resort",
+   "category": "wellness",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A pool and an outdoor jacuzzi facing the volcanic landscape. Steam rises against the cool highland air; towels and refreshments are provided.",
+   "highlights": [
+    "Open daily",
+    "Outdoor jacuzzi with volcano views",
+    "Towels & refreshments provided"
+   ],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "All day",
+   "inclusion": "in-house",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [
+    "wellness-escape"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "pending",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-INHOUSE-WORDING"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 166,
+    "record": "pool-jacuzzi"
+   }
+  },
+  {
+   "id": "infrared-sauna",
+   "name": "Infra-red Sauna",
+   "scope": "resort",
+   "category": "wellness",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "Gentle infra-red heat in a quiet space at altitude. Private sessions are available for guests who want an hour to themselves.",
+   "highlights": [
+    "Private sessions bookable",
+    "Infra-red heat therapy"
+   ],
+   "price": {
+    "type": "from",
+    "amount": 25,
+    "currency": "USD",
+    "display": "From $25"
+   },
+   "price_basis": "per session",
+   "duration": "Per session",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [
+    "Private sessions bookable."
+   ],
+   "journeys": [
+    "wellness-escape"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "verified",
+    "price_basis": "verified",
+    "duration": "pending",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "verified",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-SAUNA-DURATION"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 171,
+    "record": "infrared-sauna"
+   }
+  },
+  {
+   "id": "gym",
+   "name": "Gym & Training",
+   "scope": "resort",
+   "category": "wellness",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A well-equipped gym with large windows toward the volcano peaks, open daily.",
+   "highlights": [
+    "Modern equipment",
+    "Panoramic volcano views",
+    "Open daily"
+   ],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "Open daily",
+   "inclusion": "in-house",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "pending",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-INHOUSE-WORDING"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 177,
+    "record": "gym"
+   }
+  },
+  {
+   "id": "massage",
+   "name": "Massage",
+   "scope": "resort",
+   "category": "wellness",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A one-hour massage with warm oil, given in a quiet highland setting. Treatments are arranged on request.",
+   "highlights": [],
+   "price": {
+    "type": "from",
+    "amount": 30,
+    "currency": "USD",
+    "display": "From $30"
+   },
+   "price_basis": null,
+   "duration": "60 min",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "verified",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 182,
+    "record": "massage"
+   }
+  },
+  {
+   "id": "aqua-aerobics",
+   "name": "Aqua Aerobics",
+   "scope": "resort",
+   "category": "wellness",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A guided, low-impact workout in the pool, held in the morning.",
+   "highlights": [],
+   "price": {
+    "type": "from",
+    "amount": 4,
+    "currency": "USD",
+    "display": "From $4"
+   },
+   "price_basis": null,
+   "duration": "45 min · Morning",
+   "inclusion": "paid",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "verified",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 188,
+    "record": "aqua-aerobics"
+   }
+  },
+  {
+   "id": "sport-active",
+   "name": "Sport & Active",
+   "scope": "resort",
+   "category": "sport",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "Pickleball, pétanque, a mini football pitch and light fitness activities, set in the resort grounds.",
+   "highlights": [
+    "Pickleball court, equipment provided",
+    "Pétanque, equipment provided",
+    "Mini football pitch, private bookings available",
+    "Light fitness activities for all levels"
+   ],
+   "price": {
+    "type": "from",
+    "amount": 15,
+    "currency": "USD",
+    "display": "From $15"
+   },
+   "price_basis": "per session, equipment included",
+   "duration": "Per session",
+   "inclusion": "paid",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "verified",
+    "duration": "verified",
+    "inclusion": "pending",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PETANQUE"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 194,
+    "record": "sport-active"
+   }
+  },
+  {
+   "id": "petanque",
+   "name": "Pétanque",
+   "scope": "resort",
+   "category": "sport",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "The classic French game, played under the trees. Equipment provided.",
+   "highlights": [],
+   "price": {
+    "type": "none",
+    "amount": null,
+    "currency": "USD",
+    "display": "To be confirmed"
+   },
+   "price_basis": null,
+   "duration": null,
+   "inclusion": "unconfirmed",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [],
+   "planner": false,
+   "field_status": {
+    "name": "verified",
+    "price": "unavailable",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "unavailable",
+    "inclusion": "unavailable",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PETANQUE"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 204,
+    "record": "petanque"
+   }
+  },
+  {
+   "id": "garden-bbq",
+   "name": "Garden BBQ",
+   "scope": "resort",
+   "category": "dining",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "Grills lit around golden hour in the resort gardens. Food is cooked simply and shared outdoors.",
+   "highlights": [],
+   "price": {
+    "type": "from",
+    "amount": 40,
+    "currency": "USD",
+    "display": "From $40"
+   },
+   "price_basis": null,
+   "duration": "Evening",
+   "inclusion": "paid",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "verified",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 209,
+    "record": "garden-bbq"
+   }
+  },
+  {
+   "id": "live-cooking",
+   "name": "Live Cooking",
+   "scope": "resort",
+   "category": "dining",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A hands-on session in the kitchen with our chef: techniques, ingredients and the stories behind highland cuisine.",
+   "highlights": [],
+   "price": {
+    "type": "from",
+    "amount": 25,
+    "currency": "USD",
+    "display": "From $25"
+   },
+   "price_basis": null,
+   "duration": "2 hours",
+   "inclusion": "paid",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "verified",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 215,
+    "record": "live-cooking"
+   }
+  },
+  {
+   "id": "cave-cafe",
+   "name": "Cave Café",
+   "scope": "resort",
+   "category": "dining",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "Coffee and a selection of spirits among the cave’s stone walls: cool, quiet and open all day. Priced à la carte.",
+   "highlights": [],
+   "price": {
+    "type": "a-la-carte",
+    "amount": null,
+    "currency": "USD",
+    "display": "À la carte"
+   },
+   "price_basis": "per item",
+   "duration": "All day",
+   "inclusion": "a-la-carte",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [],
+   "planner": false,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "verified",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-NOT-IN-PLANNER"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 221,
+    "record": "cave-cafe"
+   }
+  },
+  {
+   "id": "bonfire-evenings",
+   "name": "Bonfire Evenings",
+   "scope": "resort",
+   "category": "dining",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "An evening fire for conversation, stories and warmth after dark.",
+   "highlights": [],
+   "price": {
+    "type": "by-arrangement",
+    "amount": null,
+    "currency": "USD",
+    "display": "By arrangement"
+   },
+   "price_basis": null,
+   "duration": "Selected evenings",
+   "inclusion": "on-request",
+   "booking": "by-arrangement",
+   "conditions": [
+    "Subject to weather, occupancy and prior arrangement."
+   ],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "verified",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-BONFIRE-PRICE"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 227,
+    "record": "bonfire-evenings"
+   }
+  },
+  {
+   "id": "sip-paint",
+   "name": "Sip & Paint",
+   "scope": "resort",
+   "category": "dining",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A guided painting session with a glass of wine and a canvas, at an unhurried pace.",
+   "highlights": [],
+   "price": {
+    "type": "from",
+    "amount": 15,
+    "currency": "USD",
+    "display": "From $15"
+   },
+   "price_basis": null,
+   "duration": "2 hours · Afternoon",
+   "inclusion": "paid",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "verified",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 234,
+    "record": "sip-paint"
+   }
+  },
+  {
+   "id": "movie-room",
+   "name": "Movie Room",
+   "scope": "resort",
+   "category": "dining",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "Private screenings with blankets and a film chosen for the evening.",
+   "highlights": [],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included with select rooms"
+   },
+   "price_basis": null,
+   "duration": "With select rooms",
+   "inclusion": "select-rooms",
+   "booking": "open",
+   "conditions": [
+    "Included with select room types only. Not available as a standalone booking."
+   ],
+   "journeys": [
+    "family-discovery"
+   ],
+   "planner": false,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "pending",
+    "location": "verified",
+    "conditions": "verified",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-SELECT-ROOMS"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 240,
+    "record": "movie-room"
+   }
+  },
+  {
+   "id": "farm-experience",
+   "name": "Farm Experience",
+   "scope": "resort",
+   "category": "farm",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "Collect eggs and meet the animals on the resort farm before the day begins.",
+   "highlights": [],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "1 hour · Morning",
+   "inclusion": "in-house",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [
+    "family-discovery"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 247,
+    "record": "farm-experience"
+   }
+  },
+  {
+   "id": "highland-gardens",
+   "name": "Highland Gardens",
+   "scope": "resort",
+   "category": "farm",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "Landscaped gardens for walks, play and quiet time, open all day. Guided tours are available in the morning.",
+   "highlights": [],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "All day",
+   "inclusion": "in-house",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [
+    "family-discovery"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 253,
+    "record": "highland-gardens"
+   }
+  },
+  {
+   "id": "heritage-welcome",
+   "name": "Heritage Welcome",
+   "scope": "resort",
+   "category": "farm",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A Rwandan drumming performance to welcome your group to Grotta or to add a cultural moment to a celebration.",
+   "highlights": [],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "Open daily",
+   "inclusion": "in-house",
+   "booking": "open",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "pending",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-HERITAGE-HOURS"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 259,
+    "record": "heritage-welcome"
+   }
+  },
+  {
+   "id": "agati",
+   "name": "Agati",
+   "scope": "resort",
+   "category": "sport",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A traditional Rwandan game passed down through generations, played with skill and quick wit.",
+   "highlights": [],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "By arrangement",
+   "inclusion": "in-house",
+   "booking": "by-arrangement",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 265,
+    "record": "agati"
+   }
+  },
+  {
+   "id": "ubute",
+   "name": "Ubute",
+   "scope": "resort",
+   "category": "sport",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A game of community and connection, rooted in Rwandan tradition and as much about togetherness as winning.",
+   "highlights": [],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "By arrangement",
+   "inclusion": "in-house",
+   "booking": "by-arrangement",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "pending",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-UBUTE-SPELLING"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 270,
+    "record": "ubute"
+   }
+  },
+  {
+   "id": "agapira",
+   "name": "Agapira",
+   "scope": "resort",
+   "category": "sport",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A traditional highland pastime, learned from local guides and shared informally, and with a laugh.",
+   "highlights": [],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "By arrangement",
+   "inclusion": "in-house",
+   "booking": "by-arrangement",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 275,
+    "record": "agapira"
+   }
+  },
+  {
+   "id": "ikibariko",
+   "name": "Ikibariko",
+   "scope": "resort",
+   "category": "sport",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "A traditional Rwandan game of strategy and patience, a quiet counterpoint to the more active experiences at Grotta.",
+   "highlights": [],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "By arrangement",
+   "inclusion": "in-house",
+   "booking": "by-arrangement",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 280,
+    "record": "ikibariko"
+   }
+  },
+  {
+   "id": "igisoro",
+   "name": "Igisoro",
+   "scope": "resort",
+   "category": "sport",
+   "status": "operating",
+   "location": "Grotta Resort",
+   "summary": "Rwanda’s classic board game of strategy, played with smooth stones and shared by local guides with their guests.",
+   "highlights": [],
+   "price": {
+    "type": "included",
+    "amount": 0,
+    "currency": "USD",
+    "display": "Included"
+   },
+   "price_basis": null,
+   "duration": "By arrangement",
+   "inclusion": "in-house",
+   "booking": "by-arrangement",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 286,
+    "record": "igisoro"
+   }
+  },
+  {
+   "id": "cave-spa",
+   "name": "Cave Spa",
+   "scope": "resort",
+   "category": "soon",
+   "status": "coming-soon",
+   "location": "Grotta Resort",
+   "summary": "A future wellness concept at Grotta. Details and an opening timeline have not been confirmed, and it cannot be booked yet.",
+   "highlights": [],
+   "price": {
+    "type": "none",
+    "amount": null,
+    "currency": "USD",
+    "display": "Coming soon"
+   },
+   "price_basis": null,
+   "duration": null,
+   "inclusion": "on-request",
+   "booking": "coming-soon",
+   "conditions": [
+    "Not open. Not available to book."
+   ],
+   "journeys": [],
+   "planner": false,
+   "field_status": {
+    "name": "verified",
+    "price": "unavailable",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "unavailable",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "verified",
+    "journeys": "verified"
+   },
+   "open_questions": [],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 292,
+    "record": "cave-spa"
+   }
+  },
+  {
+   "id": "gorilla-trekking",
+   "name": "Gorilla Trekking",
+   "scope": "beyond",
+   "category": "wildlife",
+   "status": "operating",
+   "location": "Volcanoes National Park",
+   "summary": "A guided trek in Volcanoes National Park to spend time with mountain gorillas. Grotta Resort is 2 km from the park and arranges the day with you.",
+   "highlights": [],
+   "price": {
+    "type": "plus",
+    "amount": 600,
+    "currency": "USD",
+    "display": "$600+"
+   },
+   "price_basis": null,
+   "duration": "Full day",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [
+    "Gorilla trekking permit is not included. Grotta Resort can assist with the permit process, subject to availability."
+   ],
+   "journeys": [
+    "wildlife-explorer",
+    "ultimate-rwanda"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "verified",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-GORILLA-PRICE",
+    "Q-PRICE-BASIS"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 300,
+    "record": "gorilla-trekking"
+   }
+  },
+  {
+   "id": "ebike-tour",
+   "name": "E-Bike Tours",
+   "scope": "beyond",
+   "category": "wildlife",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "Electric mountain bikes for rides from gentle scenic loops to volcano-ridge challenges, for riders of every level.",
+   "highlights": [
+    "All fitness levels, from easy to challenging"
+   ],
+   "price": {
+    "type": "on-request",
+    "amount": null,
+    "currency": "USD",
+    "display": "On request"
+   },
+   "price_basis": null,
+   "duration": null,
+   "inclusion": "on-request",
+   "booking": "on-request",
+   "conditions": [
+    "Grotta coordinates E-Bike Tours through external operators. Price and details are confirmed when you inquire."
+   ],
+   "journeys": [
+    "wildlife-explorer",
+    "adventure-journey"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "unavailable",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "verified",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-EBIKE-OPERATOR"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 307,
+    "record": "ebike-tour"
+   }
+  },
+  {
+   "id": "volcano-hiking",
+   "name": "Volcano Hiking",
+   "scope": "beyond",
+   "category": "wildlife",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "Guided hikes from easy garden walks to demanding volcanic summit trails, matched to your fitness and the weather on the day.",
+   "highlights": [
+    "Dawn treks & morning departures",
+    "Easy to challenging, for all levels",
+    "Trail snacks & water included"
+   ],
+   "price": {
+    "type": "from",
+    "amount": 55,
+    "currency": "USD",
+    "display": "From $55"
+   },
+   "price_basis": null,
+   "duration": "2–7 hours",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [
+    "adventure-journey"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 314,
+    "record": "volcano-hiking"
+   }
+  },
+  {
+   "id": "golden-monkey-trek",
+   "name": "Golden Monkey Trek",
+   "scope": "beyond",
+   "category": "wildlife",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "A lighter alternative to gorilla trekking, spent with golden monkeys. Grotta Resort can assist with permit arrangements, subject to availability.",
+   "highlights": [],
+   "price": {
+    "type": "on-request",
+    "amount": null,
+    "currency": "USD",
+    "display": "On request"
+   },
+   "price_basis": null,
+   "duration": "Half day",
+   "inclusion": "on-request",
+   "booking": "on-request",
+   "conditions": [
+    "Permit cost is separate."
+   ],
+   "journeys": [
+    "wildlife-explorer"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "verified",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-GM-PRICE"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 320,
+    "record": "golden-monkey-trek"
+   }
+  },
+  {
+   "id": "virunga-experience",
+   "name": "Virunga Experience",
+   "scope": "beyond",
+   "category": "wildlife",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "A half-day journey into the Virunga landscape, with scenic routes and viewpoints across one of Africa’s great volcanic ranges.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 80,
+    "currency": "USD",
+    "display": "$80"
+   },
+   "price_basis": null,
+   "duration": "Half day",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK",
+    "Q-VIRUNGA-IMAGE"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 327,
+    "record": "virunga-experience"
+   }
+  },
+  {
+   "id": "sunset-trails",
+   "name": "Sunset Trails",
+   "scope": "beyond",
+   "category": "adventure",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "A guided walk to elevated viewpoints at dusk, to watch the volcanoes change colour as the light goes.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 35,
+    "currency": "USD",
+    "display": "$35"
+   },
+   "price_basis": null,
+   "duration": "2 hours · Evening",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [
+    "adventure-journey"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 333,
+    "record": "sunset-trails"
+   }
+  },
+  {
+   "id": "photography-walks",
+   "name": "Photography Walks",
+   "scope": "beyond",
+   "category": "adventure",
+   "status": "operating",
+   "location": null,
+   "summary": "A dawn walk with volcanic backdrops and composition guidance. The Grotta team confirms the location when you inquire.",
+   "highlights": [],
+   "price": {
+    "type": "on-request",
+    "amount": null,
+    "currency": "USD",
+    "display": "On request"
+   },
+   "price_basis": null,
+   "duration": "2 hours · Dawn",
+   "inclusion": "on-request",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "verified",
+    "price_amount": "unavailable",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "unavailable",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PHOTO-LOCATION",
+    "Q-NOT-IN-PLANNER"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 339,
+    "record": "photography-walks"
+   }
+  },
+  {
+   "id": "kayaking",
+   "name": "Kayaking",
+   "scope": "beyond",
+   "category": "adventure",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "Paddle highland waterways and see a landscape more often viewed from above.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 40,
+    "currency": "USD",
+    "display": "$40"
+   },
+   "price_basis": null,
+   "duration": "2–3 hours",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [
+    "adventure-journey"
+   ],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 345,
+    "record": "kayaking"
+   }
+  },
+  {
+   "id": "fishing",
+   "name": "Fishing",
+   "scope": "beyond",
+   "category": "adventure",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "An early-morning outing on quiet water. Rods and guides are provided.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 50,
+    "currency": "USD",
+    "display": "$50"
+   },
+   "price_basis": null,
+   "duration": "Half day · Dawn",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 351,
+    "record": "fishing"
+   }
+  },
+  {
+   "id": "bike-rental",
+   "name": "Bike Rental",
+   "scope": "beyond",
+   "category": "adventure",
+   "status": "operating",
+   "location": "Musanze",
+   "summary": "Classic bicycles for self-guided rides along village tracks and countryside roads around Musanze.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 35,
+    "currency": "USD",
+    "display": "$35"
+   },
+   "price_basis": null,
+   "duration": "Half or full day",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 357,
+    "record": "bike-rental"
+   }
+  },
+  {
+   "id": "community-visits",
+   "name": "Community Visits",
+   "scope": "beyond",
+   "category": "culture",
+   "status": "operating",
+   "location": "Musanze",
+   "summary": "A half-day visit to meet the people whose traditions shape life in Musanze, arranged with care and cultural sensitivity.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 65,
+    "currency": "USD",
+    "display": "$65"
+   },
+   "price_basis": null,
+   "duration": "Half day",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "pending"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK",
+    "Q-ULTIMATE-GENERIC"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 363,
+    "record": "community-visits"
+   }
+  },
+  {
+   "id": "cultural-performances",
+   "name": "Cultural Performances",
+   "scope": "beyond",
+   "category": "culture",
+   "status": "operating",
+   "location": null,
+   "summary": "Traditional Rwandan music, dance and storytelling in an intimate private evening setting. The Grotta team confirms the venue when you inquire.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 80,
+    "currency": "USD",
+    "display": "$80"
+   },
+   "price_basis": null,
+   "duration": "2 hours · Evening",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "unavailable",
+    "conditions": "unavailable",
+    "journeys": "pending"
+   },
+   "open_questions": [
+    "Q-PERFORMANCE-LOCATION",
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK",
+    "Q-ULTIMATE-GENERIC"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 369,
+    "record": "cultural-performances"
+   }
+  },
+  {
+   "id": "sawa-experience",
+   "name": "Sawa Experience",
+   "scope": "beyond",
+   "category": "culture",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "An immersive visit with the local Sawa community: their craft, their rhythm and their welcome.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 20,
+    "currency": "USD",
+    "display": "$20"
+   },
+   "price_basis": null,
+   "duration": "2–3 hours",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "pending"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK",
+    "Q-ULTIMATE-GENERIC"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 375,
+    "record": "sawa-experience"
+   }
+  },
+  {
+   "id": "sooko-experience",
+   "name": "Sooko Experience",
+   "scope": "beyond",
+   "category": "culture",
+   "status": "operating",
+   "location": "Musanze",
+   "summary": "A visit to the local Sooko market in the heart of Musanze: colour, trade and everyday community life.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 10,
+    "currency": "USD",
+    "display": "$10"
+   },
+   "price_basis": null,
+   "duration": "2 hours",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "pending"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK",
+    "Q-ULTIMATE-GENERIC"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 380,
+    "record": "sooko-experience"
+   }
+  },
+  {
+   "id": "ikirenge-experience",
+   "name": "Ikirenge Experience",
+   "scope": "beyond",
+   "category": "culture",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "A walk through the Ikirenge neighbourhood: artisan workshops, local life and stories of everyday Rwanda.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 20,
+    "currency": "USD",
+    "display": "$20"
+   },
+   "price_basis": null,
+   "duration": "2–3 hours",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "pending"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK",
+    "Q-ULTIMATE-GENERIC"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 385,
+    "record": "ikirenge-experience"
+   }
+  },
+  {
+   "id": "local-beer-brewing",
+   "name": "Local Beer Brewing",
+   "scope": "beyond",
+   "category": "taste",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "A hands-on session with a local brewer in traditional Rwandan beer making, using grain, open fire and shared know-how.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 50,
+    "currency": "USD",
+    "display": "$50"
+   },
+   "price_basis": null,
+   "duration": "3 hours",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 390,
+    "record": "local-beer-brewing"
+   }
+  },
+  {
+   "id": "chocolate-experience",
+   "name": "Chocolate Experience",
+   "scope": "beyond",
+   "category": "taste",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "A guided journey from cacao bean to finished bar, through Rwanda’s emerging chocolate culture, with tastings throughout.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 35,
+    "currency": "USD",
+    "display": "$35"
+   },
+   "price_basis": null,
+   "duration": "2 hours",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK",
+    "Q-CHOCOLATE-IMAGE"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 396,
+    "record": "chocolate-experience"
+   }
+  },
+  {
+   "id": "bigogwe-coffee",
+   "name": "Ibere rya Bigogwe (Bigogwe Coffee)",
+   "scope": "beyond",
+   "category": "taste",
+   "status": "operating",
+   "location": "Northern Rwanda",
+   "summary": "A half-day journey into the Bigogwe highlands: local life, landscape and tradition, at the pace of the mountains.",
+   "highlights": [],
+   "price": {
+    "type": "fixed",
+    "amount": 50,
+    "currency": "USD",
+    "display": "$50"
+   },
+   "price_basis": null,
+   "duration": "Half day",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "pending",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "unavailable",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "unavailable",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-BIGOGWE-NAME",
+    "Q-PRICE-BASIS",
+    "Q-CARD-PRICES-BLANK"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 402,
+    "record": "bigogwe-coffee"
+   }
+  },
+  {
+   "id": "musanze-nature-walk",
+   "name": "Musanze Nature Walk",
+   "scope": "beyond",
+   "category": "group",
+   "status": "operating",
+   "location": "Musanze",
+   "summary": "A guided walk through the natural environments around Musanze, with volcanic soil underfoot and the volcanoes overhead. Suited to groups exploring together.",
+   "highlights": [
+    "Expert local guide throughout",
+    "Suitable for all fitness levels",
+    "Private group bookings available"
+   ],
+   "price": {
+    "type": "from",
+    "amount": 25,
+    "currency": "USD",
+    "display": "From $25"
+   },
+   "price_basis": "per person",
+   "duration": "2–3 hours · Morning departure",
+   "inclusion": "paid",
+   "booking": "on-request",
+   "conditions": [
+    "Group rates available."
+   ],
+   "journeys": [],
+   "planner": true,
+   "field_status": {
+    "name": "verified",
+    "price": "pending",
+    "price_amount": "pending",
+    "price_basis": "verified",
+    "duration": "verified",
+    "inclusion": "verified",
+    "location": "verified",
+    "conditions": "verified",
+    "journeys": "verified"
+   },
+   "open_questions": [
+    "Q-CARD-PRICES-BLANK"
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 408,
+    "record": "musanze-nature-walk"
+   }
+  }
+ ]
+}

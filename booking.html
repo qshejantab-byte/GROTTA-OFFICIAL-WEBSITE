@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve Your Stay — Grotta</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+
+/* ══════════════════════════════════════
+   BOOKING PAGE — Cinematic Luxury
+══════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ── PROGRESS BAR ── */
+.bk-progress {
+  background: var(--bg2);
+  border-bottom: 1px solid rgba(201,165,82,.1);
+  padding: 0;
+  position: sticky; top: var(--nav-h); z-index: 100;
+  margin-top: var(--nav-h);   /* sits just under the fixed site header */
+}
+.bk-progress-inner {
+  display: flex; max-width: 1100px; margin: 0 auto;
+}
+.bk-step {
+  flex: 1; display: flex; align-items: center; gap: .7rem;
+  padding: 1.1rem 1.4rem; cursor: pointer;
+  position: relative;
+  transition: background .3s ease;
+  border-right: 1px solid rgba(201,165,82,.08);
+}
+.bk-step:last-child { border-right: none; }
+.bk-step:hover { background: rgba(201,165,82,.03); }
+.bk-step.active { background: rgba(201,165,82,.05); }
+.bk-step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%; border: 1px solid rgba(201,165,82,.25);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--sans); font-size: .62rem;
+  font-weight: 500; color: rgba(201,165,82,.45);
+  flex-shrink: 0;
+  transition: border-color .3s ease, color .3s ease, background .3s ease;
+}
+.bk-step.active .bk-step-num {
+  border-color: var(--gold); color: #080805;
+  background: var(--gold);
+}
+.bk-step.done .bk-step-num {
+  border-color: rgba(76,175,125,.5); color: #4caf7d;
+  background: rgba(76,175,125,.1);
+}
+.bk-step.done .bk-step-num::after { content: '✓'; font-size: .7rem; }
+.bk-step-label {
+  font-family: var(--sans); font-size: .55rem;
+  font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(200,192,174,.35);
+  transition: color .3s ease;
+}
+.bk-step.active .bk-step-label { color: rgba(201,165,82,.8); }
+.bk-step.done .bk-step-label { color: rgba(76,175,125,.65); }
+
+/* Progress line */
+.bk-progress-line {
+  height: 2px;
+  background: linear-gradient(to right, var(--gold) 0%, rgba(201,165,82,.1) 0%);
+  transition: background 0.5s ease;
+}
+
+/* ── LAYOUT ── */
+.bk-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem 6rem;
+  align-items: start;
+}
+
+/* ── STEP PANELS ── */
+.bk-panel { display: none; }
+.bk-panel.active { display: block; animation: bk-panel-in .55s cubic-bezier(.25,.46,.45,.94); }
+@keyframes bk-panel-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.bk-panel-title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 300; color: var(--cream);
+  line-height: 1.1; letter-spacing: -.01em;
+  margin-bottom: .5rem;
+}
+.bk-panel-sub {
+  font-size: .82rem; color: rgba(200,192,174,.5);
+  line-height: 1.85; margin-bottom: 2.5rem; display: block;
+}
+
+/* ══════════════════════
+   STEP 1 — ROOM CARDS
+══════════════════════ */
+.bk-room-cards {
+  display: flex; flex-direction: column; gap: 1px;
+  background: rgba(201,165,82,.08);
+}
+
+.bk-room-card {
+  position: relative; display: flex;
+  background: var(--bg2); overflow: hidden;
+  cursor: pointer; min-height: 270px;
+  transition: background .35s ease, box-shadow .4s ease;
+  border: 1px solid rgba(201,165,82,.0);
+}
+.bk-room-card:hover { background: #131108; }
+.bk-room-card.selected {
+  border-color: rgba(201,165,82,.3);
+  box-shadow: 0 0 0 1px rgba(201,165,82,.15), 0 8px 40px rgba(0,0,0,.5);
+  background: #141109;
+}
+.bk-room-card.unavailable { opacity: .4; cursor: not-allowed; pointer-events: none; }
+
+/* Gold top line */
+.bk-room-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 0; height: 1px; background: var(--gold); z-index: 5;
+  transition: width .55s cubic-bezier(.25,.46,.45,.94);
+}
+.bk-room-card:hover::before,
+.bk-room-card.selected::before { width: 100%; }
+
+.bk-room-img {
+  width: 280px; flex-shrink: 0;
+  position: relative; overflow: hidden;
+}
+.bk-room-img img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.7) saturate(.85);
+  transition: transform 1.2s cubic-bezier(.25,.46,.45,.94), filter .8s ease;
+}
+.bk-room-card:hover .bk-room-img img { transform: scale(1.06); filter: brightness(.82) saturate(.92); }
+
+.bk-room-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 55%, var(--bg2) 100%);
+  pointer-events: none;
+}
+.bk-room-card.selected .bk-room-img::after {
+  background: linear-gradient(to right, transparent 55%, #141109 100%);
+}
+
+/* Badge */
+.bk-room-badge {
+  position: absolute; top: .9rem; left: .9rem; z-index: 5;
+  font-family: var(--sans); font-size: .48rem; font-weight: 600;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: #080805; background: var(--gold); padding: .25rem .7rem;
+}
+
+/* Guests / size / view, as on the stay page */
+.bk-room-facts {
+  position: absolute; left: .9rem; bottom: .9rem; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: .35rem; max-width: calc(100% - 1.8rem);
+}
+.bk-room-facts span {
+  background: rgba(8,8,5,.75); backdrop-filter: blur(6px);
+  border: 1px solid rgba(201,165,82,.18); color: rgba(240,232,214,.85);
+  font-family: var(--sans); font-size: .5rem;
+  font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  padding: .25rem .6rem;
+}
+.bk-room-sub {
+  font-family: var(--serif); font-style: italic; font-size: 1rem;
+  color: rgba(201,165,82,.7); margin: -.25rem 0 .6rem;
+}
+.bk-room-note {
+  font-size: .72rem; line-height: 1.7; color: rgba(200,192,174,.6);
+  margin: -.4rem 0 1rem; padding: .55rem .8rem;
+  background: rgba(201,165,82,.05); border: 1px solid rgba(201,165,82,.12);
+}
+.bk-room-includes {
+  font-size: .72rem; line-height: 1.7; color: rgba(200,192,174,.5); margin-bottom: 1rem;
+}
+.bk-room-includes strong {
+  display: block; font-family: var(--sans); font-size: .5rem; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase; color: rgba(201,165,82,.6); margin-bottom: .2rem;
+}
+.bk-room-price .bk-from { margin: 0 .5rem 0 0; }
+
+/* Live rates from IPMS247 */
+.bk-status {
+  display: none; font-size: .8rem; line-height: 1.7; color: rgba(200,192,174,.7);
+  padding: 1rem 1.2rem; margin-bottom: 1.5rem;
+  border: 1px solid rgba(201,165,82,.18); background: rgba(201,165,82,.04);
+}
+.bk-status.show { display: block; }
+.bk-status.error { border-color: rgba(192,57,43,.45); color: #e6b0a8; }
+.bk-status a { color: var(--gold); }
+.bk-rate-list { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1.2rem; }
+.bk-rate {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .7rem .9rem; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: rgba(8,8,5,.35); border: 1px solid rgba(201,165,82,.15);
+  transition: border-color .3s ease, background .3s ease;
+}
+.bk-rate:hover { border-color: rgba(201,165,82,.4); }
+.bk-rate.selected { border-color: var(--gold); background: rgba(201,165,82,.08); }
+.bk-rate.disabled { cursor: default; opacity: .55; }
+.bk-rate-name { font-size: .76rem; color: rgba(240,232,214,.85); }
+.bk-rate-price { font-family: var(--serif); font-size: 1.1rem; color: var(--gold); text-align: right; white-space: nowrap; }
+.bk-rate-price small { display: block; font-family: var(--sans); font-size: .6rem; color: rgba(200,192,174,.45); }
+.bk-rate-why { font-size: .7rem; color: rgba(200,192,174,.5); }
+.bk-rate-meal { display: block; font-size: .64rem; color: rgba(201,165,82,.75); margin-top: .2rem; letter-spacing: .04em; }
+.bk-room-card.unavailable { cursor: default; opacity: .6; }
+.bk-child-ages { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bk-child-ages .bk-select { width: auto; min-width: 5.5rem; }
+.bk-nav-next.is-busy { opacity: .6; cursor: wait; }
+
+/* Room body */
+.bk-room-body {
+  flex: 1; padding: 1.6rem 2rem; display: flex;
+  flex-direction: column; justify-content: center;
+}
+.bk-room-label {
+  font-family: var(--sans); font-size: .5rem;
+  font-weight: 500; letter-spacing: .28em; text-transform: uppercase;
+  color: rgba(201,165,82,.45); margin-bottom: .5rem; display: block;
+  transition: color .3s ease;
+}
+.bk-room-card:hover .bk-room-label,
+.bk-room-card.selected .bk-room-label { color: rgba(201,165,82,.7); }
+
+.bk-room-name {
+  font-family: var(--serif); font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 300; color: var(--cream); line-height: 1.1;
+  margin-bottom: .55rem; letter-spacing: -.01em;
+  transition: color .3s ease;
+}
+.bk-room-card:hover .bk-room-name,
+.bk-room-card.selected .bk-room-name { color: #fff; }
+
+.bk-room-desc {
+  font-size: .78rem; color: rgba(200,192,174,.55);
+  line-height: 1.85; margin-bottom: 1rem;
+  transition: color .3s ease;
+}
+.bk-room-card:hover .bk-room-desc { color: rgba(200,192,174,.75); }
+
+/* Room highlights */
+.bk-room-chips {
+  display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem;
+}
+.bk-room-chip {
+  font-family: var(--sans); font-size: .5rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(200,192,174,.45);
+  border: 1px solid rgba(201,165,82,.1);
+  padding: .2rem .6rem;
+  transition: color .3s ease, border-color .3s ease;
+}
+.bk-room-card:hover .bk-room-chip,
+.bk-room-card.selected .bk-room-chip {
+  color: rgba(200,192,174,.7);
+  border-color: rgba(201,165,82,.2);
+}
+
+/* Breakfast included line */
+.bk-room-breakfast {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem .7rem;
+  margin-bottom: 1.2rem; padding-left: .8rem;
+  border-left: 1px solid rgba(201,165,82,.35);
+}
+.bk-room-breakfast strong {
+  font-family: var(--sans); font-size: .56rem; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase; color: rgba(201,165,82,.85);
+}
+.bk-room-breakfast span { font-size: .74rem; color: rgba(200,192,174,.5); }
+
+.bk-room-footer {
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: .8rem;
+  padding-top: 1rem; border-top: 1px solid rgba(201,165,82,.08);
+}
+.bk-room-price {
+  font-family: var(--serif); font-size: 1.4rem;
+  font-weight: 400; color: var(--gold); line-height: 1;
+}
+.bk-room-price small {
+  font-family: var(--sans); font-size: .65rem;
+  color: rgba(200,192,174,.4); margin-left: .25rem; font-weight: 300;
+}
+
+/* Availability dots */
+.bk-avail-dots { display: flex; gap: 3px; align-items: center; }
+.bk-avail-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #4caf7d;
+}
+.bk-avail-dot.used { background: rgba(200,192,174,.15); }
+.bk-avail-label {
+  font-family: var(--sans); font-size: .58rem;
+  color: rgba(200,192,174,.4); margin-left: .5rem;
+}
+
+/* Selected check */
+.bk-room-check {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid rgba(201,165,82,.3);
+  display: flex; align-items: center; justify-content: center;
+  color: transparent; font-size: .85rem;
+  transition: all .35s cubic-bezier(.25,.46,.45,.94);
+  flex-shrink: 0;
+}
+.bk-room-card.selected .bk-room-check {
+  background: var(--gold); border-color: var(--gold);
+  color: #080805; font-weight: 700;
+}
+
+/* ══════════════════════
+   STEP 2 — DATES
+══════════════════════ */
+.bk-date-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  margin-bottom: 1.8rem;
+}
+.bk-field-wrap { position: relative; }
+.bk-field-label {
+  font-family: var(--sans); font-size: .52rem;
+  font-weight: 500; letter-spacing: .28em; text-transform: uppercase;
+  color: rgba(201,165,82,.5); display: block; margin-bottom: .6rem;
+}
+.bk-date-input {
+  width: 100%; background: var(--bg2);
+  border: 1px solid rgba(201,165,82,.14);
+  color: var(--cream); font-family: var(--sans);
+  font-size: .9rem; font-weight: 300;
+  padding: 1rem 1.2rem; outline: none;
+  transition: border-color .35s ease, background .3s ease;
+  caret-color: var(--gold);
+  -webkit-appearance: none; appearance: none;
+}
+.bk-date-input:focus {
+  border-color: var(--gold); background: rgba(201,165,82,.03);
+}
+.bk-date-input::-webkit-calendar-picker-indicator {
+  filter: invert(.6) sepia(1) saturate(.5) hue-rotate(10deg);
+  cursor: pointer; opacity: .6;
+}
+
+/* Stay summary */
+.bk-stay-summary {
+  background: rgba(201,165,82,.05);
+  border: 1px solid rgba(201,165,82,.15);
+  padding: 1.4rem 1.8rem;
+  display: flex; align-items: center; gap: 2rem;
+  flex-wrap: wrap;
+}
+.bk-stay-stat { display: flex; flex-direction: column; gap: .3rem; }
+.bk-stay-stat-value {
+  font-family: var(--serif); font-size: 1.6rem;
+  font-weight: 300; color: var(--gold); line-height: 1;
+}
+.bk-stay-stat-label {
+  font-family: var(--sans); font-size: .52rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(200,192,174,.45);
+}
+.bk-stay-divider {
+  width: 1px; height: 40px; background: rgba(201,165,82,.15); flex-shrink: 0;
+}
+
+/* ══════════════════════
+   STEP 3 — GUEST DETAILS
+══════════════════════ */
+.bk-form-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+}
+.bk-form-grid .full { grid-column: 1 / -1; }
+
+.bk-input {
+  width: 100%; background: var(--bg2);
+  border: none; border-bottom: 1px solid rgba(201,165,82,.15);
+  color: var(--cream); font-family: var(--sans);
+  font-size: .88rem; font-weight: 300;
+  padding: .7rem 0; outline: none;
+  transition: border-color .35s ease;
+  caret-color: var(--gold);
+}
+.bk-input::placeholder { color: rgba(200,192,174,.28); }
+.bk-input:focus { border-bottom-color: var(--gold); }
+
+/* Animated underline */
+.bk-field-line {
+  position: relative;
+}
+.bk-field-line::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; width: 0; height: 1px;
+  background: var(--gold);
+  transition: width .4s cubic-bezier(.25,.46,.45,.94);
+}
+.bk-field-line:focus-within::after { width: 100%; }
+
+.bk-select {
+  width: 100%; background: var(--bg2);
+  border: 1px solid rgba(201,165,82,.14);
+  color: var(--cream); font-family: var(--sans);
+  font-size: .85rem; font-weight: 300;
+  padding: .85rem 1rem; outline: none;
+  transition: border-color .35s ease;
+  -webkit-appearance: none; appearance: none;
+  cursor: pointer;
+}
+.bk-select:focus { border-color: var(--gold); }
+.bk-select option { background: #0e0c09; }
+
+textarea.bk-input {
+  min-height: 90px; resize: vertical;
+  border: 1px solid rgba(201,165,82,.14); padding: .7rem 1rem;
+}
+textarea.bk-input:focus { border-color: var(--gold); }
+
+/* ══════════════════════
+   STEP 4 — PAYMENT DETAILS
+══════════════════════ */
+.bk-pay-options {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: rgba(201,165,82,.08); margin-bottom: 2rem;
+}
+.bk-pay-option {
+  background: var(--bg2); padding: 1.5rem 1.6rem; cursor: pointer;
+  position: relative; display: flex; gap: 1rem; align-items: center;
+  border: 1px solid transparent; text-align: left; color: inherit; font: inherit;
+  transition: background .3s ease, border-color .3s ease;
+}
+.bk-pay-option:hover { background: #131108; }
+.bk-pay-option.selected { background: #141109; border-color: rgba(201,165,82,.35); }
+.bk-pay-option:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+.bk-pay-radio {
+  width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+  border: 1px solid rgba(201,165,82,.35); position: relative;
+}
+.bk-pay-option.selected .bk-pay-radio::after {
+  content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--gold);
+}
+.bk-pay-name {
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 400;
+  color: var(--cream); line-height: 1.2; display: block;
+}
+.bk-pay-hint { font-size: .72rem; color: rgba(200,192,174,.45); }
+.bk-pay-fields { display: none; }
+.bk-pay-fields.show { display: grid; }
+.bk-pay-note {
+  font-size: .74rem; color: rgba(200,192,174,.45); line-height: 1.8; margin-top: 1.4rem;
+}
+.bk-review-heading {
+  font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 300;
+  color: var(--cream); margin: 3rem 0 1.2rem; padding-top: 2rem;
+  border-top: 1px solid rgba(201,165,82,.1);
+}
+.bk-optional { color: rgba(200,192,174,.35); letter-spacing: .12em; text-transform: none; }
+/* ══════════════════════
+   STEP 5 — REVIEW
+══════════════════════ */
+.bk-review-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: rgba(201,165,82,.08); margin-bottom: 2rem;
+}
+.bk-review-block {
+  background: var(--bg2); padding: 1.5rem 1.8rem;
+}
+.bk-review-block-label {
+  font-family: var(--sans); font-size: .5rem;
+  font-weight: 500; letter-spacing: .26em; text-transform: uppercase;
+  color: rgba(201,165,82,.4); margin-bottom: .6rem; display: block;
+}
+.bk-review-block-value {
+  font-family: var(--serif); font-size: 1.05rem;
+  font-weight: 300; color: var(--cream); line-height: 1.3;
+}
+.bk-review-policy {
+  background: rgba(201,165,82,.04);
+  border-left: 2px solid rgba(201,165,82,.25);
+  padding: 1.2rem 1.5rem;
+  font-size: .78rem; color: rgba(200,192,174,.55); line-height: 1.85;
+  margin-bottom: 1.8rem;
+}
+
+/* ══════════════════════
+   STEP NAVIGATION
+══════════════════════ */
+.bk-nav {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-top: 2.5rem; gap: 1rem;
+  background: var(--bg2); border: 1px solid rgba(201,165,82,.12);
+  padding: 1rem 1rem 1rem 1.6rem;
+}
+/* "Next" with the next step's name underneath in smaller type */
+.bk-next-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; gap: .3rem; }
+.bk-next-txt small {
+  font-size: .5rem; font-weight: 400; letter-spacing: .16em; opacity: .7;
+}
+.bk-nav-prev {
+  font-family: var(--sans); font-size: .6rem;
+  font-weight: 400; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(200,192,174,.45); background: transparent; border: none;
+  cursor: pointer; display: flex; align-items: center; gap: .5rem;
+  transition: color .3s ease, gap .3s ease;
+  padding: 0;
+}
+.bk-nav-prev:hover { color: var(--cream); gap: .3rem; }
+.bk-nav-next {
+  display: inline-flex; align-items: center; gap: .8rem;
+  font-family: var(--sans); font-size: .62rem; font-weight: 500;
+  letter-spacing: .24em; text-transform: uppercase;
+  color: #080805; background: var(--gold);
+  border: none; cursor: pointer; padding: 1rem 2.4rem;
+  position: relative; overflow: hidden;
+  transition: transform .25s ease, box-shadow .3s ease;
+}
+.bk-nav-next::before {
+  content: ''; position: absolute; inset: 0;
+  background: #e2c97e; transform: scaleX(0);
+  transform-origin: left; transition: transform .4s cubic-bezier(.25,.46,.45,.94); z-index: 0;
+}
+.bk-nav-next span { position: relative; z-index: 1; }
+.bk-nav-next:hover::before { transform: scaleX(1); }
+.bk-nav-next:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,165,82,.28); }
+
+.bk-error {
+  font-family: var(--sans); font-size: .75rem;
+  color: #c0392b; display: none; margin-top: .8rem;
+}
+
+/* ══════════════════════
+   SUMMARY PANEL
+══════════════════════ */
+.bk-summary {
+  background: rgba(16,14,10,.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(201,165,82,.14);
+  position: sticky; top: calc(var(--nav-h) + 76px);   /* below the header and the steps bar */
+  box-shadow: 0 20px 60px rgba(0,0,0,.5),
+              inset 0 1px 0 rgba(201,165,82,.08);
+}
+
+.bk-sum-room-img {
+  height: 140px; overflow: hidden; position: relative;
+}
+/* Back / Next on the summary card (always in view on desktop) */
+.bk-sum-nav {
+  display: flex; flex-direction: column; gap: .9rem;
+  /* stays pinned to the bottom of the screen if the card is ever taller than the window */
+  position: sticky; bottom: 0; z-index: 2;
+  margin: 1.4rem -1.8rem -1.8rem; padding: 1rem 1.8rem 1.6rem;
+  background: #100e0a;
+}
+.bk-sum-nav .bk-nav-next { width: 100%; justify-content: space-between; }
+.bk-sum-nav .bk-nav-prev { align-self: flex-start; }
+.bk-sum-nav .bk-nav-prev[hidden] { display: none; }
+.bk-sum-nav .bk-error { margin-top: 0; }
+@media (min-width: 1001px) {
+  .bk-panel .bk-nav { display: none; }       /* the summary card carries the buttons */
+  /* Compact concierge bubble here so it never covers the summary card's buttons */
+  #gc-launcher { padding: .7rem; border-radius: 50%; }
+  #gc-launcher .gc-launcher-text { display: none; }
+}
+@media (min-width: 1001px) and (max-height: 820px) {
+  .bk-sum-room-img { display: none; }        /* short screens: keep the button visible */
+}
+.bk-sum-room-img img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.65) saturate(.8);
+  transition: transform 1.2s ease;
+}
+.bk-summary:hover .bk-sum-room-img img { transform: scale(1.04); }
+.bk-sum-room-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(16,14,10,.9) 100%);
+}
+
+.bk-sum-body { padding: 1.8rem; }
+.bk-sum-title {
+  font-family: var(--sans); font-size: .52rem;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(201,165,82,.45); margin-bottom: 1.2rem; display: block;
+}
+
+.bk-sum-row {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: .7rem 0;
+  border-bottom: 1px solid rgba(201,165,82,.07);
+  font-family: var(--sans); font-size: .8rem;
+}
+.bk-sum-row:last-child { border-bottom: none; }
+.bk-sum-lbl { color: rgba(200,192,174,.45); }
+.bk-sum-val { color: var(--cream); text-align: right; }
+.bk-sum-total {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 0 0; margin-top: .5rem;
+  border-top: 1px solid rgba(201,165,82,.2);
+}
+.bk-sum-total-lbl {
+  font-family: var(--sans); font-size: .58rem;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--cream);
+}
+.bk-sum-total-val {
+  font-family: var(--serif); font-size: 1.5rem;
+  font-weight: 400; color: var(--gold);
+}
+
+/* All rooms quick view */
+.bk-all-avail {
+  border-top: 1px solid rgba(201,165,82,.1);
+  padding: 1.2rem 1.8rem;
+}
+.bk-all-avail-title {
+  font-family: var(--sans); font-size: .5rem;
+  letter-spacing: .24em; text-transform: uppercase;
+  color: rgba(201,165,82,.4); margin-bottom: .8rem; display: block;
+}
+.bk-avail-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .4rem 0; border-bottom: 1px solid rgba(201,165,82,.05);
+  font-size: .72rem;
+}
+.bk-avail-row:last-child { border-bottom: none; }
+.bk-avail-name { color: rgba(200,192,174,.55); }
+
+/* ══════════════════════
+   CONFIRMATION
+══════════════════════ */
+.bk-confirm {
+  display: none; text-align: center; padding: 4rem 2rem;
+  animation: bk-panel-in .7s cubic-bezier(.25,.46,.45,.94);
+}
+.bk-confirm.show { display: block; }
+
+.bk-confirm-check {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 1px solid rgba(76,175,125,.4);
+  background: rgba(76,175,125,.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; margin: 0 auto 2rem;
+  animation: bk-check-pop .6s cubic-bezier(.34,1.56,.64,1) .2s both;
+}
+@keyframes bk-check-pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.bk-confirm h2 {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300; color: var(--cream); margin-bottom: .7rem;
+}
+.bk-confirm-sub {
+  font-size: .9rem; color: rgba(200,192,174,.55);
+  line-height: 2; margin-bottom: 1.8rem; display: block;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+}
+.bk-confirm-email { color: var(--gold); font-weight: 400; word-break: break-all; }
+.bk-confirm-wa {
+  display: inline-block; margin-top: 1.4rem; padding: .95rem 2rem;
+  background: var(--gold); color: #0c0b08; text-decoration: none;
+  font-family: var(--sans); font-size: .62rem; letter-spacing: .22em; text-transform: uppercase;
+}
+.bk-confirm-wa:hover { filter: brightness(1.08); }
+.bk-confirm-ref:empty { display: none; }
+.bk-confirm-ref {
+  font-family: var(--serif); font-size: 1.1rem;
+  color: var(--gold); letter-spacing: .1em;
+  display: block; margin: 1.5rem auto;
+  background: rgba(201,165,82,.06);
+  border: 1px solid rgba(201,165,82,.2);
+  padding: 1rem 2rem; width: fit-content;
+}
+.bk-confirm-card {
+  background: var(--bg2); border: 1px solid rgba(201,165,82,.12);
+  padding: 2rem; max-width: 500px; margin: 2rem auto;
+  text-align: left;
+}
+.bk-confirm-row {
+  display: flex; justify-content: space-between;
+  padding: .6rem 0; border-bottom: 1px solid rgba(201,165,82,.07);
+  font-size: .82rem;
+}
+.bk-confirm-row:last-child { border-bottom: none; }
+.bk-confirm-row-lbl { color: rgba(200,192,174,.45); }
+.bk-confirm-row-val { color: var(--cream); }
+
+/* ══════════════════════
+   MOBILE
+══════════════════════ */
+.bk-mobile-back {
+  width: 44px; height: 44px; flex-shrink: 0; margin-right: .8rem;
+  background: transparent; border: 1px solid rgba(201,165,82,.3); border-radius: 50%;
+  color: var(--gold); font-size: 1.2rem; cursor: pointer;
+}
+.bk-mobile-back[hidden] { display: none; }
+.bk-mobile-cta {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 400;
+  background: rgba(14,12,9,.95); backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(201,165,82,.15);
+  padding: 1rem 1.5rem;
+  display: none; align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+.bk-mobile-price {
+  font-family: var(--serif); font-size: 1.1rem; color: var(--gold);
+}
+.bk-mobile-price small {
+  font-family: var(--sans); font-size: .6rem;
+  color: rgba(200,192,174,.4); display: block;
+}
+
+/* ── Responsive ── */
+@media(max-width:1000px){
+  .bk-layout { grid-template-columns: 1fr; }
+  .bk-summary { position: static; order: -1; }
+  .bk-sum-room-img { height: 140px; }
+  .bk-mobile-cta { display: flex; }
+  .bk-layout { padding-bottom: 90px; }
+  .bk-sum-nav { display: none; }             /* the sticky bottom bar carries Back / Next */
+  /* Keep the concierge bubble clear of the sticky booking bar */
+  #gc-launcher { bottom: calc(80px + .9rem); padding: .7rem; border-radius: 50%; }
+  #gc-launcher .gc-launcher-text { display: none; }
+}
+@media(max-width:700px){
+  .bk-room-img { width: 140px; }
+  .bk-room-card { min-height: 230px; }
+  .bk-pay-options { grid-template-columns: 1fr; }
+  .bk-nav { padding: .8rem .8rem .8rem 1.1rem; }
+  .bk-nav-next { padding: .9rem 1.6rem; }
+  .bk-date-grid { grid-template-columns: 1fr; }
+  .bk-form-grid { grid-template-columns: 1fr; }
+  .bk-review-grid { grid-template-columns: 1fr; }
+  .bk-progress-inner { overflow-x: auto; }
+  .bk-step-label { display: none; }
+  .bk-step { padding: .9rem 1rem; }
+}
+@media(max-width:480px){
+  .bk-room-img { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   GROTTA — GLOBAL RESPONSIVE SYSTEM
+   Breakpoints: 1400 | 1100 | 900 | 768 | 600 | 480 | 380
+══════════════════════════════════════════════════════════ */
+
+/* ── Ultra-wide: prevent over-stretching ── */
+@media(min-width:1600px){
+  .hp-hero-content,.hp-section-header,
+  .hp-what-inner,.pk-intro-inner,
+  .er-hero-top,.er-featured-content,
+  .er-timeline-inner{max-width:1400px;margin-left:auto;margin-right:auto}
+}
+
+/* ── Large desktop 1100px ── */
+@media(max-width:1100px){
+  /* Typography */
+  h1,h2{letter-spacing:-.02em}
+  /* Chapters */
+  .hp-ch-content{grid-template-columns:1fr!important;gap:2.5rem;padding:5rem 5vw}
+  .hp-ch-content.right{direction:ltr!important}
+  .hp-ch-img-wrap{height:clamp(260px,40vw,420px);transform:none!important}
+  .hp-ch-num{font-size:clamp(5rem,10vw,9rem)}
+  /* Cave section */
+  .hp-cave-content{max-width:100%;padding:4rem 5vw}
+  /* Weddings */
+  .wg-pkg-grid{grid-template-columns:1fr 1fr!important}
+  .wg-hero-h1{font-size:clamp(3rem,6vw,6rem)}
+}
+
+/* ── Tablet 900px ── */
+@media(max-width:900px){
+  /* Global section padding */
+  section,.er-season,.er-atmosphere,.er-timeline,
+  .er-testimonials,.er-private,.er-featured,
+  .pk-intro,.pk-inclusions,.pk-rhythm,
+  .hp-packages,.hp-rooms,.hp-what{padding:5rem 0}
+
+  /* Hero sections */
+  .hp-hero{min-height:100svh}
+  .er-hero{min-height:100svh}
+  .hp-hero-content{padding:0 5vw;margin-bottom:220px}
+  .hp-hero-content h1{font-size:clamp(2.4rem,8vw,4rem)}
+  .hp-hero-content p{font-size:clamp(.85rem,2.5vw,1rem)}
+
+  /* Booking bar */
+  .booking-bar{width:96vw;flex-wrap:wrap;height:auto;bottom:0}
+  .bb-field{flex:1 1 45%;height:52px;border-right:none;border-bottom:1px solid rgba(201,165,82,.1)}
+  .bb-book{flex:1 1 100%;height:48px}
+
+  /* Cards & grids */
+  .hp-packages-grid{grid-template-columns:1fr}
+  .hp-rooms-grid{grid-template-columns:1fr 1fr}
+  .hp-pkg-card{min-height:320px}
+
+  /* Events */
+  .er-event{grid-template-columns:1fr!important;direction:ltr!important}
+  .er-event-img{height:280px}
+  .er-event-img-fade{display:none}
+  .er-event-body{padding:2rem 1.5rem}
+  .er-featured-content{grid-template-columns:1fr!important;padding:5rem 5vw;gap:3rem}
+
+  /* Atmosphere gallery */
+  .er-atm-grid{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important}
+  .er-atm-item{height:220px!important}
+  .er-atm-item:nth-child(1){grid-row:auto!important;grid-column:1/-1!important;height:280px!important}
+  .er-atm-item:nth-child(5){grid-column:auto!important}
+
+  /* Packages */
+  .pk-panel{grid-template-columns:1fr!important;direction:ltr!important}
+  .pk-panel.rev{direction:ltr!important}
+  .pk-panel-img{height:280px}
+  .pk-panel-img-fade{display:none!important}
+  .pk-panel-body{padding:2.5rem 1.8rem}
+  .pk-rhythm-grid{grid-template-columns:1fr 1fr!important}
+  .pk-booking-inner{grid-template-columns:1fr!important}
+  .pk-inc-split{grid-template-columns:1fr!important;gap:1.5rem}
+  .pk-gallery-grid{grid-template-columns:1fr 1fr!important}
+  .pk-testi-grid{grid-template-columns:1fr!important}
+
+  /* Stay */
+  .rc-wrap,.rc-wrap.rc-reversed{flex-direction:column!important;width:96%!important}
+  .rc-img{width:100%!important;height:260px!important}
+  .rc-panel{margin:0!important;padding:2rem 1.5rem!important}
+  .rc-ctas{flex-direction:column;gap:.5rem}
+  .rc-details-btn,.rc-book{width:100%;justify-content:center;text-align:center}
+  [style*="repeat(6,1fr)"]{grid-template-columns:repeat(3,1fr)!important}
+
+  /* Weddings */
+  .wg-pkg-grid{grid-template-columns:1fr!important}
+  .wg-hero-h1{font-size:clamp(2.8rem,7vw,5rem)}
+  .wg-why-grid{grid-template-columns:1fr 1fr!important}
+
+  /* Membership */
+  .mb-hero-h1{font-size:clamp(2.8rem,7vw,5rem)}
+  .mb-tiers-grid{grid-template-columns:1fr!important}
+
+  /* Caves */
+  .cv-featured{grid-template-columns:1fr!important}
+  .cv-gallery-grid{grid-template-columns:1fr 1fr!important}
+
+  /* Nav */
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+
+/* ── Mobile 600px ── */
+@media(max-width:600px){
+  /* Global */
+  body{overflow-x:hidden}
+
+  /* Section padding */
+  section,.er-season,.er-atmosphere,.er-timeline,
+  .er-testimonials,.er-private,.er-featured,
+  .pk-intro,.pk-inclusions,.pk-rhythm,
+  .hp-packages,.hp-rooms,.hp-what{padding:4rem 0}
+
+  /* Typography — fluid */
+  .hp-hero-content h1{font-size:clamp(2rem,9vw,3.2rem);line-height:1.1}
+  .er-hero-h1{font-size:clamp(2.8rem,11vw,4.5rem)!important}
+  .hp-cave-h2,.er-final-h2,.er-private-h2,
+  .pk-intro-h2,.wg-hero-h1,.mb-hero-h1{font-size:clamp(2.2rem,8vw,3.5rem)!important}
+  .er-featured-h2,.er-season-h2{font-size:clamp(2rem,7vw,3rem)!important}
+  .hp-ch-title{font-size:clamp(2.2rem,8vw,3.2rem)!important}
+
+  /* Hero */
+  .hp-hero-content{margin-bottom:300px;padding:0 5vw}
+  .hp-hero-ctas{flex-direction:column;align-items:center;width:100%}
+  .hp-btn-primary,.hp-btn-secondary{width:100%;max-width:280px;justify-content:center;text-align:center}
+
+  /* Booking bar — fully stacked */
+  .booking-bar{width:100%;flex-direction:column;border-radius:0;bottom:0}
+  .bb-field{flex:1 1 100%;height:52px;border-right:none;border-bottom:1px solid rgba(201,165,82,.1);padding:0 1.2rem}
+  .bb-book{width:100%;height:52px;border-radius:0;font-size:.62rem}
+
+  /* Chapters */
+  .hp-ch{min-height:auto!important}
+  .hp-ch-content{padding:4rem 5vw!important;gap:2rem!important}
+  .hp-ch-img-wrap{height:240px!important}
+  .hp-ch-glow{display:none}
+
+  /* Experience header */
+  .hp-exp-header-clean{padding:5rem 5vw 3rem}
+  .hp-exp-header-clean h2{font-size:clamp(2rem,7vw,3rem)}
+
+  /* Nav panel packages */
+  .pk-nav-panel-inner{grid-template-columns:1fr!important;padding-top:0}
+  .pk-guest-toggle{position:static;transform:none;margin:.8rem 1rem;width:auto}
+  .pk-hero-right{flex-wrap:wrap!important;border-top:1px solid rgba(201,165,82,.08);padding:1rem}
+
+  /* Stay inclusions */
+  [style*="repeat(6,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
+  [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
+
+  /* Rooms grid */
+  .hp-rooms-grid{grid-template-columns:1fr!important}
+
+  /* Forms */
+  .pk-form{padding:1.8rem 1.2rem}
+  .pk-form-row{grid-template-columns:1fr!important}
+  .mb-form{padding:1.8rem 1.2rem}
+
+  /* CTA rows */
+  .er-final-ctas,.er-hero-ctas,.er-private-ctas,
+  .pk-final-ctas,.wg-final-ctas,.hp-final-ctas,
+  .er-featured-left>div,.pk-hero-ctas{flex-direction:column!important;align-items:center!important}
+  .er-btn-gold,.er-btn-outline,.pk-btn-gold,
+  .pk-btn-outline,.wg-btn-gold,.wg-btn-outline{width:100%;max-width:280px;justify-content:center}
+
+  /* Events calendar */
+  .er-cal-topbar{flex-wrap:wrap;padding:.7rem .9rem .6rem}
+  .er-cal-topbar-right{width:100%;gap:.4rem;justify-content:flex-start}
+  .er-view-switcher{order:-1}
+  .er-cal-legend{display:none}
+  .er-cal-day-name{font-size:.28rem;letter-spacing:.06em}
+  .er-cal-date-num{font-size:.58rem}
+  .er-month-col{min-height:50px}
+  .er-month-event-name{font-size:.26rem}
+  .er-sv-item{grid-template-columns:68px 1px 1fr!important;gap:0 1rem!important;padding:1.2rem 0}
+  .er-sv-day{font-size:1.2rem}
+  .er-sv-desc{display:none}
+
+  /* Dining modal */
+  .menu-modal{border-radius:2px 2px 0 0;border-bottom:none}
+  .menu-modal-body{padding:1.2rem 1.2rem 2rem}
+  .menu-modal-header{padding:1.2rem 1.2rem .9rem}
+
+  /* Membership modal */
+  .mb-modal{max-width:100%;margin:0;border-radius:2px 2px 0 0;border-bottom:none}
+
+  /* Footer */
+  .footer-grid{grid-template-columns:1fr!important;gap:2rem}
+  .footer-bottom{flex-direction:column;gap:.8rem;align-items:flex-start}
+  .footer-legal{flex-wrap:wrap;gap:1rem}
+
+  /* Section headers */
+  .er-season-header,.er-atm-header{grid-template-columns:1fr!important}
+  .er-tl-item{grid-template-columns:1fr!important;gap:.6rem}
+  .er-testi-grid{grid-template-columns:1fr!important}
+
+  /* Weddings */
+  .wg-why-grid{grid-template-columns:1fr!important}
+  .wg-pkg-grid{grid-template-columns:1fr!important}
+  .wg-private-types{flex-direction:column!important}
+  .wg-testi-grid{grid-template-columns:1fr!important}
+}
+
+/* ── Small phones 480px ── */
+@media(max-width:480px){
+  .hp-hero-content h1{font-size:clamp(1.9rem,9vw,2.8rem)}
+  .hp-hero-content{margin-bottom:340px}
+  .er-hero-h1{font-size:clamp(2.4rem,12vw,4rem)!important}
+  .hp-ch-title{font-size:clamp(1.9rem,8vw,2.8rem)!important}
+  .hp-ch-num{font-size:clamp(4rem,16vw,7rem)!important}
+  .hp-ch-content{padding:3.5rem 4vw!important}
+  .er-atm-grid{grid-template-columns:1fr!important}
+  .er-atm-item{height:200px!important;grid-column:auto!important;grid-row:auto!important}
+  .pk-nav-panel-inner{grid-template-columns:1fr!important}
+  .pk-rhythm-grid{grid-template-columns:1fr!important}
+  .pk-gallery-grid{grid-template-columns:1fr!important}
+  .pk-gal-item{height:220px!important;grid-column:auto!important;grid-row:auto!important}
+  .er-month-tooltip{display:none}
+  .booking-bar .bb-label{display:none}
+}
+
+/* ── Very small phones 380px ── */
+@media(max-width:380px){
+  .hp-hero-content h1{font-size:clamp(1.7rem,9vw,2.4rem)}
+  .hp-hero-content{margin-bottom:380px}
+  .er-hero-h1{font-size:clamp(2rem,11vw,3.2rem)!important}
+  .navbar{padding:0 4vw}
+  .grotta-wordmark{font-size:1.1rem!important}
+  .hp-ch-content{padding:3rem 4vw!important}
+  .er-cal-filter{font-size:.34rem;padding:.18rem .4rem}
+}
+
+/* ── Landscape phones ── */
+@media(max-width:900px) and (orientation:landscape){
+  .hp-hero{min-height:100vw}
+  .er-hero{min-height:100vw}
+  .hp-hero-content{margin-bottom:160px}
+  .hp-hero-content h1{font-size:clamp(2rem,6vw,3rem)}
+}
+
+/* ── Touch: larger tap targets ── */
+@media(hover:none){
+  .nav-links a,.footer-col a,.er-cal-filter,
+  .pk-guest-btn,.er-view-btn,.pk-nav-item{
+    min-height:44px;display:flex;align-items:center
+  }
+  .hp-btn-primary,.hp-btn-secondary,.er-btn-gold,
+  .er-btn-outline,.pk-btn-gold,.pk-btn-outline,
+  .wg-btn-gold{min-height:52px}
+}
+
+</style>
+</head>
+<body>
+<div id="nav-holder"></div>
+
+<!-- ══ PROGRESS ══ -->
+<div class="bk-progress">
+  <div class="bk-progress-inner" id="bk-progress-inner">
+    <div class="bk-step active" onclick="goToStep(1)" id="step-tab-1">
+      <div class="bk-step-num" id="step-num-1">1</div>
+      <span class="bk-step-label">Select Dates</span>
+    </div>
+    <div class="bk-step" onclick="goToStep(2)" id="step-tab-2">
+      <div class="bk-step-num" id="step-num-2">2</div>
+      <span class="bk-step-label">Choose Room</span>
+    </div>
+    <div class="bk-step" onclick="goToStep(3)" id="step-tab-3">
+      <div class="bk-step-num" id="step-num-3">3</div>
+      <span class="bk-step-label">Details &amp; Review</span>
+    </div>
+    <div class="bk-step" onclick="goToStep(4)" id="step-tab-4">
+      <div class="bk-step-num" id="step-num-4">4</div>
+      <span class="bk-step-label">Payment</span>
+    </div>
+  </div>
+  <div class="bk-progress-line" id="bk-progress-line"></div>
+</div>
+
+<!-- ══ LAYOUT ══ -->
+<div class="bk-layout">
+
+  <!-- FORM SIDE -->
+  <div id="bk-form-side">
+
+    <!-- STEP 1: Dates and guests -->
+    <div class="bk-panel active" id="panel-1">
+      <h2 class="bk-panel-title">Select Your Dates</h2>
+      <span class="bk-panel-sub">Choose your dates and guests — we'll check live availability and prices for your stay.</span>
+      <div class="bk-date-grid">
+        <div class="bk-field-wrap">
+          <label class="bk-field-label" for="checkin">Arrival</label>
+          <input type="date" class="bk-date-input" id="checkin" onchange="calcNights()">
+        </div>
+        <div class="bk-field-wrap">
+          <label class="bk-field-label" for="checkout">Departure</label>
+          <input type="date" class="bk-date-input" id="checkout" onchange="calcNights()">
+        </div>
+        <div class="bk-field-wrap">
+          <label class="bk-field-label" for="rooms">Rooms</label>
+          <select class="bk-select" id="rooms" onchange="guestsChanged()">
+            <option value="1">1 Room</option>
+            <option value="2">2 Rooms</option>
+            <option value="3">3 Rooms</option>
+            <option value="4">4 Rooms</option>
+          </select>
+        </div>
+        <div class="bk-field-wrap">
+          <label class="bk-field-label" for="adults">Adults <span class="bk-optional bk-per-room" hidden>(per room)</span></label>
+          <select class="bk-select" id="adults" onchange="guestsChanged()">
+            <option value="1">1 Adult</option>
+            <option value="2" selected>2 Adults</option>
+            <option value="3">3 Adults</option>
+            <option value="4">4 Adults</option>
+            <option value="5">5 Adults</option>
+            <option value="6">6 Adults</option>
+          </select>
+        </div>
+        <div class="bk-field-wrap">
+          <label class="bk-field-label" for="children">Children / Teenagers <span class="bk-optional">(optional<span class="bk-per-room" hidden>, per room</span>)</span></label>
+          <select class="bk-select" id="children" onchange="guestsChanged()">
+            <option value="0">0 Children</option>
+            <option value="1">1 Child</option>
+            <option value="2">2 Children</option>
+            <option value="3">3 Children</option>
+            <option value="4">4 Children</option>
+          </select>
+        </div>
+      </div>
+      <div class="bk-stay-summary" id="bk-stay-summary" style="display:none">
+        <div class="bk-stay-stat">
+          <span class="bk-stay-stat-value" id="stat-nights">—</span>
+          <span class="bk-stay-stat-label">Nights</span>
+        </div>
+        <div class="bk-stay-divider"></div>
+        <div class="bk-stay-stat">
+          <span class="bk-stay-stat-value" id="stat-arrival">—</span>
+          <span class="bk-stay-stat-label">Arrival</span>
+        </div>
+        <div class="bk-stay-divider"></div>
+        <div class="bk-stay-stat">
+          <span class="bk-stay-stat-value" id="stat-departure">—</span>
+          <span class="bk-stay-stat-label">Departure</span>
+        </div>
+      </div>
+      <div class="bk-nav">
+        <div></div>
+        <button class="bk-nav-next" onclick="nextStep(1)"><span class="bk-next-txt">Next<small>Choose room</small></span> ›</button>
+      </div>
+      <div class="bk-error" id="err-1">Please select valid check-in and check-out dates.</div>
+    </div>
+
+    <!-- STEP 2: Choose Room (live from IPMS247) -->
+    <div class="bk-panel" id="panel-2">
+      <h2 class="bk-panel-title">Choose Your Room</h2>
+      <span class="bk-panel-sub" id="rooms-sub">Live availability and prices for your dates. All rooms are positioned within the highland grounds.</span>
+      <div class="bk-status" id="rooms-status" role="status"></div>
+      <div class="bk-room-cards" id="bk-room-cards"></div>
+      <div class="bk-nav">
+        <button class="bk-nav-prev" onclick="prevStep(2)">‹ Back</button>
+        <button class="bk-nav-next" onclick="nextStep(2)"><span class="bk-next-txt">Next<small>Guest details</small></span> ›</button>
+      </div>
+      <div class="bk-error" id="err-2">Please select a room to continue.</div>
+    </div>
+
+    <!-- STEP 3: Guest Details + Review -->
+    <div class="bk-panel" id="panel-3">
+      <h2 class="bk-panel-title">Your Details</h2>
+      <span class="bk-panel-sub">Tell us a little about yourself so we can prepare your arrival.</span>
+      <div class="bk-form-grid">
+        <div class="bk-field-wrap bk-field-line">
+          <label class="bk-field-label" for="fname">First Name</label>
+          <input class="bk-input" type="text" id="fname" autocomplete="given-name" maxlength="60" placeholder="Given name" oninput="buildReview()">
+        </div>
+        <div class="bk-field-wrap bk-field-line">
+          <label class="bk-field-label" for="lname">Last Name</label>
+          <input class="bk-input" type="text" id="lname" autocomplete="family-name" maxlength="60" placeholder="Family name" oninput="buildReview()">
+        </div>
+        <div class="bk-field-wrap bk-field-line">
+          <label class="bk-field-label" for="email">Email</label>
+          <input class="bk-input" type="email" id="email" autocomplete="email" maxlength="254" placeholder="your@email.com" oninput="buildReview()">
+        </div>
+        <div class="bk-field-wrap bk-field-line">
+          <label class="bk-field-label" for="phone">Phone</label>
+          <input class="bk-input" type="tel" id="phone" autocomplete="tel" maxlength="24" placeholder="+250 ..." oninput="buildReview()">
+        </div>
+        <div class="bk-field-wrap bk-field-line">
+          <label class="bk-field-label" for="country">Country <span class="bk-optional">(optional)</span></label>
+          <input class="bk-input" type="text" id="country" autocomplete="country-name" maxlength="60" placeholder="Country of residence">
+        </div>
+        <div class="bk-field-wrap" id="child-ages-wrap" hidden>
+          <label class="bk-field-label">Children's Ages</label>
+          <div class="bk-child-ages" id="child-ages"></div>
+        </div>
+        <div class="bk-field-wrap full">
+          <label class="bk-field-label" for="requests">Special Requests <span class="bk-optional">(optional)</span></label>
+          <textarea class="bk-input" id="requests" maxlength="500" placeholder="Dietary requirements, special occasions, accessibility needs — we will do our best to accommodate."></textarea>
+        </div>
+      </div>
+      <!-- Review (same step as guest details) -->
+      <h3 class="bk-review-heading">Review Your Booking</h3>
+      <div class="bk-review-grid" id="bk-review-grid"></div>
+      <div class="bk-review-policy">
+        <strong style="color:rgba(201,165,82,.7);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;">Cancellation Policy</strong><br><br>
+        Free cancellation up to 72 hours before arrival. Cancellations within 72 hours are subject to a one-night charge. No-shows are charged the full stay amount. Our team is available to assist with any changes.
+      </div>
+
+      <div class="bk-nav">
+        <button class="bk-nav-prev" onclick="prevStep(3)">‹ Back</button>
+        <button class="bk-nav-next" onclick="nextStep(3)"><span class="bk-next-txt">Next<small>Payment &amp; confirm</small></span> ›</button>
+      </div>
+      <div class="bk-error" id="err-3">Please fill in your first name, last name, email and phone.</div>
+    </div>
+
+    <!-- STEP 4: Payment preference + Confirm -->
+    <div class="bk-panel" id="panel-4">
+      <h2 class="bk-panel-title">Payment &amp; Confirmation</h2>
+      <span class="bk-panel-sub">How would you prefer to pay for your stay?</span>
+
+      <div class="bk-pay-options" role="radiogroup" aria-label="Preferred payment method">
+        <button type="button" class="bk-pay-option" id="pay-opt-momo" role="radio" aria-checked="false" onclick="selectPayment('momo')">
+          <span class="bk-pay-radio" aria-hidden="true"></span>
+          <span><span class="bk-pay-name">Mobile Money</span><span class="bk-pay-hint">MTN MoMo or Airtel Money</span></span>
+        </button>
+        <button type="button" class="bk-pay-option" id="pay-opt-card" role="radio" aria-checked="false" onclick="selectPayment('card')">
+          <span class="bk-pay-radio" aria-hidden="true"></span>
+          <span><span class="bk-pay-name">Credit / Debit Card</span><span class="bk-pay-hint">Visa or Mastercard</span></span>
+        </button>
+      </div>
+
+      <p class="bk-pay-note">Total for your stay: <strong id="pay-total" style="color:var(--gold);font-weight:400">—</strong></p>
+      <p class="bk-pay-note">No payment is taken on this website. Your preferred payment method is sent to the hotel together with your booking.
+        Please do not enter card numbers anywhere on this page.</p>
+
+      <div class="bk-nav">
+        <button class="bk-nav-prev" onclick="prevStep(4)">‹ Back</button>
+        <button class="bk-nav-next" onclick="confirmBooking()" id="confirm-btn">
+          <span class="bk-next-txt">Confirm<small>Book now</small></span> ✓
+        </button>
+      </div>
+      <div class="bk-error" id="err-4"></div>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div class="bk-confirm" id="bk-confirm">
+      <div class="bk-confirm-check">✓</div>
+      <h2 id="conf-title">Thank you for your booking.</h2>
+      <span class="bk-confirm-sub" id="conf-sub"></span>
+      <span class="bk-confirm-ref" id="conf-ref"></span>
+      <div class="bk-confirm-card" id="conf-card"></div>
+      <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="index.html" class="bk-nav-next" style="text-decoration:none"><span>Return to Grotta</span> →</a>
+        <a href="experiences.html" style="
+          font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+          color:rgba(201,165,82,.7);text-decoration:none;border:1px solid rgba(201,165,82,.25);
+          padding:.95rem 2rem;transition:border-color .3s ease,color .3s ease;
+          display:inline-flex;align-items:center;">
+          Explore Experiences
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY SIDE -->
+  <div class="bk-summary">
+    <div class="bk-sum-room-img" id="sum-room-img">
+      <img src="images/AV7I5336.jpg" id="sum-room-img-el" alt="Selected Room">
+    </div>
+    <div class="bk-sum-body">
+      <span class="bk-sum-title">Booking Summary</span>
+      <div class="bk-sum-row"><span class="bk-sum-lbl">Room</span><span class="bk-sum-val" id="s-room">—</span></div>
+      <div class="bk-sum-row"><span class="bk-sum-lbl">Arrival</span><span class="bk-sum-val" id="s-checkin">—</span></div>
+      <div class="bk-sum-row"><span class="bk-sum-lbl">Departure</span><span class="bk-sum-val" id="s-checkout">—</span></div>
+      <div class="bk-sum-row"><span class="bk-sum-lbl">Nights</span><span class="bk-sum-val" id="s-nights">—</span></div>
+      <div class="bk-sum-row"><span class="bk-sum-lbl">Guests</span><span class="bk-sum-val" id="s-guests">—</span></div>
+      <div class="bk-sum-row"><span class="bk-sum-lbl">Rate / Night</span><span class="bk-sum-val" id="s-rate">—</span></div>
+      <div class="bk-sum-row"><span class="bk-sum-lbl">Breakfast</span><span class="bk-sum-val" id="s-breakfast">Included</span></div>
+      <div class="bk-sum-total">
+        <span class="bk-sum-total-lbl">Total</span>
+        <span class="bk-sum-total-val" id="s-total">—</span>
+      </div>
+      <div class="bk-sum-nav" id="bk-sum-nav">
+        <button class="bk-nav-next" onclick="mobileNext()">
+          <span class="bk-next-txt"><span id="sum-next-word">Next</span><small id="sum-next-label">Choose room</small></span> ›
+        </button>
+        <button class="bk-nav-prev" id="sum-back" onclick="prevStep(currentStep)" hidden>‹ Back</button>
+        <div class="bk-error" id="sum-err" role="alert"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Mobile sticky CTA -->
+<div class="bk-mobile-cta" id="bk-mobile-cta">
+  <button class="bk-mobile-back" id="mobile-back" onclick="prevStep(currentStep)" aria-label="Back" hidden>‹</button>
+  <div class="bk-mobile-price">
+    <span id="mobile-total">Select room & dates</span>
+    <small id="mobile-nights"></small>
+  </div>
+  <button class="bk-nav-next" onclick="mobileNext()" style="padding:.85rem 1.8rem;font-size:.58rem">
+    <span class="bk-next-txt"><span id="mobile-next-word">Next</span><small id="mobile-cta-label">Choose room</small></span> ›
+  </button>
+</div>
+
+<div id="footer-holder"></div>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+/* ══════════════════════════════════════
+   BOOKING PAGE STATE & DATA
+══════════════════════════════════════ */
+
+// Room data: copied from stay.html (room cards). Keep the two pages in step.
+// Availability and prices always come live from IPMS247 (see loadRooms); 'price' is only the
+// stay page's "From" price, kept here for reference.
+const BASE_INCLUDES = ['Swimming Pool', 'Gym', 'Property Tour', 'Car Cleaning', 'Bonfire (on request)'];
+const ROOMS = {
+  standard: {
+    name: 'Standard Room', label: 'The Essential', subtitle: 'Where simplicity becomes a statement.',
+    desc: 'Local stone and reclaimed wood, a king bed and a rain shower, with floor-to-ceiling windows framing misty highland mornings over the garden. Made for short stays and weekend escapes.',
+    chips: ['King Bed', 'Rain Shower', 'Garden View', '32m²'],
+    includes: BASE_INCLUDES,
+    guests: 2, size: '32m²', view: 'Garden View', price: 105, badge: null,
+    img: 'images/standard.JPG'
+  },
+  king: {
+    name: 'King Room', label: 'Elevated Comfort', subtitle: 'Space to breathe. Time to linger.',
+    desc: 'A generous room with an oversized king bed and its own lounge area, so there is space to unwind after a day in the highlands. Enhanced amenities make it the natural choice for a longer, unhurried stay.',
+    note: 'Travelling as a family? Request a family configuration of connecting King Rooms with your reservation (on request, subject to confirmation & availability).',
+    chips: ['Oversized King', 'Lounge Area', 'Minibar', '44m²'],
+    includes: [...BASE_INCLUDES, 'Jacuzzi', 'Gaming'],
+    guests: 2, size: '44m²', view: 'Sunrise View', price: 120, badge: 'Most Popular',
+    img: 'images/nkingroom.png'
+  },
+  king_volcano: {
+    name: 'King Volcano View', label: 'The Volcano Vista', subtitle: 'Wake to ancient peaks and highland mist.',
+    desc: 'Wake to panoramic mist rolling over ancient volcanic peaks. The perfect place to relax and enjoy the surrounding scenery.',
+    chips: ['Volcano Panorama', 'Minibar', 'Oversized King', '48m²'],
+    includes: [...BASE_INCLUDES, 'Jacuzzi', 'Gaming'],
+    guests: 2, size: '48m²', view: 'Volcano View', price: 125, badge: null,
+    img: 'images/kkingvolc.JPG'
+  },
+  king_pool: {
+    name: 'King Pool View', label: 'The Pool Vista', subtitle: 'Stillness, water, and highland light.',
+    desc: 'Overlooking the resort pool with the highland landscape beyond. Morning light across the water, evenings of perfect stillness. A room that makes the most of every hour spent inside it.',
+    chips: ['Pool View', 'Minibar', 'Oversized King', '48m²'],
+    includes: [...BASE_INCLUDES, 'Jacuzzi', 'Gaming'],
+    guests: 2, size: '48m²', view: 'Pool View', price: 125, badge: null,
+    img: 'images/newpollvieww.png'
+  },
+  junior_suite: {
+    name: 'Junior Suite', label: 'Refined Grandeur', subtitle: 'Hand-selected. Bespoke. Unforgettable.',
+    desc: 'Separate sleeping and lounging quarters with premium amenities. Hand-selected materials, stone finishes, and bespoke furnishings define every corner of this extraordinary space.',
+    chips: ['Stone Bath', 'Separate Lounge', 'King + Day Bed', '64m²'],
+    includes: [...BASE_INCLUDES, 'Jacuzzi', 'Gaming', 'Farm Experience', 'Kids Movie Room', 'Yoga'],
+    guests: 3, size: '64m²', view: 'Panoramic', price: 190, badge: null,
+    img: 'images/DSC03513.JPG'
+  },
+  ubuki_cottage: {
+    name: 'Ubuki Cottage', label: 'The Pinnacle', subtitle: "Grotta Resort's most immersive expression of luxury.",
+    desc: 'Two bedrooms, jacuzzi access and a dedicated butler: the most complete expression of the Grotta Resort experience. Nothing withheld, nothing ordinary.',
+    chips: ['Jacuzzi', 'Butler Service', '2 Bedrooms', '120m²'],
+    includes: [...BASE_INCLUDES, 'Jacuzzi', 'Gaming', 'Farm Experience', 'Kids Movie Room', 'Yoga', 'Massage Chair', 'Sauna'],
+    guests: 4, size: '120m²', view: 'Jacuzzi', price: 233, badge: null,
+    img: 'images/DSC03706.JPG'
+  }
+};
+
+/* ── Booking API (grottapayment backend) ───────────────────
+   Availability, prices and the reservation itself come from IPMS247 through our API.
+   The page never decides availability or price on its own. */
+const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+const API = LOCAL ? '/grottapayment/public/api/v1' : '/api/v1';
+let csrfToken = '';
+
+async function api(method, path, body) {
+  if (method !== 'GET' && !csrfToken) {
+    csrfToken = (await api('GET', '/auth/csrf')).data?.csrf_token || '';
+  }
+  const res = await fetch(API + path, {
+    method, credentials: 'same-origin',
+    headers: body ? { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  let json = null;
+  try { json = await res.json(); } catch (e) { /* not JSON */ }
+  return { status: res.status, ok: res.ok && json?.ok === true, data: json?.data, error: json?.error };
+}
+
+// State
+let currentStep = 1;
+let nights = 0;
+let payMethod = '';
+// SAMPLE AVAILABILITY: until the live IPMS connection is switched on, a search that cannot reach
+// IPMS shows every room as available at its standard B&B rate (the IPMS rates, taxes included), and
+// the guest's booking is sent to the reservations team on WhatsApp instead of being booked online.
+// Set to false once live availability is on.
+const SAMPLE_AVAILABILITY = true;
+let liveRooms = [];       // rooms + rates from IPMS for the current search
+let searchedFor = '';     // the search those rooms belong to
+let selected = null;      // { room, rate } chosen by the guest
+let attempt = null;       // { body, key }: the same key is re-sent if the guest retries, so nobody is booked twice
+let busy = false;
+const params = new URLSearchParams(location.search);
+// Old links used the former names of these two rooms.
+const OLD_ROOM_KEYS = { deluxe: 'junior_suite', executive: 'ubuki_cottage' };
+let preRoom = params.get('room') || '';
+preRoom = OLD_ROOM_KEYS[preRoom] || preRoom;
+
+// Local date as YYYY-MM-DD (not UTC, so "today" is today in Rwanda)
+function isoDate(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function val(id) { return (document.getElementById(id)?.value || '').trim(); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function money(n, currency) {
+  if (n === null || n === undefined) return '—';
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD', maximumFractionDigits: currency === 'RWF' ? 0 : 2 }).format(n);
+  } catch (e) { return (currency || '') + ' ' + Math.round(n).toLocaleString('en-US'); }
+}
+function fmtDate(str) {
+  if (!str) return '—';
+  return new Date(str + 'T12:00:00').toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+}
+function fmtShort(str) {
+  if (!str) return '—';
+  return new Date(str + 'T12:00:00').toLocaleDateString('en-GB', { day:'numeric', month:'short' });
+}
+function guestsText(adults, children) {
+  return adults + (adults === 1 ? ' adult' : ' adults') + (children ? `, ${children} ${children === 1 ? 'child' : 'children'}` : '');
+}
+function whatsappLink() {
+  const number = typeof GROTTA_WHATSAPP_NUMBER !== 'undefined' ? GROTTA_WHATSAPP_NUMBER : '';
+  return number ? ` <a href="https://wa.me/${esc(number)}" target="_blank" rel="noopener">Contact us on WhatsApp</a>.` : '';
+}
+
+/* ── Live room search ──────────────────────────────────── */
+function criteria() {
+  return { check_in: val('checkin'), check_out: val('checkout'), adults: val('adults'), children: val('children'), rooms: val('rooms') };
+}
+
+function setRoomsStatus(html, isError) {
+  const box = document.getElementById('rooms-status');
+  box.innerHTML = html;
+  box.className = 'bk-status' + (html ? ' show' : '') + (isError ? ' error' : '');
+}
+
+async function loadRooms() {
+  const query = new URLSearchParams(criteria()).toString();
+  if (query === searchedFor && liveRooms.length) return;   // same search: keep the guest's choice
+  searchedFor = query;
+  liveRooms = [];
+  selected = null;
+  renderRooms();
+  updateSummary();
+  setRoomsStatus('Checking live availability and prices…');
+  let r;
+  try { r = await api('GET', '/rooms/search?' + query); } catch (e) { r = { status: 0 }; }
+  if (query !== searchedFor) return;                       // a newer search has started
+  if (!r.ok && SAMPLE_AVAILABILITY) {
+    liveRooms = sampleRooms();
+    document.getElementById('rooms-sub').textContent = 'Our room rates for your dates, breakfast and taxes included. Our team confirms availability when you send your request.';
+    document.querySelectorAll('.bk-next-txt small').forEach(el => { if (el.textContent === 'Book now') el.textContent = 'Send booking request'; });
+    setRoomsStatus('');
+    if (preRoom) {
+      const room = liveRooms.find(x => x.room_key === preRoom);
+      const rate = room?.rates.find(x => x.bookable);
+      if (rate) selected = { room, rate };
+      preRoom = '';
+    }
+    renderRooms();
+    updateSummary();
+    return;
+  }
+  if (!r.ok) {
+    searchedFor = '';
+    const message = r.error?.message || 'We could not check availability right now. Please try again in a moment.';
+    setRoomsStatus(esc(message) + (r.error?.code === 'booking_unavailable' ? whatsappLink() : ''), true);
+    return;
+  }
+  liveRooms = r.data.rooms || [];
+  const anyBookable = liveRooms.some(room => room.rates.some(rate => rate.bookable));
+  setRoomsStatus(anyBookable ? '' : 'No rooms are available online for these dates and guests. Please try other dates.' + whatsappLink(), !anyBookable);
+  if (preRoom) {                                           // room chosen on the stay page
+    const room = liveRooms.find(x => x.room_key === preRoom);
+    const rate = room?.rates.find(x => x.bookable);
+    if (rate) selected = { room, rate };
+    preRoom = '';
+  }
+  renderRooms();
+  updateSummary();
+}
+
+// Every room at its standard rate (ROOMS[..].price, USD per room per night, B&B, taxes included).
+function sampleRooms() {
+  const adults = +val('adults') || 1;
+  const rooms = roomsCount();
+  return Object.entries(ROOMS).map(([key, info]) => {
+    const fits = adults <= (info.guests || 2);
+    return {
+      room_key: key, name: info.name, image: info.img, sample: true,
+      rates: [{
+        rate_name: `${info.name} Bed & Breakfast Rate`, breakfast: true, currency: 'USD',
+        per_night: info.price, total: info.price * nights * rooms,
+        bookable: fits, reason: fits ? '' : 'too_many_adults',
+      }],
+    };
+  });
+}
+
+// Sample mode: no online booking yet, so the guest sends the request to the reservations team on WhatsApp.
+function sampleMode() { return liveRooms.some(room => room.sample); }
+function sendSampleRequest() {
+  const info = ROOMS[selected.room.room_key] || {};
+  const rooms = roomsCount();
+  const b = {
+    status: 'request', room_key: selected.room.room_key, rooms, first_name: val('fname'), email: val('email'),
+    check_in: val('checkin'), check_out: val('checkout'), nights,
+    adults: +val('adults') || 0, children: +val('children') || 0,
+    total: selected.rate.total, currency: selected.rate.currency, reference: '',
+  };
+  const ages = childAges();
+  const lines = [
+    'Hello Grotta Resort, I would like to book:',
+    `Room: ${info.name || selected.room.name}${rooms > 1 ? ' × ' + rooms : ''} (${selected.rate.rate_name})`,
+    `Arrival: ${fmtDate(b.check_in)}`, `Departure: ${fmtDate(b.check_out)} (${nights} night${nights === 1 ? '' : 's'})`,
+    `Guests: ${guestsText(b.adults, b.children)}${rooms > 1 ? ' per room' : ''}${ages.length ? ' · children\'s ages: ' + ages.join(', ') : ''}`,
+    `Total: ${money(b.total, b.currency)}`,
+    `Name: ${val('fname')} ${val('lname')}`, `Email: ${val('email')}`, `Phone: ${val('phone')}`,
+    val('country') ? `Country: ${val('country')}` : '',
+    `Preferred payment: ${payMethod === 'momo' ? 'Mobile Money' : 'Card'}`,
+    val('requests') ? `Special requests: ${val('requests')}` : '',
+  ].filter(Boolean);
+  const number = typeof GROTTA_WHATSAPP_NUMBER !== 'undefined' ? GROTTA_WHATSAPP_NUMBER : '';
+  b.whatsapp = number ? `https://wa.me/${number}?text=${encodeURIComponent(lines.join('\n'))}` : '';
+  showConfirmation(b);
+}
+
+const REASONS = {
+  sold_out: 'Sold out for your dates', too_many_adults: 'Too many adults for this room',
+  too_many_children: 'Too many children for this room', maximum_nights: 'Stay too long for this rate',
+  not_enough_rooms: 'Not enough rooms free for your dates',
+  price_unavailable: 'Price not available online',
+};
+function reasonText(rate) {
+  return rate.reason === 'minimum_nights' ? `Minimum stay ${rate.min_nights} nights` : (REASONS[rate.reason] || 'Not available');
+}
+
+/* ── Render room cards (stay-page content + live IPMS rates) ── */
+function renderRooms() {
+  document.getElementById('bk-room-cards').innerHTML = liveRooms.map((room, i) => {
+    const info = ROOMS[room.room_key] || {};
+    const bookable = room.rates.some(rate => rate.bookable);
+    const isSel = selected && selected.room === room;
+    const facts = [info.guests ? `${info.guests} Guests` : '', info.size, info.view].filter(Boolean).map(f => `<span>${esc(f)}</span>`).join('');
+    const rates = room.rates.map((rate, j) => rate.bookable
+      ? `<button type="button" class="bk-rate${selected && selected.rate === rate ? ' selected' : ''}" onclick="event.stopPropagation(); selectRate(${i}, ${j})">
+           <span class="bk-rate-name">${esc(rate.rate_name || 'Best available rate')}${breakfastTag(rate)}</span>
+           <span class="bk-rate-price">${money(rate.total, rate.currency)}<small>${money(rate.per_night, rate.currency)} / night</small></span>
+         </button>`
+      : `<div class="bk-rate disabled"><span class="bk-rate-name">${esc(rate.rate_name || 'Rate')}</span><span class="bk-rate-why">${esc(reasonText(rate))}</span></div>`).join('');
+    return `
+    <div class="bk-room-card${isSel ? ' selected' : ''}${bookable ? '' : ' unavailable'}" ${bookable ? `onclick="selectRate(${i}, ${room.rates.findIndex(r => r.bookable)})"` : ''} id="rc-${i}">
+      <div class="bk-room-img">
+        <img src="${esc(info.img || room.image || 'images/AV7I5336.jpg')}" alt="${esc(info.name || room.name)}" loading="lazy">
+        ${info.badge ? `<span class="bk-room-badge">${esc(info.badge)}</span>` : ''}
+        ${facts ? `<div class="bk-room-facts">${facts}</div>` : ''}
+      </div>
+      <div class="bk-room-body">
+        ${info.label ? `<span class="bk-room-label">${esc(info.label)}</span>` : ''}
+        <div class="bk-room-name">${esc(info.name || room.name)}</div>
+        ${info.subtitle ? `<div class="bk-room-sub">${esc(info.subtitle)}</div>` : ''}
+        ${info.desc ? `<div class="bk-room-desc">${esc(info.desc)}</div>` : ''}
+        ${info.note ? `<div class="bk-room-note">${esc(info.note)}</div>` : ''}
+        ${info.chips ? `<div class="bk-room-chips">${info.chips.map(c => `<span class="bk-room-chip">${esc(c)}</span>`).join('')}</div>` : ''}
+        ${info.includes ? `<div class="bk-room-includes"><strong>Also included</strong>${esc(info.includes.join(' · '))}</div>` : ''}
+        ${room.rates.some(r => r.breakfast === false) ? '' : '<div class="bk-room-breakfast"><strong>Breakfast included</strong><span>Breakfast only · no additional charge</span></div>'}
+        <div class="bk-rate-list">${bookable ? '' : '<span class="bk-rate-why">Not available for your dates</span>'}${rates}</div>
+        <div class="bk-room-footer">
+          <div class="bk-room-price">${bookable ? `<small class="bk-from">Total for ${nights} night${nights === 1 ? '' : 's'}</small>${money(Math.min(...room.rates.filter(r => r.bookable).map(r => r.total)), room.rates.find(r => r.bookable).currency)}` : ''}</div>
+          <div class="bk-room-check">${isSel ? '✓' : ''}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Breakfast as set for each IPMS rate plan (config ipms.breakfast_rateplans). Not set: nothing extra is shown.
+function breakfastTag(rate) {
+  if (rate.breakfast === true) return '<small class="bk-rate-meal">Breakfast included</small>';
+  if (rate.breakfast === false) return '<small class="bk-rate-meal">Room only · breakfast not included</small>';
+  return '';
+}
+function breakfastText(rate) { return rate && rate.breakfast === false ? 'Not included' : 'Included'; }
+function roomsCount() { return +val('rooms') || 1; }
+function roomLabel(name) { return roomsCount() > 1 ? `${name} × ${roomsCount()}` : name; }
+
+function selectRate(i, j) {
+  const room = liveRooms[i];
+  if (!room || !room.rates[j]?.bookable) return;
+  selected = { room, rate: room.rates[j] };
+  attempt = null;
+  renderRooms();
+  document.getElementById('err-2').style.display = 'none';
+  document.getElementById('sum-err').style.display = 'none';
+  updateSummary();
+}
+
+/* ── Dates and guests ──────────────────────────────────── */
+function calcNights() {
+  const ci = val('checkin');
+  const co = val('checkout');
+  const summary = document.getElementById('bk-stay-summary');
+  const d = ci && co ? Math.round((new Date(co + 'T12:00:00') - new Date(ci + 'T12:00:00')) / 86400000) : 0;
+  nights = d > 0 ? d : 0;
+  if (nights > 0) {
+    document.getElementById('stat-nights').textContent = nights;
+    document.getElementById('stat-arrival').textContent = fmtShort(ci);
+    document.getElementById('stat-departure').textContent = fmtShort(co);
+    summary.style.display = 'flex';
+  } else {
+    summary.style.display = 'none';
+  }
+  updateSummary();
+}
+
+// If the new arrival date is on/after departure, move departure to the next day.
+function keepCheckoutAfterCheckin() {
+  const checkin = document.getElementById('checkin');
+  const checkout = document.getElementById('checkout');
+  const next = new Date(checkin.value + 'T12:00:00');
+  next.setDate(next.getDate() + 1);
+  checkout.min = isoDate(next);
+  if (!checkout.value || checkout.value <= checkin.value) checkout.value = isoDate(next);
+  calcNights();
+}
+
+function guestsChanged() {
+  document.querySelectorAll('.bk-per-room').forEach(el => { el.hidden = roomsCount() === 1; });
+  renderChildAges();
+  updateSummary();
+  buildReview();
+}
+
+// One age box per child (IPMS needs each child's age).
+function renderChildAges() {
+  const perRoom = +val('children') || 0;
+  const count = perRoom * roomsCount();
+  const box = document.getElementById('child-ages');
+  const old = [...box.querySelectorAll('select')].map(s => s.value);
+  let options = '<option value="">Age</option>';
+  for (let a = 0; a <= 17; a++) options += `<option value="${a}">${a}</option>`;
+  box.innerHTML = Array.from({ length: count }, (_, i) =>
+    `<select class="bk-select" aria-label="${roomsCount() > 1 ? `Room ${Math.floor(i / perRoom) + 1}, child ${i % perRoom + 1}` : `Child ${i + 1}`} age" title="${roomsCount() > 1 ? `Room ${Math.floor(i / perRoom) + 1}` : ''}">${options}</select>`).join('');
+  box.querySelectorAll('select').forEach((s, i) => { s.value = old[i] || ''; });
+  document.getElementById('child-ages-wrap').hidden = count === 0;
+}
+function childAges() { return [...document.querySelectorAll('#child-ages select')].map(s => s.value); }
+
+/* ── Summary ───────────────────────────────────────────── */
+function updateSummary() {
+  const adults = +val('adults') || 1;
+  const children = +val('children') || 0;
+  const rate = selected?.rate;
+  const imgEl = document.getElementById('sum-room-img-el');
+  if (selected) imgEl.src = ROOMS[selected.room.room_key]?.img || selected.room.image || imgEl.src;
+  document.getElementById('s-room').textContent = selected ? roomLabel(ROOMS[selected.room.room_key]?.name || selected.room.name) : '—';
+  document.getElementById('s-breakfast').textContent = breakfastText(rate);
+  document.getElementById('s-checkin').textContent = fmtDate(val('checkin'));
+  document.getElementById('s-checkout').textContent = fmtDate(val('checkout'));
+  document.getElementById('s-nights').textContent = nights ? nights + ' night' + (nights > 1 ? 's' : '') : '—';
+  document.getElementById('s-guests').textContent = guestsText(adults, children) + (roomsCount() > 1 ? ' per room' : '');
+  document.getElementById('s-rate').textContent = rate ? money(rate.per_night, rate.currency) : '—';
+  document.getElementById('s-total').textContent = rate ? money(rate.total, rate.currency) : '—';
+  document.getElementById('pay-total').textContent = rate ? money(rate.total, rate.currency) : '—';
+  document.getElementById('mobile-total').textContent = rate ? money(rate.total, rate.currency) : 'Select room & dates';
+  document.getElementById('mobile-nights').textContent = rate
+    ? nights + (nights === 1 ? ' night · ' : ' nights · ') + (ROOMS[selected.room.room_key]?.name || selected.room.name) : '';
+}
+
+/* ── Step navigation ───────────────────────────────────── */
+const STEP_COUNT = 4;
+
+function goToStep(n) {
+  if (n < currentStep) setStep(n);   // only back to steps already done
+}
+
+// Shows the message under the step and on the summary card, next to the button that was pressed.
+function showError(step, message) {
+  const panelErr = document.getElementById('err-' + step);
+  if (!panelErr.dataset.msg) panelErr.dataset.msg = panelErr.textContent;   // the step's default message
+  const text = message || panelErr.dataset.msg;
+  [panelErr, document.getElementById('sum-err')].forEach(el => { el.textContent = text; el.style.display = 'block'; });
+}
+
+function nextStep(from) {
+  const errEl = document.getElementById('err-' + from);
+  if (errEl) errEl.style.display = 'none';
+  document.getElementById('sum-err').style.display = 'none';
+
+  if (from === 1) {
+    if (!val('checkin') || !val('checkout') || nights <= 0) return showError(1);
+    setStep(2);
+    loadRooms();
+    return;
+  }
+  if (from === 2) {
+    if (!selected) return showError(2);
+    renderChildAges();
+    buildReview();
+    return setStep(3);
+  }
+  if (from === 3) {
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'));
+    const phoneOk = /^\+?\d{9,15}$/.test(val('phone').replace(/[\s().-]/g, ''));
+    if (!val('fname') || !val('lname') || !emailOk || !phoneOk) return showError(3);
+    if (childAges().some(a => a === '')) return showError(3, "Please choose each child's age.");
+    return setStep(4);
+  }
+  if (from === 4) confirmBooking();
+}
+
+function prevStep(from) { setStep(from - 1); }
+
+function setStep(n) {
+  currentStep = n;
+  document.querySelectorAll('.bk-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + n)?.classList.add('active');
+  document.querySelectorAll('.bk-step').forEach((tab, i) => {
+    const num = i + 1;
+    const numEl = document.getElementById('step-num-' + num);
+    tab.classList.remove('active', 'done');
+    if (num < n) { tab.classList.add('done'); numEl.textContent = ''; }
+    else { if (num === n) tab.classList.add('active'); numEl.textContent = num; }
+  });
+  const pct = ((n - 1) / (STEP_COUNT - 1)) * 100;
+  document.getElementById('bk-progress-line').style.background =
+    `linear-gradient(to right, var(--gold) ${pct}%, rgba(201,165,82,.1) ${pct}%)`;
+  // The always-visible buttons (summary card on desktop, bottom bar on phones)
+  const labels = ['', 'Choose room', 'Guest details', 'Payment & confirm', sampleMode() ? 'Send booking request' : 'Book now'];
+  const word = n === STEP_COUNT ? 'Confirm' : 'Next';
+  ['sum', 'mobile'].forEach(where => {
+    document.getElementById(where === 'sum' ? 'sum-next-label' : 'mobile-cta-label').textContent = labels[n] || '';
+    document.getElementById(where + '-next-word').textContent = word;
+    document.getElementById(where + '-back').hidden = n === 1;
+  });
+  document.getElementById('sum-err').style.display = 'none';
+  // Scroll to the top of the step, below the fixed site header and the sticky steps bar.
+  const layoutTop = document.querySelector('.bk-layout').getBoundingClientRect().top + window.scrollY;
+  const barHeight = document.querySelector('.bk-progress').offsetHeight;
+  const navHeight = document.querySelector('.navbar')?.offsetHeight || 0;
+  window.scrollTo({ top: Math.max(0, layoutTop - barHeight - navHeight - 10), behavior: 'smooth' });
+}
+
+function mobileNext() { nextStep(currentStep); }
+
+/* ── Review (shown under the guest details) ───────────── */
+function buildReview() {
+  const grid = document.getElementById('bk-review-grid');
+  if (!grid) return;
+  const rate = selected?.rate;
+  const info = selected ? ROOMS[selected.room.room_key] : null;
+  const blocks = [
+    ['Room', selected ? roomLabel(info ? `${info.label} — ${info.name}` : selected.room.name) : '—'],
+    ['Rate', rate ? rate.rate_name || '—' : '—'],
+    ['Breakfast', rate && rate.breakfast === false ? 'Not included in this rate' : 'Included · no additional charge'],
+    ['Arrival', fmtDate(val('checkin'))],
+    ['Departure', fmtDate(val('checkout'))],
+    ['Duration', nights + (nights === 1 ? ' night' : ' nights')],
+    ['Guests', guestsText(+val('adults') || 1, +val('children') || 0) + (roomsCount() > 1 ? ' per room' : '')],
+    ['Lead Guest', [val('fname'), val('lname')].filter(Boolean).join(' ') || '—'],
+    ['Contact', [val('email'), val('phone')].filter(Boolean).join(' · ') || '—'],
+    ['Total', rate ? money(rate.total, rate.currency) : '—'],
+  ];
+  grid.innerHTML = blocks.map(([label, value]) => `
+    <div class="bk-review-block">
+      <span class="bk-review-block-label">${label}</span>
+      <div class="bk-review-block-value">${esc(value)}</div>
+    </div>`).join('');
+}
+
+/* ── Payment preference ────────────────────────────────── */
+function selectPayment(method) {
+  payMethod = method;
+  ['momo', 'card'].forEach(m => {
+    const opt = document.getElementById('pay-opt-' + m);
+    opt.classList.toggle('selected', m === method);
+    opt.setAttribute('aria-checked', m === method ? 'true' : 'false');
+  });
+  document.getElementById('err-4').style.display = 'none';
+  document.getElementById('sum-err').style.display = 'none';
+}
+
+/* ── Confirm: create the booking in IPMS247 through our API ── */
+function bookingBody() {
+  return {
+    check_in: val('checkin'), check_out: val('checkout'), adults: val('adults'), children: val('children'), rooms: val('rooms'),
+    first_name: val('fname'), last_name: val('lname'), email: val('email'), phone: val('phone'),
+    country: val('country'), special_request: val('requests'), payment_preference: payMethod,
+    child_ages: childAges().map(Number), room: selected.rate.ipms, expected_total: selected.rate.total,
+  };
+}
+
+function newKey() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function setBusy(on) {
+  busy = on;
+  document.querySelectorAll('#confirm-btn, #bk-sum-nav .bk-nav-next, #bk-mobile-cta .bk-nav-next').forEach(b => {
+    b.disabled = on;
+    b.classList.toggle('is-busy', on);
+  });
+  if (currentStep === STEP_COUNT) {
+    ['sum', 'mobile'].forEach(w => { document.getElementById(w === 'sum' ? 'sum-next-label' : 'mobile-cta-label').textContent = on ? 'Booking… please wait' : 'Book now'; });
+  }
+}
+
+async function confirmBooking() {
+  if (busy) return;
+  if (!selected) return showError(4, 'Please choose a room first.');
+  if (!payMethod) return showError(4, 'Please choose how you would prefer to pay.');
+  if (selected.room.sample) return sendSampleRequest();
+  const body = bookingBody();
+  const bodyText = JSON.stringify(body);
+  if (!attempt || attempt.body !== bodyText) attempt = { body: bodyText, key: newKey() };
+
+  setBusy(true);
+  let r;
+  try { r = await api('POST', '/bookings', { ...body, idempotency_key: attempt.key }); } catch (e) { r = { status: 0 }; }
+  setBusy(false);
+
+  if (r.ok && r.data.status === 'failed') {
+    attempt = null;
+    return showError(4, r.data.message);
+  }
+  if (r.ok) return showConfirmation(r.data);
+
+  const code = r.error?.code || '';
+  if (code === 'price_changed') {
+    const total = Number(r.error.fields.total);
+    selected.rate.total = total;
+    selected.rate.per_night = Math.round(total / nights * 100) / 100;
+    updateSummary();
+    buildReview();
+    attempt = null;
+    return showError(4, `${r.error.message} New total: ${money(total, selected.rate.currency)}.`);
+  }
+  if (code === 'sold_out' || code === 'room_unavailable') {
+    searchedFor = '';
+    setStep(2);
+    await loadRooms();
+    setRoomsStatus(esc(r.error.message), true);
+    return;
+  }
+  if (code === 'idempotency_conflict') { attempt = null; return showError(4, r.error.message); }
+  if (code === 'csrf_failed') { csrfToken = ''; return showError(4, 'Your session expired. Please press Confirm again.'); }
+  if (code === 'validation_failed') {
+    return showError(4, 'Please check these details: ' + Object.keys(r.error.fields || {}).map(f => f.replace(/_/g, ' ')).join(', ') + '.');
+  }
+  if (r.status === 0 || r.status >= 500 && code !== 'booking_unavailable') {
+    // Unknown outcome: keep the same key, so pressing Confirm again can never book twice.
+    return showError(4, 'We could not reach the booking system. Please press Confirm again — you will not be booked twice.');
+  }
+  showError(4, r.error?.message || 'Something went wrong. Please try again.');
+}
+
+function showConfirmation(b) {
+  const room = ROOMS[b.room_key]?.name || b.room_name || selected?.room.name || 'Room';
+  const email = `<strong class="bk-confirm-email">${esc(b.email)}</strong>`;
+  const texts = {
+    confirmed: ['✓', `Thank you, ${b.first_name}.`, `Your booking is confirmed. Please wait for your booking confirmation email, which will be sent to ${email}. If it does not arrive within a few minutes, please check your spam folder.`],
+    pending:   ['✓', `Thank you, ${b.first_name}.`, `Your booking request has been received and is waiting for confirmation by the hotel. We will email you at ${email} once it is confirmed.`],
+    failed:    ['!', 'Booking not completed', `${esc(b.message)}${whatsappLink()}`],
+    request:   ['✓', `Thank you, ${b.first_name}.`, `Your booking request is ready. Please send it to our reservations team on WhatsApp: they will confirm availability and reply to you at ${email}.`
+                 + (b.whatsapp ? `<br><a class="bk-confirm-wa" href="${esc(b.whatsapp)}" target="_blank" rel="noopener">Send request on WhatsApp →</a>` : '')],
+  };
+  const [icon, title, sub] = texts[b.status] ||
+    ['…', `Almost there, ${b.first_name}.`, `We are still confirming your booking with the hotel system. Please do not book again — we will email you at ${email} as soon as it is confirmed.`];
+
+  document.querySelectorAll('.bk-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bk-step').forEach((t, i) => {
+    t.classList.remove('active');
+    t.classList.add('done');
+    document.getElementById('step-num-' + (i + 1)).textContent = '';
+  });
+  document.querySelector('.bk-confirm-check').textContent = icon;
+  document.getElementById('conf-title').textContent = title;
+  document.getElementById('conf-sub').innerHTML = sub;
+  document.getElementById('conf-ref').textContent = !b.reference ? '' : `Booking Reference: ${b.reference}` + (b.reservation_no ? ` · Reservation No. ${b.reservation_no}` : '');
+  document.getElementById('conf-card').innerHTML = [
+    ['Room', b.rooms > 1 ? `${room} × ${b.rooms}` : room],
+    ['Breakfast', breakfastText(selected?.rate)],
+    ['Arrival', fmtDate(b.check_in)],
+    ['Departure', fmtDate(b.check_out)],
+    ['Nights', b.nights],
+    ['Guests', guestsText(b.adults, b.children) + (b.rooms > 1 ? ' per room' : '')],
+    ['Preferred payment', payMethod === 'momo' ? 'Mobile Money' : payMethod === 'card' ? 'Card' : '—'],
+    ['Total', money(b.total, b.currency)],
+  ].map(([l, v]) => `<div class="bk-confirm-row"><span class="bk-confirm-row-lbl">${l}</span><span class="bk-confirm-row-val">${esc(v)}</span></div>`).join('');
+
+  document.getElementById('bk-sum-nav').style.display = 'none';
+  document.getElementById('bk-mobile-cta').style.display = 'none';
+  const confirmBox = document.getElementById('bk-confirm');
+  confirmBox.classList.add('show');
+  // Scroll to the message itself (on phones the summary card sits above it).
+  const offset = (document.querySelector('.navbar')?.offsetHeight || 0) + document.querySelector('.bk-progress').offsetHeight + 10;
+  window.scrollTo({ top: Math.max(0, confirmBox.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+  if (b.status === 'needs_reconciliation' || b.status === 'processing') pollStatus(b.reference, 0);
+}
+
+// While the outcome is unclear, ask our API every 20 seconds (for up to 10 minutes).
+function pollStatus(ref, count) {
+  if (count >= 30) return;
+  setTimeout(async () => {
+    let r = null;
+    try { r = await api('GET', '/bookings/status?ref=' + encodeURIComponent(ref)); } catch (e) { /* try again */ }
+    const status = r?.ok ? r.data.status : '';
+    if (status && status !== 'needs_reconciliation' && status !== 'processing') showConfirmation(r.data);
+    else pollStatus(ref, count + 1);
+  }, 20000);
+}
+
+/* ── Init ──────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  // Dates: from the link if given, otherwise today -> tomorrow (guest can change them)
+  const today = new Date();
+  const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+  const checkin = document.getElementById('checkin');
+  const checkout = document.getElementById('checkout');
+  checkin.min = isoDate(today);
+  checkout.min = isoDate(tomorrow);
+  checkin.value = params.get('checkin') || isoDate(today);
+  checkout.value = params.get('checkout') || isoDate(tomorrow);
+  checkin.addEventListener('change', keepCheckoutAfterCheckin);
+  const roomsWanted = Math.min(4, Math.max(1, parseInt(params.get('rooms'), 10) || 1));
+  document.getElementById('rooms').value = String(roomsWanted);
+  ['adults', 'children'].forEach(id => {
+    const total = parseInt(params.get(id), 10);
+    if (isNaN(total)) return;
+    const v = String(Math.ceil(total / roomsWanted));   // links give totals; the form asks per room
+    if (document.querySelector(`#${id} option[value="${CSS.escape(v)}"]`)) document.getElementById(id).value = v;
+  });
+  guestsChanged();
+  // Hide an old error message as soon as the guest edits the form again
+  [3, 4].forEach(step => document.getElementById('panel-' + step).addEventListener('input', () => {
+    document.getElementById('err-' + step).style.display = 'none';
+    document.getElementById('sum-err').style.display = 'none';
+  }));
+  calcNights();
+  renderChildAges();
+  // With dates in the link (e.g. from the home page), go straight to the live room list
+  if (params.get('checkin') && params.get('checkout') && nights > 0) nextStep(1);
+  updateSummary();
+});
+</script>
+</body>
+
+</html>

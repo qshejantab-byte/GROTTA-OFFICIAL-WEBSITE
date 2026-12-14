@@ -1,0 +1,2 @@
+# The gateway's source, knowledge base, config and runtime data must never be served. Only public/ is reachable.
+Require all denied

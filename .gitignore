@@ -2,3 +2,8 @@
 .vscode/*
 .claude
 .vscode
+/release-staging/
+
+# Concierge secrets and runtime data (config.sample.php stays tracked)
+/concierge/config/config.php
+/concierge/var/

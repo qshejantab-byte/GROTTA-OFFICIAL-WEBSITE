@@ -64,6 +64,15 @@ const NAV_HTML = `
 .nav-links a:hover::after { width: 100%; }
 .nav-links a.active { color: #c9a552; }
 .nav-links a.active::after { width: 100%; }
+/* Book button (desktop header) */
+.nav-links a.nav-book {
+  color: #c9a552; border: 1px solid rgba(201,165,82,.45); padding: .55em 1.3em;
+  transition: color .3s ease, background .3s ease, border-color .3s ease;
+}
+.nav-links a.nav-book::after { display: none; }
+.nav-links a.nav-book:hover, .nav-links a.nav-book.active { color: #0a0a08; background: #c9a552; border-color: #c9a552; }
+/* No room for it next to the full menu on smaller laptops: footer and mobile menu links remain */
+@media(max-width:1359px){ .nav-links a.nav-book { display: none; } }
 
 /* Hamburger */
 .hamburger {
@@ -370,7 +379,9 @@ document.addEventListener('DOMContentLoaded', () => {
     <a href="packages.html">Packages</a>
     <a href="weddings.html">Weddings</a>
     <a href="membership.html">Membership</a>
+    <a href="blog.html">Journal</a>
     <a href="faq.html">FAQ</a>
+    <a href="booking.html" class="nav-book">Book</a>
   </div>
   <button class="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -417,6 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="packages.html">Packages</a>
       <a href="weddings.html">Weddings</a>
       <a href="membership.html">Membership</a>
+      <a href="blog.html">Journal</a>
       <a href="faq.html">FAQ</a>
     </nav>
   </div>
@@ -424,7 +436,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <!-- Footer detail -->
   <div class="mobile-nav-footer">
     <span class="mn-location">Musanze · Rwanda · Volcanic Highlands</span>
-    <a href="https://live.ipms247.com/booking/book-rooms-grottamusanze" target="_blank" class="mn-book-link">Reserve →</a>
+    <a href="booking.html" class="mn-book-link">Reserve →</a>
   </div>
 </div>`;
 
@@ -442,6 +454,7 @@ const FOOTER_HTML = `
         <a href="experiences.html">Experiences</a>
         <a href="caves.html">Caves</a>
         <a href="dining.html">Spaces</a>
+        <a href="blog.html">Journal</a>
       </div>
       <div class="footer-col">
         <h5>Activities</h5>

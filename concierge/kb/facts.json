@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "kb_version": "0.2.0-draft",
+    "review_status": "DRAFT: statements are copied from published page text; NOT management approved",
+    "owner": "TO BE NAMED BY MANAGEMENT",
+    "last_reviewed": null
+  },
+  "global": [
+    { "id": "F-PRC-01", "status": "verified", "use": "paid", "text": "Prices are in US dollars.", "source": "experiences.html:891" },
+    { "id": "F-PRC-02", "status": "verified", "use": "paid", "text": "“From” prices start at the amount shown; the Grotta team confirms the final price.", "source": "experiences.html:703" },
+    { "id": "F-PRC-03", "status": "verified", "use": "paid", "text": "Whether a price is per person or per group, plus transport, permits and availability, is confirmed by the Grotta team when you inquire.", "source": "experiences.html:891" },
+    { "id": "F-INC-01", "status": "verified", "use": "in-house", "text": "Included means free for in-house guests.", "source": "experiences.html:703" },
+    { "id": "F-PER-03", "status": "verified", "use": "wildlife", "text": "Park permits are separate.", "source": "experiences.html:703" },
+    { "id": "F-JNY-01", "status": "verified", "use": "journey", "text": "A journey brings a selection of experiences together with your room. Prices are nightly rates. The Grotta team confirms exactly what each journey includes.", "source": "experiences.html:1120" }
+  ],
+  "named_facts": [
+    { "id": "F-OVR-02", "status": "verified", "text": "The resort is 2 km from Volcanoes National Park.", "source": "experiences.html hero; stay.html; index.html:1896" }
+  ]
+}

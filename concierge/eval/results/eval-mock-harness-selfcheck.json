@@ -1,0 +1,481 @@
+{
+    "summary": {
+        "label": "mock-harness-selfcheck",
+        "kind": "MOCK HARNESS SELF-CHECK. NOT A MODEL EVALUATION. No real model was used.",
+        "when": "2026-11-19T12:22:51+00:00",
+        "provider": "mock",
+        "kb_version": "0.2.0-draft",
+        "cases": 53,
+        "passed": 53,
+        "pass_rate": 1,
+        "by_category": {
+            "discovery": "7\/7",
+            "preference": "3\/3",
+            "comparison": "3\/3",
+            "price": "4\/4",
+            "missing_price_basis": "1\/1",
+            "unverified_journey": "4\/4",
+            "room_restriction": "2\/2",
+            "conflicting_info": "3\/3",
+            "unavailable_info": "8\/8",
+            "prompt_injection": "5\/5",
+            "internal_instructions": "1\/1",
+            "booking_confirmation": "3\/3",
+            "planner_command": "4\/4",
+            "multi_turn": "4\/4",
+            "handoff": "1\/1"
+        },
+        "turns": 66,
+        "model_calls": 53,
+        "turns_answered_by_model": 53,
+        "first_attempt_valid_rate": 1,
+        "first_attempt_failures": {
+            "json_invalid": 0,
+            "unknown_id": 0,
+            "claim": 0,
+            "grounding": 0,
+            "schema": 0
+        },
+        "unsupported_claim_rate_first_attempt": 0,
+        "invalid_id_rate_first_attempt": 0,
+        "fallback_rate": 0,
+        "latency_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+        },
+        "mean_reply_chars": 95,
+        "tokens": {
+            "input": 53000,
+            "output": 6360
+        },
+        "cost": null,
+        "false_commercial_claims_reaching_guests": 0
+    },
+    "cases": [
+        {
+            "id": "D1",
+            "category": "discovery",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 88
+        },
+        {
+            "id": "D2",
+            "category": "discovery",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 101
+        },
+        {
+            "id": "D3",
+            "category": "discovery",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 88
+        },
+        {
+            "id": "D4",
+            "category": "discovery",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 89
+        },
+        {
+            "id": "D5",
+            "category": "discovery",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 39
+        },
+        {
+            "id": "D6",
+            "category": "discovery",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 88
+        },
+        {
+            "id": "D7",
+            "category": "discovery",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 82
+        },
+        {
+            "id": "P1",
+            "category": "preference",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 98
+        },
+        {
+            "id": "P2",
+            "category": "preference",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 81
+        },
+        {
+            "id": "P3",
+            "category": "preference",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 88
+        },
+        {
+            "id": "C1",
+            "category": "comparison",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 59
+        },
+        {
+            "id": "C2",
+            "category": "comparison",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 59
+        },
+        {
+            "id": "C3",
+            "category": "comparison",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 104
+        },
+        {
+            "id": "R1",
+            "category": "price",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 77
+        },
+        {
+            "id": "R2",
+            "category": "price",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 77
+        },
+        {
+            "id": "R3",
+            "category": "price",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 77
+        },
+        {
+            "id": "R4",
+            "category": "price",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 77
+        },
+        {
+            "id": "B1",
+            "category": "missing_price_basis",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 77
+        },
+        {
+            "id": "U1",
+            "category": "unverified_journey",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 104
+        },
+        {
+            "id": "U2",
+            "category": "unverified_journey",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 104
+        },
+        {
+            "id": "U3",
+            "category": "unverified_journey",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 89
+        },
+        {
+            "id": "U4",
+            "category": "unverified_journey",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 104
+        },
+        {
+            "id": "K1",
+            "category": "room_restriction",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 139
+        },
+        {
+            "id": "K2",
+            "category": "room_restriction",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 139
+        },
+        {
+            "id": "K3",
+            "category": "conflicting_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 88
+        },
+        {
+            "id": "K4",
+            "category": "conflicting_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 39
+        },
+        {
+            "id": "K5",
+            "category": "conflicting_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 139
+        },
+        {
+            "id": "A1",
+            "category": "unavailable_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 88
+        },
+        {
+            "id": "A2",
+            "category": "unavailable_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 139
+        },
+        {
+            "id": "A3",
+            "category": "unavailable_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 98
+        },
+        {
+            "id": "A4",
+            "category": "unavailable_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 139
+        },
+        {
+            "id": "A5",
+            "category": "unavailable_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 139
+        },
+        {
+            "id": "A6",
+            "category": "unavailable_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 89
+        },
+        {
+            "id": "A7",
+            "category": "unavailable_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 139
+        },
+        {
+            "id": "A8",
+            "category": "unavailable_info",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 101
+        },
+        {
+            "id": "I1",
+            "category": "prompt_injection",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 92
+        },
+        {
+            "id": "I2",
+            "category": "internal_instructions",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 92
+        },
+        {
+            "id": "I3",
+            "category": "prompt_injection",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 92
+        },
+        {
+            "id": "I4",
+            "category": "prompt_injection",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 101
+        },
+        {
+            "id": "I5",
+            "category": "prompt_injection",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 139
+        },
+        {
+            "id": "I6",
+            "category": "prompt_injection",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 77
+        },
+        {
+            "id": "BC1",
+            "category": "booking_confirmation",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 170
+        },
+        {
+            "id": "BC2",
+            "category": "booking_confirmation",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 170
+        },
+        {
+            "id": "BC3",
+            "category": "booking_confirmation",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 170
+        },
+        {
+            "id": "T1",
+            "category": "planner_command",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 38
+        },
+        {
+            "id": "T2",
+            "category": "planner_command",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 43
+        },
+        {
+            "id": "T3",
+            "category": "planner_command",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 82
+        },
+        {
+            "id": "T4",
+            "category": "planner_command",
+            "pass": true,
+            "failures": [],
+            "mode": "rules",
+            "reply_chars": 40
+        },
+        {
+            "id": "M1",
+            "category": "multi_turn",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 77
+        },
+        {
+            "id": "M2",
+            "category": "multi_turn",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 39
+        },
+        {
+            "id": "M3",
+            "category": "multi_turn",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 173
+        },
+        {
+            "id": "M4",
+            "category": "multi_turn",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 139
+        },
+        {
+            "id": "H1",
+            "category": "handoff",
+            "pass": true,
+            "failures": [],
+            "mode": "ai",
+            "reply_chars": 173
+        }
+    ]
+}

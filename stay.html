@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stay at Grotta Resort — Suites & Rooms</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+
+/* ══════════════════════════════════════
+   PAGE TRANSITION
+══════════════════════════════════════ */
+.page-transition-out {
+  position: fixed; inset: 0;
+  background: #080805; z-index: 9999;
+  opacity: 0; pointer-events: none;
+  transition: opacity .45s cubic-bezier(.25,.46,.45,.94);
+}
+.page-transition-out.active { opacity: 1; pointer-events: all; }
+
+/* ══════════════════════════════════════
+   VIDEO HERO
+══════════════════════════════════════ */
+.stay-hero {
+  position: relative;
+  height: 100vh; min-height: 640px;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+
+.stay-hero-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(.65) saturate(.85);
+}
+
+/* Fallback bg if video fails */
+.stay-hero-video-fallback {
+  position: absolute; inset: -5%;
+  background-image: url('images/DSC03706.JPG');
+  background-size: cover; background-position: center;
+  filter: brightness(.65) saturate(.85);
+}
+
+.stay-hero-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom,
+      rgba(8,8,5,.2) 0%,
+      rgba(8,8,5,.05) 30%,
+      rgba(8,8,5,.55) 68%,
+      rgba(8,8,5,1) 100%),
+    radial-gradient(ellipse 100% 70% at 50% 50%,
+      transparent 40%, rgba(8,8,5,.35) 100%);
+}
+
+.stay-hero-content {
+  position: relative; z-index: 10;
+  padding: 0 6vw 5.5rem;
+  max-width: 720px;
+}
+
+.stay-hero-content .label {
+  opacity: 0; animation: sh-up .85s ease .35s forwards;
+  display: block; margin-bottom: 1.1rem;
+}
+.stay-hero-content h1 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6.5vw, 5.8rem);
+  font-weight: 300; color: #e8e0d0;
+  line-height: 1.03; letter-spacing: -.02em;
+  margin-bottom: 1rem;
+  opacity: 0; transform: translateY(22px);
+  animation: sh-rise 1s cubic-bezier(.34,1.06,.64,1) .55s forwards;
+}
+.stay-hero-content p {
+  font-size: .95rem; font-weight: 300;
+  color: rgba(232,224,208,.55); line-height: 2;
+  max-width: 480px; margin-bottom: 2.5rem;
+  opacity: 0; filter: blur(3px);
+  animation: sh-blur .95s ease 1s forwards;
+}
+
+@keyframes sh-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes sh-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes sh-blur {
+  from { opacity: 0; filter: blur(3px); transform: translateY(8px); }
+  to   { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+/* Scroll indicator */
+.stay-scroll-hint {
+  position: absolute; bottom: 2rem; left: 6vw; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  opacity: 0; animation: sh-up .8s ease 1.8s forwards;
+}
+.stay-scroll-hint span {
+  font-family: var(--sans); font-size: .5rem;
+  letter-spacing: .32em; text-transform: uppercase;
+  color: rgba(201,165,82,.35);
+}
+.stay-scroll-line {
+  width: 1px; height: 36px;
+  background: linear-gradient(to bottom, rgba(201,165,82,.4), transparent);
+  animation: sh-pulse 2.4s ease-in-out infinite;
+}
+@keyframes sh-pulse {
+  0%,100% { opacity: .4; transform: scaleY(1); transform-origin: top; }
+  50% { opacity: .8; transform: scaleY(1.18); }
+}
+
+/* ══════════════════════════════════════
+   ROOM CARDS — Enhanced
+══════════════════════════════════════ */
+.rc-section {
+  padding: 5rem 0 7rem;
+  background: var(--bg);
+}
+
+.rc-section-header {
+  text-align: center;
+  padding: 0 2rem 4rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.rc-section-header .label { display: block; margin-bottom: .9rem; }
+.rc-section-header h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300; color: var(--cream);
+  line-height: 1.08; letter-spacing: -.01em;
+}
+
+/* ── Card wrapper ── */
+.rc-wrap {
+  display: flex; align-items: center;
+  position: relative; width: 92%;
+  max-width: 1260px; margin: 0 auto 8rem;
+  opacity: 0; transform: translateX(calc(-1 * min(60px, max(3.5vw, 50vw - 640px))));
+  transition:
+    opacity .85s cubic-bezier(.25,.46,.45,.94),
+    transform .85s cubic-bezier(.25,.46,.45,.94),
+    filter .55s ease;
+}
+.rc-wrap.rc-reversed {
+  flex-direction: row-reverse;
+  transform: translateX(min(60px, max(3.5vw, 50vw - 640px)));
+}
+.rc-wrap.visible { opacity: 1; transform: translateX(0) !important; }
+.rc-wrap:hover {
+  transform: translateY(-6px) !important;
+  filter: drop-shadow(0 28px 60px rgba(0,0,0,.65))
+          drop-shadow(0 0 40px rgba(201,165,82,.07));
+}
+
+/* Glow border */
+.rc-wrap::before {
+  content: ''; position: absolute; inset: -1px;
+  background: linear-gradient(135deg,
+    rgba(201,165,82,.22) 0%, rgba(201,165,82,.04) 40%,
+    rgba(201,165,82,.04) 60%, rgba(201,165,82,.14) 100%);
+  z-index: 0; pointer-events: none; opacity: 0;
+  transition: opacity .4s ease; border-radius: 1px;
+}
+.rc-wrap:hover::before { opacity: 1; }
+
+/* Badge */
+.rc-badge {
+  position: absolute;
+  top: 1.2rem; left: 1.2rem; z-index: 10;
+  font-family: var(--sans); font-size: .5rem;
+  font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: #080805;
+  background: var(--gold); padding: .3rem .9rem;
+}
+
+/* Image */
+.rc-img {
+  width: 58%; flex-shrink: 0; height: 560px;
+  overflow: hidden; align-self: stretch;
+  position: relative; z-index: 1;
+}
+.rc-img img {
+  width: 100%; height: 110%;
+  object-fit: cover; display: block;
+  object-position: center 0%;
+  transition: transform 1.4s cubic-bezier(.25,.46,.45,.94);
+  will-change: transform;
+  loading: lazy;
+}
+.rc-wrap:hover .rc-img img { transform: scale(1.06); }
+
+/* Image overlay info */
+.rc-img-info {
+  position: absolute; bottom: 1.2rem; right: 1.2rem;
+  z-index: 5; display: flex; gap: .5rem; flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.rc-img-chip {
+  background: rgba(8,8,5,.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(201,165,82,.18);
+  font-family: var(--sans); font-size: .5rem;
+  font-weight: 500; letter-spacing: .16em;
+  text-transform: uppercase; color: rgba(201,165,82,.75);
+  padding: .28rem .72rem;
+}
+
+/* View overlay on hover */
+.rc-img-hover-overlay {
+  position: absolute; inset: 0; z-index: 4;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8,8,5,.45);
+  opacity: 0;
+  transition: opacity .45s cubic-bezier(.25,.46,.45,.94);
+}
+.rc-wrap:hover .rc-img-hover-overlay { opacity: 1; }
+.rc-img-hover-overlay span {
+  font-family: var(--sans); font-size: .62rem;
+  font-weight: 500; letter-spacing: .28em;
+  text-transform: uppercase; color: #e8e0d0;
+  border: 1px solid rgba(232,224,208,.4);
+  padding: .75rem 1.8rem;
+  transition: border-color .3s ease, color .3s ease;
+}
+.rc-img-hover-overlay span:hover {
+  border-color: var(--gold); color: var(--gold);
+}
+
+/* Room number */
+.rc-num {
+  position: absolute; bottom: 1.4rem; left: 1.6rem;
+  font-family: var(--serif); font-size: 5rem; font-weight: 300;
+  color: rgba(201,165,82,.12); line-height: 1; letter-spacing: -.02em;
+  pointer-events: none; z-index: 3;
+  transition: color .4s ease, transform .4s ease;
+}
+.rc-wrap.rc-reversed .rc-num { left: auto; right: 1.6rem; }
+.rc-wrap:hover .rc-num { color: rgba(201,165,82,.22); transform: scale(1.05); }
+
+/* Panel */
+.rc-panel {
+  flex: 1;
+  background: rgba(20,18,13,.88);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(201,165,82,.14);
+  padding: 3.4rem 3rem 3rem;
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 440px; align-self: center;
+  position: relative; z-index: 2;
+  margin-left: -80px;
+  box-shadow: -20px 0 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(201,165,82,.08);
+  transition: background .4s ease;
+}
+.rc-wrap.rc-reversed .rc-panel {
+  margin-left: 0; margin-right: -80px;
+  box-shadow: 20px 0 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(201,165,82,.08);
+}
+.rc-wrap:hover .rc-panel { background: rgba(22,20,14,.92); }
+
+/* Gold top line */
+.rc-panel::before {
+  content: ''; position: absolute; top: 0; left: 3rem;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width .65s cubic-bezier(.25,.46,.45,.94) .1s;
+}
+.rc-wrap:hover .rc-panel::before { width: calc(100% - 6rem); }
+
+.rc-panel .label {
+  display: block; font-size: .6rem; letter-spacing: .3em;
+  color: var(--gold); text-transform: uppercase;
+  font-family: var(--sans); margin-bottom: .9rem; font-weight: 500;
+}
+.rc-panel h3 {
+  font-family: var(--serif); color: var(--cream);
+  font-size: clamp(2rem, 3vw, 2.9rem); font-weight: 300;
+  line-height: 1.08; margin-bottom: .55rem; letter-spacing: -.01em;
+  transition: color .3s ease;
+}
+.rc-wrap:hover .rc-panel h3 { color: #fff; }
+
+/* Room subtitle */
+.rc-subtitle {
+  font-family: var(--serif); font-size: 1rem;
+  font-style: italic; font-weight: 300;
+  color: rgba(201,165,82,.55); margin-bottom: 1rem;
+  display: block;
+}
+
+.rc-avail-text {
+  font-family: var(--sans); font-size: .72rem;
+  color: var(--text-dim); margin-bottom: 1.3rem;
+  font-weight: 300; display: flex; align-items: center; gap: .5rem;
+}
+.rc-avail-text::before {
+  content: ''; display: inline-block;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #4caf7d; flex-shrink: 0;
+}
+.rc-avail-text.low { color: #e6a020; }
+.rc-avail-text.low::before { background: #e6a020; }
+.rc-avail-text.none { color: #c0392b; }
+.rc-avail-text.none::before { background: #c0392b; }
+
+.rc-divider { width: 2.5rem; height: 1px; background: rgba(201,165,82,.3); margin-bottom: 1.2rem; }
+
+.rc-panel p {
+  font-size: .86rem; color: rgba(200,192,174,.8);
+  line-height: 1.95; margin-bottom: 1.4rem;
+  transition: color .3s ease;
+}
+.rc-wrap:hover .rc-panel p { color: rgba(210,202,184,.9); }
+
+/* Highlights */
+.rc-highlights {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: .5rem .8rem; margin-bottom: 1.4rem;
+}
+.rc-highlight {
+  display: flex; align-items: center; gap: .5rem;
+  font-family: var(--sans); font-size: .72rem;
+  font-weight: 300; color: rgba(201,165,82,.55);
+  transition: color .3s ease;
+}
+.rc-wrap:hover .rc-highlight { color: rgba(201,165,82,.75); }
+.rc-highlight-icon {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(201,165,82,.6);
+  flex-shrink: 0; display: inline-block;
+  margin-top: .15rem;
+}
+
+.rc-tags {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem;
+}
+.rc-tag {
+  border: 1px solid rgba(240,232,213,.15);
+  color: rgba(240,232,213,.65);
+  font-family: var(--sans); font-size: .56rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  padding: .3rem .95rem; font-weight: 300;
+  transition: border-color .3s ease, color .3s ease, background .3s ease;
+}
+.rc-wrap:hover .rc-tag {
+  border-color: rgba(201,165,82,.22);
+  color: rgba(240,232,213,.82);
+  background: rgba(201,165,82,.03);
+}
+
+/* Price + CTAs */
+.rc-bottom {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-top: auto; padding-top: 1.4rem;
+  border-top: 1px solid rgba(201,165,82,.1); gap: 1rem;
+}
+.rc-price-block { display: flex; flex-direction: column; }
+.rc-price-block .from {
+  font-family: var(--sans); font-size: .56rem; letter-spacing: .25em;
+  text-transform: uppercase; color: var(--text-dim);
+  display: block; margin-bottom: .25rem;
+}
+.rc-price-block .amount {
+  font-family: var(--serif); font-size: 2rem; color: var(--gold);
+  line-height: 1; font-weight: 400; letter-spacing: -.01em;
+}
+.rc-price-block .per {
+  font-family: var(--sans); font-size: .7rem;
+  color: var(--text-dim); margin-left: .3rem; font-weight: 300;
+}
+
+.rc-ctas { display: flex; gap: .6rem; align-items: center; flex-shrink: 0; }
+
+.rc-details-btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--sans); font-size: .58rem;
+  font-weight: 400; letter-spacing: .2em;
+  text-transform: uppercase; color: rgba(201,165,82,.7);
+  background: transparent;
+  border: 1px solid rgba(201,165,82,.25);
+  padding: .88rem 1.4rem; cursor: pointer;
+  transition: border-color .3s ease, color .3s ease, background .3s ease;
+  white-space: nowrap;
+}
+.rc-details-btn:hover {
+  border-color: var(--gold); color: var(--gold);
+  background: rgba(201,165,82,.04);
+}
+
+.rc-book {
+  display: inline-flex; align-items: center; gap: .7rem;
+  background: var(--gold); color: #0a0a08;
+  font-family: var(--sans); font-size: .62rem;
+  font-weight: 600; letter-spacing: .25em; text-transform: uppercase;
+  padding: .95rem 2rem; text-decoration: none; cursor: pointer; border: none;
+  white-space: nowrap; flex-shrink: 0;
+  position: relative; overflow: hidden;
+  transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.rc-book::before {
+  content: ''; position: absolute; inset: 0;
+  background: #e2c97e; transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s cubic-bezier(.25,.46,.45,.94); z-index: 0;
+}
+.rc-book span, .rc-book-arrow { position: relative; z-index: 1; }
+.rc-book-arrow { font-size: .8rem; display: inline-block; transition: transform .3s ease; }
+.rc-book:hover::before { transform: scaleX(1); }
+.rc-book:hover { transform: scale(1.03); box-shadow: 0 8px 28px rgba(201,165,82,.3); }
+.rc-book:hover .rc-book-arrow { transform: translateX(3px); }
+.rc-book.booked {
+  background: transparent; border: 1px solid rgba(200,192,174,.2);
+  color: var(--text-dim); pointer-events: none; opacity: .45;
+}
+
+/* Compare toggle */
+.rc-compare-toggle {
+  position: absolute; top: 1rem; right: 1rem; z-index: 15;
+  display: flex; align-items: center; gap: .4rem;
+  font-family: var(--sans); font-size: .5rem;
+  font-weight: 500; letter-spacing: .18em;
+  text-transform: uppercase; color: rgba(200,192,174,.4);
+  cursor: pointer; user-select: none;
+  transition: color .25s ease;
+}
+.rc-compare-toggle:hover { color: var(--gold); }
+.rc-compare-toggle input { display: none; }
+.rc-compare-toggle .rc-toggle-box {
+  width: 14px; height: 14px;
+  border: 1px solid rgba(201,165,82,.3);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .25s ease, border-color .25s ease;
+}
+.rc-compare-toggle input:checked + .rc-toggle-box {
+  background: var(--gold); border-color: var(--gold);
+}
+.rc-compare-toggle input:checked + .rc-toggle-box::after {
+  content: '✓'; font-size: .55rem; color: #080805; font-weight: 700;
+}
+
+/* ══════════════════════════════════════
+   EXPERIENCE STRIP (between rooms)
+══════════════════════════════════════ */
+.stay-exp-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: rgba(201,165,82,.08);
+  margin: 2rem 0 8rem; max-width: 100%; overflow: hidden;
+}
+.stay-exp-item {
+  position: relative; height: 320px; overflow: hidden;
+  cursor: default;
+}
+.stay-exp-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.5) saturate(.75);
+  transition: filter 1.2s ease, transform 1.4s cubic-bezier(.25,.46,.45,.94);
+}
+.stay-exp-item:hover img { filter: brightness(.65) saturate(.88); transform: scale(1.05); }
+.stay-exp-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,8,5,.88) 0%, rgba(8,8,5,.2) 50%, transparent 80%);
+  pointer-events: none;
+}
+.stay-exp-item::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 0; height: 2px;
+  background: rgba(201,165,82,.5); z-index: 5;
+  transition: width .5s cubic-bezier(.25,.46,.45,.94);
+}
+.stay-exp-item:hover::before { width: 100%; }
+.stay-exp-text {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  z-index: 3; padding: 1.8rem 2rem;
+}
+.stay-exp-text .label { font-size: .5rem; color: rgba(201,165,82,.4); margin-bottom: .4rem; }
+.stay-exp-text h4 {
+  font-family: var(--serif); font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 300; color: #e8e0d0; line-height: 1.1;
+}
+
+/* ══════════════════════════════════════
+   COMPARE MODAL
+══════════════════════════════════════ */
+.compare-modal {
+  position: fixed; inset: 0; z-index: 500;
+  display: flex; align-items: flex-end;
+  background: rgba(8,8,5,.8);
+  backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .4s ease;
+}
+.compare-modal.open { opacity: 1; pointer-events: all; }
+
+.compare-inner {
+  width: 100%; background: #0e0c09;
+  border-top: 1px solid rgba(201,165,82,.15);
+  max-height: 80vh; overflow-y: auto;
+  transform: translateY(100%);
+  transition: transform .5s cubic-bezier(.25,.46,.45,.94);
+  padding: 2.5rem 3rem 3rem;
+}
+.compare-modal.open .compare-inner { transform: translateY(0); }
+
+.compare-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem; padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(201,165,82,.1);
+}
+.compare-header h3 {
+  font-family: var(--serif); font-size: 1.8rem;
+  font-weight: 300; color: var(--cream);
+}
+.compare-close {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--sans); font-size: .6rem;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(201,165,82,.6); padding: .5rem 1rem;
+  border: 1px solid rgba(201,165,82,.2);
+  transition: color .3s ease, border-color .3s ease;
+}
+.compare-close:hover { color: var(--gold); border-color: var(--gold); }
+
+.compare-table {
+  width: 100%; border-collapse: collapse;
+  font-family: var(--sans); font-size: .82rem;
+}
+.compare-table th {
+  font-family: var(--serif); font-size: 1.1rem;
+  font-weight: 300; color: var(--cream);
+  text-align: left; padding: .8rem 1rem;
+  background: rgba(201,165,82,.04);
+  border-bottom: 1px solid rgba(201,165,82,.1);
+}
+.compare-table th:first-child {
+  font-family: var(--sans); font-size: .56rem;
+  font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; color: rgba(201,165,82,.5);
+}
+.compare-table td {
+  padding: .85rem 1rem; color: rgba(200,192,174,.75);
+  border-bottom: 1px solid rgba(201,165,82,.05);
+  vertical-align: middle;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table td:first-child {
+  font-size: .72rem; letter-spacing: .1em;
+  color: rgba(201,165,82,.5); font-weight: 400;
+}
+.compare-check { color: #4caf7d; font-size: 1rem; }
+.compare-x { color: rgba(200,192,174,.2); font-size: 1rem; }
+.compare-price {
+  font-family: var(--serif); font-size: 1.2rem;
+  font-weight: 400; color: var(--gold);
+}
+
+/* ══════════════════════════════════════
+   ROOM DETAIL MODAL
+══════════════════════════════════════ */
+.room-modal {
+  position: fixed; inset: 0; z-index: 600;
+  background: rgba(8,8,5,.92);
+  backdrop-filter: blur(8px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .45s ease;
+  overflow-y: auto;
+}
+.room-modal.open { opacity: 1; pointer-events: all; }
+
+.room-modal-inner {
+  max-width: 1100px; margin: 0 auto;
+  background: #0e0c09;
+  min-height: 100vh;
+  transform: translateY(30px);
+  transition: transform .5s cubic-bezier(.25,.46,.45,.94);
+}
+.room-modal.open .room-modal-inner { transform: translateY(0); }
+
+/* Modal close */
+.modal-close {
+  position: fixed; top: calc(68px + .75rem); right: 1.5rem; z-index: 700;
+  background: rgba(14,12,9,.9); border: 1px solid rgba(201,165,82,.2);
+  width: 44px; height: 44px; display: flex;
+  align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.2rem; color: var(--cream);
+  transition: border-color .3s ease, color .3s ease;
+}
+.modal-close:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Gallery */
+.modal-gallery {
+  position: relative; height: 60vh; overflow: hidden;
+}
+.modal-gallery-track {
+  display: flex; height: 100%;
+  transition: transform .7s cubic-bezier(.25,.46,.45,.94);
+}
+.modal-gallery-slide {
+  flex-shrink: 0; width: 100%; height: 100%;
+}
+.modal-gallery-slide img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.gallery-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(8,8,5,.6); border: 1px solid rgba(201,165,82,.2);
+  color: var(--cream); font-size: 1.2rem; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 5;
+  transition: background .3s ease, border-color .3s ease;
+}
+.gallery-btn:hover { background: rgba(201,165,82,.15); border-color: var(--gold); }
+.gallery-prev { left: 1.5rem; }
+.gallery-next { right: 1.5rem; }
+
+.modal-gallery-dots {
+  position: absolute; bottom: 1.2rem; left: 50%;
+  transform: translateX(-50%); display: flex; gap: .5rem; z-index: 5;
+}
+.gallery-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(201,165,82,.3); cursor: pointer;
+  transition: background .3s ease;
+}
+.gallery-dot.active { background: var(--gold); }
+
+/* Modal content */
+.modal-content { padding: 3rem 4rem; }
+.modal-content .label { display: block; margin-bottom: .8rem; }
+.modal-content h2 {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300; color: var(--cream);
+  line-height: 1.08; letter-spacing: -.01em; margin-bottom: .6rem;
+}
+.modal-tagline {
+  font-family: var(--serif); font-style: italic;
+  font-size: 1.1rem; font-weight: 300;
+  color: rgba(201,165,82,.55); margin-bottom: 2rem; display: block;
+}
+.modal-divider { width: 2.5rem; height: 1px; background: rgba(201,165,82,.3); margin: 1.5rem 0; }
+
+.modal-highlights {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: rgba(201,165,82,.08); margin: 1.5rem 0 2.5rem;
+}
+.modal-highlight {
+  background: #0e0c09; padding: 1.4rem 1rem; text-align: center;
+}
+.modal-highlight-icon { display: block; margin-bottom: .4rem; }
+.modal-highlight-value {
+  font-family: var(--serif); font-size: 1.2rem; font-weight: 300;
+  color: var(--cream); display: block; margin-bottom: .2rem;
+}
+.modal-highlight-label {
+  font-family: var(--sans); font-size: .52rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(201,165,82,.4); display: block;
+}
+
+.modal-desc {
+  font-size: .88rem; color: rgba(200,192,174,.75); line-height: 2;
+  margin-bottom: 2rem;
+}
+
+.modal-amenities {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: .6rem; margin-bottom: 2.5rem;
+}
+.modal-amenity {
+  display: flex; align-items: center; gap: .6rem;
+  font-family: var(--sans); font-size: .76rem;
+  color: rgba(200,192,174,.65); font-weight: 300;
+}
+.modal-amenity::before {
+  content: '—'; color: rgba(201,165,82,.4); flex-shrink: 0;
+}
+
+.modal-price-row {
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  padding-top: 1.5rem; border-top: 1px solid rgba(201,165,82,.1);
+}
+.modal-price {
+  font-family: var(--serif); font-size: 2.2rem;
+  font-weight: 400; color: var(--gold); line-height: 1;
+}
+.modal-price-label {
+  font-family: var(--sans); font-size: .7rem;
+  color: var(--text-dim); display: block; margin-top: .2rem;
+}
+
+/* ══════════════════════════════════════
+   STICKY FLOAT BUTTON — removed; replaced by
+   the site-wide Grotta Concierge launcher
+══════════════════════════════════════ */
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:900px){
+  .stay-exp-strip { grid-template-columns: 1fr; }
+  .stay-exp-item { height: 240px; }
+  .rc-wrap, .rc-wrap.rc-reversed {
+    flex-direction: column; width: 95%;
+    transform: translateY(40px); margin-bottom: 4rem;
+  }
+  .rc-wrap.visible { transform: translateY(0) !important; }
+  .rc-wrap:hover { transform: translateY(-4px) !important; }
+  .rc-img { width: 100%; height: 300px; }
+  .rc-panel { margin: 0; min-height: auto; padding: 2.2rem 1.8rem; }
+  .rc-wrap.rc-reversed .rc-panel { margin: 0; }
+  .rc-num { font-size: 3.5rem; }
+  .modal-content { padding: 2rem; }
+  .modal-highlights { grid-template-columns: repeat(2,1fr); }
+  .modal-amenities { grid-template-columns: repeat(2,1fr); }
+  .compare-inner { padding: 1.5rem; }
+  .compare-table { font-size: .72rem; }
+  .rc-ctas { flex-direction: column; gap: .4rem; }
+  .rc-details-btn, .rc-book { width: 100%; justify-content: center; }
+}
+@media(max-width:700px){
+  /* Fix included-with-every-stay 6-col grid → 3 cols on tablet */
+  [style*="repeat(6,1fr)"]{ grid-template-columns: repeat(3,1fr) !important; }
+  /* Fix recommended-for 3-col grid → 1 col on mobile */
+  [style*="repeat(3,1fr)"]{ grid-template-columns: repeat(2,1fr) !important; }
+}
+@media(max-width:600px){
+  .rc-section { padding: 3rem 0 5rem; }
+  .rc-img { height: 240px; }
+  .rc-panel { padding: 1.8rem 1.3rem; }
+  .rc-panel h3 { font-size: 1.7rem; }
+  .rc-bottom { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .rc-num { font-size: 2.8rem; }
+  .modal-highlights { grid-template-columns: repeat(2,1fr); }
+  .modal-amenities { grid-template-columns: 1fr 1fr; }
+  .compare-inner{padding:1rem;overflow-x:auto}
+  .compare-table{min-width:600px;font-size:.65rem}
+
+  #rc-rooms{ padding-top:0 !important; }
+  [style*="repeat(6,1fr)"]{ grid-template-columns: repeat(2,1fr) !important; }
+  [style*="repeat(3,1fr)"]{ grid-template-columns: 1fr !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   GROTTA — GLOBAL RESPONSIVE SYSTEM
+   Breakpoints: 1400 | 1100 | 900 | 768 | 600 | 480 | 380
+══════════════════════════════════════════════════════════ */
+
+/* ── Ultra-wide: prevent over-stretching ── */
+@media(min-width:1600px){
+  .hp-hero-content,.hp-section-header,
+  .hp-what-inner,.pk-intro-inner,
+  .er-hero-top,.er-featured-content,
+  .er-timeline-inner{max-width:1400px;margin-left:auto;margin-right:auto}
+}
+
+/* ── Large desktop 1100px ── */
+@media(max-width:1100px){
+  /* Typography */
+  h1,h2{letter-spacing:-.02em}
+  /* Chapters */
+  .hp-ch-content{grid-template-columns:1fr!important;gap:2.5rem;padding:5rem 5vw}
+  .hp-ch-content.right{direction:ltr!important}
+  .hp-ch-img-wrap{height:clamp(260px,40vw,420px);transform:none!important}
+  .hp-ch-num{font-size:clamp(5rem,10vw,9rem)}
+  /* Cave section */
+  .hp-cave-content{max-width:100%;padding:4rem 5vw}
+  /* Weddings */
+  .wg-pkg-grid{grid-template-columns:1fr 1fr!important}
+  .wg-hero-h1{font-size:clamp(3rem,6vw,6rem)}
+}
+
+/* ── Tablet 900px ── */
+@media(max-width:900px){
+  /* Global section padding */
+  section,.er-season,.er-atmosphere,.er-timeline,
+  .er-testimonials,.er-private,.er-featured,
+  .pk-intro,.pk-inclusions,.pk-rhythm,
+  .hp-packages,.hp-rooms,.hp-what{padding:5rem 0}
+
+  /* Hero sections */
+  .hp-hero{min-height:100svh}
+  .er-hero{min-height:100svh}
+  .hp-hero-content{padding:0 5vw;margin-bottom:220px}
+  .hp-hero-content h1{font-size:clamp(2.4rem,8vw,4rem)}
+  .hp-hero-content p{font-size:clamp(.85rem,2.5vw,1rem)}
+
+  /* Booking bar */
+  .booking-bar{width:96vw;flex-wrap:wrap;height:auto;bottom:0}
+  .bb-field{flex:1 1 45%;height:52px;border-right:none;border-bottom:1px solid rgba(201,165,82,.1)}
+  .bb-book{flex:1 1 100%;height:48px}
+
+  /* Cards & grids */
+  .hp-packages-grid{grid-template-columns:1fr}
+  .hp-rooms-grid{grid-template-columns:1fr 1fr}
+  .hp-pkg-card{min-height:320px}
+
+  /* Events */
+  .er-event{grid-template-columns:1fr!important;direction:ltr!important}
+  .er-event-img{height:280px}
+  .er-event-img-fade{display:none}
+  .er-event-body{padding:2rem 1.5rem}
+  .er-featured-content{grid-template-columns:1fr!important;padding:5rem 5vw;gap:3rem}
+
+  /* Atmosphere gallery */
+  .er-atm-grid{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important}
+  .er-atm-item{height:220px!important}
+  .er-atm-item:nth-child(1){grid-row:auto!important;grid-column:1/-1!important;height:280px!important}
+  .er-atm-item:nth-child(5){grid-column:auto!important}
+
+  /* Packages */
+  .pk-panel{grid-template-columns:1fr!important;direction:ltr!important}
+  .pk-panel.rev{direction:ltr!important}
+  .pk-panel-img{height:280px}
+  .pk-panel-img-fade{display:none!important}
+  .pk-panel-body{padding:2.5rem 1.8rem}
+  .pk-rhythm-grid{grid-template-columns:1fr 1fr!important}
+  .pk-booking-inner{grid-template-columns:1fr!important}
+  .pk-inc-split{grid-template-columns:1fr!important;gap:1.5rem}
+  .pk-gallery-grid{grid-template-columns:1fr 1fr!important}
+  .pk-testi-grid{grid-template-columns:1fr!important}
+
+  /* Stay */
+  .rc-wrap,.rc-wrap.rc-reversed{flex-direction:column!important;width:96%!important}
+  .rc-img{width:100%!important;height:260px!important}
+  .rc-panel{margin:0!important;padding:2rem 1.5rem!important}
+  .rc-ctas{flex-direction:column;gap:.5rem}
+  .rc-details-btn,.rc-book{width:100%;justify-content:center;text-align:center}
+  [style*="repeat(6,1fr)"]{grid-template-columns:repeat(3,1fr)!important}
+
+  /* Weddings */
+  .wg-pkg-grid{grid-template-columns:1fr!important}
+  .wg-hero-h1{font-size:clamp(2.8rem,7vw,5rem)}
+  .wg-why-grid{grid-template-columns:1fr 1fr!important}
+
+  /* Membership */
+  .mb-hero-h1{font-size:clamp(2.8rem,7vw,5rem)}
+  .mb-tiers-grid{grid-template-columns:1fr!important}
+
+  /* Caves */
+  .cv-featured{grid-template-columns:1fr!important}
+  .cv-gallery-grid{grid-template-columns:1fr 1fr!important}
+
+  /* Nav */
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+
+/* ── Mobile 600px ── */
+@media(max-width:600px){
+  /* Global */
+  body{overflow-x:hidden}
+
+  /* Section padding */
+  section,.er-season,.er-atmosphere,.er-timeline,
+  .er-testimonials,.er-private,.er-featured,
+  .pk-intro,.pk-inclusions,.pk-rhythm,
+  .hp-packages,.hp-rooms,.hp-what{padding:4rem 0}
+
+  /* Typography — fluid */
+  .hp-hero-content h1{font-size:clamp(2rem,9vw,3.2rem);line-height:1.1}
+  .er-hero-h1{font-size:clamp(2.8rem,11vw,4.5rem)!important}
+  .hp-cave-h2,.er-final-h2,.er-private-h2,
+  .pk-intro-h2,.wg-hero-h1,.mb-hero-h1{font-size:clamp(2.2rem,8vw,3.5rem)!important}
+  .er-featured-h2,.er-season-h2{font-size:clamp(2rem,7vw,3rem)!important}
+  .hp-ch-title{font-size:clamp(2.2rem,8vw,3.2rem)!important}
+
+  /* Hero */
+  .hp-hero-content{margin-bottom:300px;padding:0 5vw}
+  .hp-hero-ctas{flex-direction:column;align-items:center;width:100%}
+  .hp-btn-primary,.hp-btn-secondary{width:100%;max-width:280px;justify-content:center;text-align:center}
+
+  /* Booking bar — fully stacked */
+  .booking-bar{width:100%;flex-direction:column;border-radius:0;bottom:0}
+  .bb-field{flex:1 1 100%;height:52px;border-right:none;border-bottom:1px solid rgba(201,165,82,.1);padding:0 1.2rem}
+  .bb-book{width:100%;height:52px;border-radius:0;font-size:.62rem}
+
+  /* Chapters */
+  .hp-ch{min-height:auto!important}
+  .hp-ch-content{padding:4rem 5vw!important;gap:2rem!important}
+  .hp-ch-img-wrap{height:240px!important}
+  .hp-ch-glow{display:none}
+
+  /* Experience header */
+  .hp-exp-header-clean{padding:5rem 5vw 3rem}
+  .hp-exp-header-clean h2{font-size:clamp(2rem,7vw,3rem)}
+
+  /* Nav panel packages */
+  .pk-nav-panel-inner{grid-template-columns:1fr!important;padding-top:0}
+  .pk-guest-toggle{position:static;transform:none;margin:.8rem 1rem;width:auto}
+  .pk-hero-right{flex-wrap:wrap!important;border-top:1px solid rgba(201,165,82,.08);padding:1rem}
+
+  /* Stay inclusions */
+  [style*="repeat(6,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
+  [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
+
+  /* Rooms grid */
+  .hp-rooms-grid{grid-template-columns:1fr!important}
+
+  /* Forms */
+  .pk-form{padding:1.8rem 1.2rem}
+  .pk-form-row{grid-template-columns:1fr!important}
+  .mb-form{padding:1.8rem 1.2rem}
+
+  /* CTA rows */
+  .er-final-ctas,.er-hero-ctas,.er-private-ctas,
+  .pk-final-ctas,.wg-final-ctas,.hp-final-ctas,
+  .er-featured-left>div,.pk-hero-ctas{flex-direction:column!important;align-items:center!important}
+  .er-btn-gold,.er-btn-outline,.pk-btn-gold,
+  .pk-btn-outline,.wg-btn-gold,.wg-btn-outline{width:100%;max-width:280px;justify-content:center}
+
+  /* Events calendar */
+  .er-cal-topbar{flex-wrap:wrap;padding:.7rem .9rem .6rem}
+  .er-cal-topbar-right{width:100%;gap:.4rem;justify-content:flex-start}
+  .er-view-switcher{order:-1}
+  .er-cal-legend{display:none}
+  .er-cal-day-name{font-size:.28rem;letter-spacing:.06em}
+  .er-cal-date-num{font-size:.58rem}
+  .er-month-col{min-height:50px}
+  .er-month-event-name{font-size:.26rem}
+  .er-sv-item{grid-template-columns:68px 1px 1fr!important;gap:0 1rem!important;padding:1.2rem 0}
+  .er-sv-day{font-size:1.2rem}
+  .er-sv-desc{display:none}
+
+  /* Dining modal */
+  .menu-modal{border-radius:2px 2px 0 0;border-bottom:none}
+  .menu-modal-body{padding:1.2rem 1.2rem 2rem}
+  .menu-modal-header{padding:1.2rem 1.2rem .9rem}
+
+  /* Membership modal */
+  .mb-modal{max-width:100%;margin:0;border-radius:2px 2px 0 0;border-bottom:none}
+
+  /* Footer */
+  .footer-grid{grid-template-columns:1fr!important;gap:2rem}
+  .footer-bottom{flex-direction:column;gap:.8rem;align-items:flex-start}
+  .footer-legal{flex-wrap:wrap;gap:1rem}
+
+  /* Section headers */
+  .er-season-header,.er-atm-header{grid-template-columns:1fr!important}
+  .er-tl-item{grid-template-columns:1fr!important;gap:.6rem}
+  .er-testi-grid{grid-template-columns:1fr!important}
+
+  /* Weddings */
+  .wg-why-grid{grid-template-columns:1fr!important}
+  .wg-pkg-grid{grid-template-columns:1fr!important}
+  .wg-private-types{flex-direction:column!important}
+  .wg-testi-grid{grid-template-columns:1fr!important}
+}
+
+/* ── Small phones 480px ── */
+@media(max-width:480px){
+  .hp-hero-content h1{font-size:clamp(1.9rem,9vw,2.8rem)}
+  .hp-hero-content{margin-bottom:340px}
+  .er-hero-h1{font-size:clamp(2.4rem,12vw,4rem)!important}
+  .hp-ch-title{font-size:clamp(1.9rem,8vw,2.8rem)!important}
+  .hp-ch-num{font-size:clamp(4rem,16vw,7rem)!important}
+  .hp-ch-content{padding:3.5rem 4vw!important}
+  .er-atm-grid{grid-template-columns:1fr!important}
+  .er-atm-item{height:200px!important;grid-column:auto!important;grid-row:auto!important}
+  .pk-nav-panel-inner{grid-template-columns:1fr!important}
+  .pk-rhythm-grid{grid-template-columns:1fr!important}
+  .pk-gallery-grid{grid-template-columns:1fr!important}
+  .pk-gal-item{height:220px!important;grid-column:auto!important;grid-row:auto!important}
+  .er-month-tooltip{display:none}
+  .booking-bar .bb-label{display:none}
+}
+
+/* ── Very small phones 380px ── */
+@media(max-width:380px){
+  .hp-hero-content h1{font-size:clamp(1.7rem,9vw,2.4rem)}
+  .hp-hero-content{margin-bottom:380px}
+  .er-hero-h1{font-size:clamp(2rem,11vw,3.2rem)!important}
+  .navbar{padding:0 4vw}
+  .grotta-wordmark{font-size:1.1rem!important}
+  .hp-ch-content{padding:3rem 4vw!important}
+  .er-cal-filter{font-size:.34rem;padding:.18rem .4rem}
+}
+
+/* ── Landscape phones ── */
+@media(max-width:900px) and (orientation:landscape){
+  .hp-hero{min-height:100vw}
+  .er-hero{min-height:100vw}
+  .hp-hero-content{margin-bottom:160px}
+  .hp-hero-content h1{font-size:clamp(2rem,6vw,3rem)}
+}
+
+/* ── Touch: larger tap targets ── */
+@media(hover:none){
+  .nav-links a,.footer-col a,.er-cal-filter,
+  .pk-guest-btn,.er-view-btn,.pk-nav-item{
+    min-height:44px;display:flex;align-items:center
+  }
+  .hp-btn-primary,.hp-btn-secondary,.er-btn-gold,
+  .er-btn-outline,.pk-btn-gold,.pk-btn-outline,
+  .wg-btn-gold{min-height:52px}
+}
+
+
+/* Material Symbols sizing overrides */
+.ms { font-family: "Material Symbols Outlined" !important; font-style: normal; font-weight: normal;
+  line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap;
+  direction: ltr; -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 200, "GRAD" 0, "opsz" 40; }
+.pk-inc-card-icon.ms { font-size: 1.8rem; display: block; margin-bottom: .8rem; opacity: .7; color: rgba(201,165,82,.6); }
+.pk-nav-icon.ms { font-size: 1.1rem; vertical-align: middle; }
+.rt-included-icon.ms { font-size: 1.6rem; display: inline-block; }
+.rt-why-block-icon.ms { font-size: 1.8rem; display: block; }
+
+/* ══════════════════════════════════════
+   ROOM CARDS — Signature layer
+   Motion language: the photograph opens like a curtain drawn back from the
+   panel side, the panel settles in after it, and hover only breathes the image.
+══════════════════════════════════════ */
+.rc-wrap, .rc-wrap.rc-reversed { transform: none; }
+.rc-wrap:hover { transform: none !important; filter: none; }
+.rc-wrap::before { display: none; }
+
+.rc-img { clip-path: inset(0 0 0 100%); transition: clip-path 1.25s cubic-bezier(.77,0,.18,1); }
+.rc-wrap.rc-reversed .rc-img { clip-path: inset(0 100% 0 0); }
+.rc-wrap.visible .rc-img { clip-path: inset(0 0 0 0); }
+.rc-img img { height: 100%; transform: scale(1.14); transition: transform 2.2s cubic-bezier(.16,1,.3,1); }
+.rc-wrap.visible .rc-img img { transform: scale(1.02); }
+.rc-wrap.visible:hover .rc-img img { transform: scale(1.06); transition-duration: 1.6s; }
+
+.rc-panel {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .9s ease .45s, transform 1.1s cubic-bezier(.16,1,.3,1) .45s, background .4s ease;
+}
+.rc-wrap.visible .rc-panel { opacity: 1; transform: none; }
+.rc-panel::before { left: 0; }
+.rc-wrap:hover .rc-panel::before { width: 4.5rem; }
+.rc-num { font-size: 6.5rem; font-style: italic; color: rgba(201,165,82,.1); }
+
+/* Inclusions read as an editorial line rather than a row of chips. */
+.rc-tags { gap: 0; margin-bottom: 1.8rem; }
+.rc-tag, .rc-wrap:hover .rc-tag {
+  border: 0; background: none; padding: 0; letter-spacing: .16em;
+  color: rgba(240,232,213,.5); line-height: 2.1;
+}
+.rc-tag:not(:last-child)::after { content: '·'; margin: 0 .65rem; color: rgba(201,165,82,.45); }
+.rc-highlight-icon { width: 10px; height: 1px; border-radius: 0; margin-top: 0; background: rgba(201,165,82,.55); }
+.rc-highlight { color: rgba(232,224,208,.72); }
+.rc-wrap:hover .rc-highlight { color: rgba(232,224,208,.86); }
+
+/* King Room family-configuration note */
+.rc-note {
+  font-family: var(--serif); font-style: italic; font-size: .98rem; line-height: 1.6;
+  color: rgba(232,224,208,.66); margin: -.4rem 0 1.4rem; padding-left: 1rem;
+  border-left: 1px solid rgba(201,165,82,.4);
+}
+.rc-note small {
+  display: block; margin-top: .3rem; font-family: var(--sans); font-style: normal;
+  font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(201,165,82,.55);
+}
+
+/* ── 360° entry point on the photograph ── */
+/* Compact plate in the photograph's bottom-left; on reversed cards it clears the overlapping panel. */
+.rc-img-tour {
+  position: absolute; left: 1.2rem; bottom: 1.2rem; z-index: 6;
+  display: inline-flex; align-items: center; gap: .75rem;
+  padding: .4rem 1rem .4rem .4rem; min-height: 48px; cursor: pointer;
+  border: 1px solid rgba(201,165,82,.32); border-radius: 999px;
+  background: rgba(10,9,6,.66); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: #f3ead8; transition: background .45s ease, border-color .45s ease;
+}
+.rc-wrap.rc-reversed .rc-img-tour { left: calc(80px + 1.2rem); }
+.rc-num { display: none; }
+.rc-img-tour-ring {
+  position: relative; width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  border: 1px solid rgba(236,214,160,.55);
+  display: grid; place-items: center;
+  font-family: var(--serif); font-size: .9rem; font-weight: 400; letter-spacing: 0;
+  transition: transform .6s cubic-bezier(.16,1,.3,1), border-color .45s ease, background .45s ease;
+}
+/* A slow orbit traces the ring, hinting at the turn of a panorama. */
+.rc-img-tour-ring::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 1px solid transparent; border-top-color: rgba(201,165,82,.85);
+  animation: rc-orbit 5s linear infinite;
+}
+@keyframes rc-orbit { to { transform: rotate(360deg); } }
+.rc-img-tour-label {
+  font-family: var(--sans); font-size: .56rem; font-weight: 500; letter-spacing: .3em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.rc-img-tour:hover, .rc-img-tour:focus-visible { background: rgba(10,9,6,.84); border-color: rgba(201,165,82,.7); }
+.rc-img-tour:hover .rc-img-tour-ring, .rc-img-tour:focus-visible .rc-img-tour-ring {
+  transform: rotate(-12deg); border-color: var(--gold); background: rgba(201,165,82,.14);
+}
+.rc-img-tour:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+
+/* ── 360° action in the card footer ── */
+.rc-tour-btn {
+  display: inline-flex; align-items: center; gap: .65rem;
+  font-family: var(--sans); font-size: .58rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
+  color: #e8dcc0; background: transparent; border: 1px solid rgba(201,165,82,.35);
+  padding: .88rem 1.3rem; cursor: pointer; white-space: nowrap;
+  transition: border-color .3s ease, color .3s ease, background .3s ease;
+}
+.rc-tour-btn-glyph {
+  width: 18px; height: 18px; border-radius: 50%; border: 1px solid currentColor; position: relative; flex-shrink: 0;
+}
+.rc-tour-btn-glyph::after {
+  content: ''; position: absolute; left: -3px; right: -3px; top: 50%; height: 6px; margin-top: -3px;
+  border: 1px solid currentColor; border-radius: 50%;
+}
+.rc-tour-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,165,82,.05); }
+.rc-tour-btn:focus-visible, .rc-book:focus-visible, .rc-details-btn:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+
+/* Cards are only hidden for their entrance once script has confirmed it can reveal them. */
+.rc-wrap { opacity: 1; }
+.rc-anim .rc-wrap:not(.visible) { opacity: 0; }
+.rc-panel { transition-delay: .2s; }
+/* Keep the photo's facts clear of the overlapping panel. */
+@media(min-width:901px) {
+  .rc-wrap:not(.rc-reversed) .rc-img-info { right: calc(80px + 1.2rem); }
+}
+.rc-compare-toggle { text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+
+/* Between tablet and wide desktop the footer stacks so price and both actions never push the panel wider. */
+@media(max-width:1200px) and (min-width:901px) {
+  .rc-panel { min-width: 0; padding-left: 2.4rem; padding-right: 2.4rem; }
+  .rc-bottom { flex-wrap: wrap; }
+  .rc-ctas { flex-wrap: wrap; }
+}
+@media(max-width:900px) {
+  .rc-wrap.rc-reversed .rc-img-tour { left: 1rem; }
+  .rc-img-tour { left: 1rem; bottom: 1rem; }
+  .rc-tour-btn { width: 100%; justify-content: center; min-height: 48px; }
+  .rc-panel { transition-delay: .15s; }
+  /* Mobile: a fuller photograph, and booking leads a full-width action stack. */
+  .rc-img { height: auto !important; aspect-ratio: 3 / 2; max-height: 72svh; }
+  .rc-bottom { flex-wrap: wrap; }
+  .rc-ctas { flex: 1 1 100%; }
+  .rc-ctas .rc-book { order: -1; min-height: 52px; }
+}
+@media(max-width:600px) {
+  .rc-img { aspect-ratio: 4 / 3; }
+  /* Phones: the 360° plate owns the bottom edge, so a tour card's facts move to the top-left. */
+  .rc-wrap:has(.rc-img-tour) .rc-img-info { top: 1rem; bottom: auto; left: 1rem; right: auto; justify-content: flex-start; max-width: calc(100% - 7.5rem); }
+  .rc-bottom { align-items: stretch; }
+  .rc-section { padding-bottom: 7rem; }
+}
+@media(hover:none) { .rc-book, .rc-details-btn { min-height: 48px; } }
+
+/* ══════════════════════════════════════
+   360° TOUR VIEWER
+══════════════════════════════════════ */
+.tour-modal {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #070604; color: var(--cream);
+  display: flex; flex-direction: column; overflow: hidden;
+  opacity: 0; clip-path: inset(8% 8% 8% 8%);
+  transition: opacity .5s ease, clip-path .8s cubic-bezier(.77,0,.18,1);
+}
+.tour-modal:not([open]) { display: none; }
+.tour-modal.is-shown { opacity: 1; clip-path: inset(0 0 0 0); }
+.tour-modal::backdrop { background: rgba(5,4,3,.85); }
+
+.tour-modal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1rem clamp(1rem, 3vw, 2.4rem); border-bottom: 1px solid rgba(201,165,82,.14);
+  flex-shrink: 0;
+}
+.tour-modal-kicker {
+  display: block; font-family: var(--sans); font-size: .54rem; font-weight: 500;
+  letter-spacing: .34em; text-transform: uppercase; color: rgba(201,165,82,.75); margin-bottom: .3rem;
+}
+.tour-modal-title {
+  font-family: var(--serif); font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  line-height: 1.1; color: #f3ead8; margin: 0;
+}
+.tour-modal-actions { display: flex; align-items: center; gap: .6rem; flex-shrink: 0; }
+.tour-modal-actions .rc-book { padding: .8rem 1.4rem; width: auto !important; }
+.tour-modal-close {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 44px;
+  font-family: var(--sans); font-size: .58rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase;
+  color: #e8dcc0; background: transparent; border: 1px solid rgba(232,224,208,.28);
+  padding: 0 1.1rem; cursor: pointer; transition: border-color .3s ease, color .3s ease;
+}
+.tour-modal-close span[aria-hidden] { font-size: .95rem; letter-spacing: 0; }
+.tour-modal-close:hover { border-color: var(--gold); color: var(--gold); }
+.tour-modal-close:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+
+.tour-modal-stage { position: relative; flex: 1; min-height: 0; background: #0b0a07; }
+.tour-modal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .8s ease; }
+.tour-modal-stage[data-state="ready"] .tour-modal-frame iframe { opacity: 1; }
+.tour-modal-loader, .tour-modal-fallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.1rem; text-align: center; padding: 2rem;
+}
+.tour-modal-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.32) saturate(.7); transform: scale(1.04); }
+.tour-modal-loader > :not(img) { position: relative; }
+.tour-modal-loader p { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.2rem, 2.6vw, 1.7rem); color: rgba(243,234,216,.85); }
+.tour-modal-line { width: 120px; height: 1px; background: rgba(201,165,82,.2); overflow: hidden; }
+.tour-modal-line::after { content: ''; display: block; width: 40%; height: 100%; background: var(--gold); animation: tour-line 1.6s cubic-bezier(.45,.05,.55,.95) infinite; }
+@keyframes tour-line { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.tour-modal-stage[data-state="ready"] .tour-modal-loader { opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s .8s; }
+.tour-modal-fallback p { max-width: 30rem; font-size: .86rem; line-height: 1.8; color: rgba(200,192,174,.75); }
+.tour-modal-fallback .tour-modal-fallback-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: #f3ead8; }
+.tour-modal-fallback-actions { display: flex; gap: .7rem; flex-wrap: wrap; justify-content: center; }
+.tour-modal-fallback-actions a { text-decoration: none; }
+.tour-modal [hidden] { display: none !important; }
+
+body.stay-tour-live { overflow: hidden; }
+body.stay-tour-live .gc-launcher { opacity: 0; visibility: hidden; pointer-events: none; }
+
+@media(max-width:600px) {
+  .tour-modal-bar { padding: .7rem 1rem; gap: .8rem; }
+  .tour-modal-actions .rc-book { padding: 0 .9rem; min-height: 44px; letter-spacing: .18em; }
+  .tour-modal-actions .rc-book-arrow { display: none; }
+  .tour-modal-close > span:first-child { display: none; }
+  .tour-modal-close { padding: 0; width: 44px; justify-content: center; }
+  .tour-modal-kicker { font-size: .5rem; letter-spacing: .26em; }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .tour-modal-bar { padding: .4rem 1rem; }
+  .tour-modal-kicker { display: none; }
+  .tour-modal-title { font-size: 1.1rem; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .rc-img, .rc-wrap.rc-reversed .rc-img { clip-path: none; transition: none; }
+  .rc-img img, .rc-wrap.visible .rc-img img, .rc-wrap.visible:hover .rc-img img { transform: none; transition: none; }
+  .rc-panel { opacity: 1; transform: none; transition: none; }
+  .rc-img-tour-ring::after, .tour-modal-line::after { animation: none; }
+  .rc-img-tour-ring { transition: none; }
+  .tour-modal { clip-path: none; transition: opacity .2s linear; }
+}
+</style>
+</head>
+<body>
+<div class="page-transition-out" id="page-out"></div>
+<div id="nav-holder"></div>
+
+<!-- ══ VIDEO HERO ══ -->
+<div class="stay-hero" id="stay-hero">
+  <!-- Video hero — uses Unsplash video or fallback image -->
+  <div class="stay-hero-video-fallback" id="stay-hero-bg"></div>
+  <div class="stay-hero-overlay"></div>
+
+  <div class="stay-hero-content">
+    <span class="label">Suites & Rooms</span>
+    <h1>Stay at<br>Grotta Resort</h1>
+    <p>Twenty-six thoughtfully designed rooms surrounded by gardens, highland views, and the quiet that comes only from altitude.</p>
+    <a href="#rc-rooms" class="rc-book" style="opacity:0;animation:sh-up .8s ease 1.5s forwards;text-decoration:none;">
+      <span>Explore Rooms</span>
+      <span class="rc-book-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="stay-scroll-hint">
+    <span>Scroll</span>
+    <div class="stay-scroll-line"></div>
+  </div>
+</div>
+
+<!-- ══ LUXURY INTRO STRIP ══ -->
+<div style="background:#080805;padding:5rem 6vw 4rem;position:relative;overflow:hidden">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(201,165,82,.03) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="max-width:1260px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center">
+    <div class="fade-up">
+      <span style="font-family:var(--sans);font-size:.54rem;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:rgba(201,165,82,.5);display:block;margin-bottom:1rem">A Highland Sanctuary</span>
+      <h2 style="font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.8rem);font-weight:300;color:#e8e0d0;line-height:1.06;letter-spacing:-.02em;margin-bottom:1.2rem">Rooms Designed<br>for a Different<br>Quality of Time</h2>
+      <div style="width:2rem;height:1px;background:rgba(201,165,82,.3);margin-bottom:1.4rem"></div>
+      <p style="font-size:.9rem;color:rgba(200,192,174,.52);line-height:2.1;max-width:420px">Each room at Grotta Resort was conceived around the landscape its altitude, its quiet, its particular quality of light. Not simply a place to sleep, but a space to arrive in.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,165,82,.08)" class="fade-up">
+      <div style="background:#0e0c09;padding:2rem 1.8rem;transition:background .3s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-family:var(--serif);font-size:2.2rem;color:#c9a552;font-weight:300;line-height:1;margin-bottom:.4rem">26</div>
+        <div style="font-family:var(--sans);font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(200,192,174,.4)">Rooms & Suites</div>
+      </div>
+      <div style="background:#0e0c09;padding:2rem 1.8rem;transition:background .3s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-family:var(--serif);font-size:2.2rem;color:#c9a552;font-weight:300;line-height:1;margin-bottom:.4rem">6</div>
+        <div style="font-family:var(--sans);font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(200,192,174,.4)">Room Categories</div>
+      </div>
+      <div style="background:#0e0c09;padding:2rem 1.8rem;transition:background .3s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-family:var(--serif);font-size:2.2rem;color:#c9a552;font-weight:300;line-height:1;margin-bottom:.4rem">2km</div>
+        <div style="font-family:var(--sans);font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(200,192,174,.4)">From Volcanoes Park</div>
+      </div>
+      <div style="background:#0e0c09;padding:2rem 1.8rem;transition:background .3s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-family:var(--serif);font-size:2.2rem;color:#c9a552;font-weight:300;line-height:1;margin-bottom:.4rem">∞</div>
+        <div style="font-family:var(--sans);font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(200,192,174,.4)">Highland Views</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ INCLUDED WITH EVERY STAY ══ -->
+<div style="background:#0a0906;padding:5rem 6vw;border-top:1px solid rgba(201,165,82,.08);border-bottom:1px solid rgba(201,165,82,.08)">
+  <div style="max-width:1260px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:3.5rem" class="fade-up">
+      <span style="font-family:var(--sans);font-size:.54rem;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:rgba(201,165,82,.5);display:block;margin-bottom:.8rem">Room Amenities</span>
+      <h3 style="font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;color:#e8e0d0;letter-spacing:-.015em">Included With Every Stay</h3>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:rgba(201,165,82,.08)" class="fade-up">
+      <div style="background:#0e0c09;padding:2rem 1.4rem;text-align:center;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-size:1.8rem;margin-bottom:.8rem;opacity:.7;font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;font-variation-settings:"FILL" 0,"wght" 200,"GRAD" 0,"opsz" 40;color:rgba(201,165,82,.6)"><span class="ms">wb_twilight</span></div>
+        <div style="font-family:var(--serif);font-size:.95rem;color:#e8e0d0;margin-bottom:.3rem">Breakfast</div>
+        <div style="font-size:.7rem;color:rgba(200,192,174,.38);line-height:1.6">Highland breakfast served daily</div>
+      </div>
+      <div style="background:#0e0c09;padding:2rem 1.4rem;text-align:center;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-size:1.8rem;margin-bottom:.8rem;opacity:.7;font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;font-variation-settings:"FILL" 0,"wght" 200,"GRAD" 0,"opsz" 40;color:rgba(201,165,82,.6)"><span class="ms">pool</span></div>
+        <div style="font-family:var(--serif);font-size:.95rem;color:#e8e0d0;margin-bottom:.3rem">Swimming Pool</div>
+        <div style="font-size:.7rem;color:rgba(200,192,174,.38);line-height:1.6">Open daily for all guests</div>
+      </div>
+      <div style="background:#0e0c09;padding:2rem 1.4rem;text-align:center;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-size:1.8rem;margin-bottom:.8rem;opacity:.7;font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;font-variation-settings:"FILL" 0,"wght" 200,"GRAD" 0,"opsz" 40;color:rgba(201,165,82,.6)"><span class="ms">fitness_center</span></div>
+        <div style="font-family:var(--serif);font-size:.95rem;color:#e8e0d0;margin-bottom:.3rem">Gym Access</div>
+        <div style="font-size:.7rem;color:rgba(200,192,174,.38);line-height:1.6">Highland altitude training</div>
+      </div>
+      <div style="background:#0e0c09;padding:2rem 1.4rem;text-align:center;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-size:1.8rem;margin-bottom:.8rem;opacity:.7;font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;font-variation-settings:"FILL" 0,"wght" 200,"GRAD" 0,"opsz" 40;color:rgba(201,165,82,.6)"><span class="ms">landscape</span></div>
+        <div style="font-family:var(--serif);font-size:.95rem;color:#e8e0d0;margin-bottom:.3rem">Property Tour</div>
+        <div style="font-size:.7rem;color:rgba(200,192,174,.38);line-height:1.6">Guided grounds experience</div>
+      </div>
+      <div style="background:#0e0c09;padding:2rem 1.4rem;text-align:center;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-size:1.8rem;margin-bottom:.8rem;opacity:.7;font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;font-variation-settings:"FILL" 0,"wght" 200,"GRAD" 0,"opsz" 40;color:rgba(201,165,82,.6)"><span class="ms">directions_car</span></div>
+        <div style="font-family:var(--serif);font-size:.95rem;color:#e8e0d0;margin-bottom:.3rem">Car Cleaning</div>
+        <div style="font-size:.7rem;color:rgba(200,192,174,.38);line-height:1.6">Complimentary service</div>
+      </div>
+      <div style="background:#0e0c09;padding:2rem 1.4rem;text-align:center;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0e0c09'">
+        <div style="font-size:1.8rem;margin-bottom:.8rem;opacity:.7;font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;font-variation-settings:"FILL" 0,"wght" 200,"GRAD" 0,"opsz" 40;color:rgba(201,165,82,.6)"><span class="ms">local_fire_department</span></div>
+        <div style="font-family:var(--serif);font-size:.95rem;color:#e8e0d0;margin-bottom:.3rem">Bonfire</div>
+        <div style="font-size:.7rem;color:rgba(200,192,174,.38);line-height:1.6">Available subject to weather, occupancy, and prior arrangement.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROOMS ══ -->
+<div class="rc-section" id="rc-rooms">
+
+  <div class="rc-section-header fade-up">
+    <span class="label">Our Accommodations</span>
+    <h2>Where You Will Rest</h2>
+  </div>
+
+  <!-- 01: Standard Room -->
+  <div class="rc-wrap" data-room="standard">
+    <label class="rc-compare-toggle" title="Add to compare">
+      <input type="checkbox" class="compare-cb" value="standard">
+      <span class="rc-toggle-box"></span>
+      Compare
+    </label>
+    <div class="rc-img">
+      <img src="images/standard.JPG" alt="Standard Room" loading="lazy">
+      <div class="rc-img-info">
+        <span class="rc-img-chip">2 Guests</span>
+        <span class="rc-img-chip">32m²</span>
+        <span class="rc-img-chip">Garden View</span>
+      </div>
+      <div class="rc-img-hover-overlay">
+        <span onclick="openModal('standard')">View Details</span>
+      </div>
+    </div>
+    <div class="rc-num">01</div>
+    <div class="rc-panel">
+      <span class="label">The Essential</span>
+      <h3>Standard Room</h3>
+      <span class="rc-subtitle">Where simplicity becomes a statement.</span>
+      <div class="rc-divider"></div>
+      <p>Local stone and reclaimed wood, a king bed and a rain shower, with floor-to-ceiling windows framing misty highland mornings over the garden. Made for short stays and weekend escapes.</p>
+      <div class="rc-highlights">
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> King Bed</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Rain Shower</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Garden View</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> 32m²</span>
+      </div>
+      <div class="rc-tags">
+        <span class="rc-tag">Complimentary Breakfast</span>
+        <span class="rc-tag">Swimming Pool</span>
+        <span class="rc-tag">Gym</span>
+        <span class="rc-tag">Property Tour</span>
+        <span class="rc-tag">Car Cleaning</span>
+        <span class="rc-tag">Bonfire (on request)</span>
+      </div>
+      <div class="rc-bottom">
+        <div class="rc-price-block">
+          <span class="from">From</span>
+          <span class="amount">$105<span class="per"> / night</span></span>
+        </div>
+        <div class="rc-ctas">
+          <button class="rc-details-btn" onclick="openModal('standard')">Details</button>
+          <a href="booking.html?room=standard" class="rc-book" id="book-standard">
+            <span>Book Now</span><span class="rc-book-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02: King Room -->
+  <div class="rc-wrap rc-reversed" data-room="king">
+    <span class="rc-badge">Most Popular</span>
+    <label class="rc-compare-toggle" title="Add to compare">
+      <input type="checkbox" class="compare-cb" value="king">
+      <span class="rc-toggle-box"></span>
+      Compare
+    </label>
+    <div class="rc-img">
+      <img src="images/nkingroom.png" alt="King Room" loading="lazy">
+      <div class="rc-img-info">
+        <span class="rc-img-chip">2 Guests</span>
+        <span class="rc-img-chip">44m²</span>
+        <span class="rc-img-chip">Sunrise View</span>
+      </div>
+      <div class="rc-img-hover-overlay">
+        <span onclick="openModal('king')">View Details</span>
+      </div>
+    </div>
+    <div class="rc-num">02</div>
+    <div class="rc-panel">
+      <span class="label">Elevated Comfort</span>
+      <h3>King Room</h3>
+      <span class="rc-subtitle">Space to breathe. Time to linger.</span>
+      <div class="rc-divider"></div>
+      <p>A generous room with an oversized king bed and its own lounge area, so there is space to unwind after a day in the highlands. Enhanced amenities make it the natural choice for a longer, unhurried stay.</p>
+      <p class="rc-note">Travelling as a family? Request a family configuration of connecting King Rooms with your reservation.<small>On request · subject to confirmation &amp; availability</small></p>
+      <div class="rc-highlights">
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Oversized King</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Lounge Area</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Minibar</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> 44m²</span>
+      </div>
+      <div class="rc-tags">
+        <span class="rc-tag">Complimentary Breakfast</span>
+        <span class="rc-tag">Swimming Pool</span>
+        <span class="rc-tag">Gym</span>
+        <span class="rc-tag">Property Tour</span>
+        <span class="rc-tag">Car Cleaning</span>
+        <span class="rc-tag">Bonfire (on request)</span>
+        <span class="rc-tag">Jacuzzi</span>
+        <span class="rc-tag">Gaming</span>
+      </div>
+      <div class="rc-bottom">
+        <div class="rc-price-block">
+          <span class="from">From</span>
+          <span class="amount">$120<span class="per"> / night</span></span>
+        </div>
+        <div class="rc-ctas">
+          <button class="rc-details-btn" onclick="openModal('king')">Details</button>
+          <a href="booking.html?room=king" class="rc-book" id="book-king">
+            <span>Book Now</span><span class="rc-book-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience strip (after first 2 rooms) -->
+  <div class="stay-exp-strip fade-up">
+    <div class="stay-exp-item">
+      <img src="images/AV7I5406.jpg" alt="Dining" loading="lazy">
+      <div class="stay-exp-text">
+        <span class="label">Culinary</span>
+        <h4>Restaurant & Cave Café</h4>
+      </div>
+    </div>
+    <div class="stay-exp-item">
+      <img src="images/AV7I2004.jpg" alt="Caves" loading="lazy">
+      <div class="stay-exp-text">
+        <span class="label">Underground</span>
+        <h4>The Cave Experience</h4>
+      </div>
+    </div>
+    <div class="stay-exp-item">
+      <img src="images/gymnew.png" alt="Wellness" loading="lazy">
+      <div class="stay-exp-text">
+        <span class="label">Restore</span>
+        <h4>Wellness & Spa</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03: King Volcano View -->
+  <div class="rc-wrap" data-room="king_volcano">
+    <label class="rc-compare-toggle">
+      <input type="checkbox" class="compare-cb" value="king_volcano">
+      <span class="rc-toggle-box"></span>
+      Compare
+    </label>
+    <div class="rc-img">
+<img src="images/kkingvolc.JPG" alt="King Volcano View" loading="lazy">      <div class="rc-img-info">
+        <span class="rc-img-chip">2 Guests</span>
+        <span class="rc-img-chip">48m²</span>
+        <span class="rc-img-chip">Volcano View</span>
+      </div>
+      <div class="rc-img-hover-overlay">
+        <span onclick="openModal('king_volcano')">View Details</span>
+      </div>
+    </div>
+    <div class="rc-num">03</div>
+    <div class="rc-panel">
+      <span class="label">The Volcano Vista</span>
+      <h3>King Volcano View</h3>
+      <span class="rc-subtitle">Wake to ancient peaks and highland mist.</span>
+      <div class="rc-divider"></div>
+      <p>Wake to panoramic mist rolling over ancient volcanic peaks. The perfect place to relax and enjoy the surrounding scenery.</p>
+      <div class="rc-highlights">
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Volcano Panorama</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Minibar</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Oversized King</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> 48m²</span>
+      </div>
+      <div class="rc-tags">
+        <span class="rc-tag">Complimentary Breakfast</span>
+        <span class="rc-tag">Swimming Pool</span>
+        <span class="rc-tag">Gym</span>
+        <span class="rc-tag">Property Tour</span>
+        <span class="rc-tag">Car Cleaning</span>
+        <span class="rc-tag">Bonfire (on request)</span>
+        <span class="rc-tag">Jacuzzi</span>
+        <span class="rc-tag">Gaming</span>
+      </div>
+      <div class="rc-bottom">
+        <div class="rc-price-block">
+          <span class="from">From</span>
+          <span class="amount">$125<span class="per"> / night</span></span>
+        </div>
+        <div class="rc-ctas">
+          <button class="rc-details-btn" onclick="openModal('king_volcano')">Details</button>
+          <a href="booking.html?room=king_volcano" class="rc-book" id="book-king_volcano">
+            <span>Book Now</span><span class="rc-book-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04: King Pool View -->
+  <div class="rc-wrap rc-reversed" data-room="king_pool">
+    <label class="rc-compare-toggle">
+      <input type="checkbox" class="compare-cb" value="king_pool">
+      <span class="rc-toggle-box"></span>
+      Compare
+    </label>
+    <div class="rc-img">
+      <img src="images/newpollvieww.png" alt="King Pool View" loading="lazy">
+      <div class="rc-img-info">
+        <span class="rc-img-chip">2 Guests</span>
+        <span class="rc-img-chip">48m²</span>
+        <span class="rc-img-chip">Pool View</span>
+      </div>
+      <div class="rc-img-hover-overlay">
+        <span onclick="openModal('king_pool')">View Details</span>
+      </div>
+    </div>
+    <div class="rc-num">04</div>
+    <div class="rc-panel">
+      <span class="label">The Pool Vista</span>
+      <h3>King Pool View</h3>
+      <span class="rc-subtitle">Stillness, water, and highland light.</span>
+      <div class="rc-divider"></div>
+      <p>Overlooking the resort pool with the highland landscape beyond. Morning light across the water, evenings of perfect stillness. A room that makes the most of every hour spent inside it.</p>
+      <div class="rc-highlights">
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Pool View</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Minibar</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Oversized King</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> 48m²</span>
+      </div>
+      <div class="rc-tags">
+        <span class="rc-tag">Complimentary Breakfast</span>
+        <span class="rc-tag">Swimming Pool</span>
+        <span class="rc-tag">Gym</span>
+        <span class="rc-tag">Property Tour</span>
+        <span class="rc-tag">Car Cleaning</span>
+        <span class="rc-tag">Bonfire (on request)</span>
+        <span class="rc-tag">Jacuzzi</span>
+        <span class="rc-tag">Gaming</span>
+      </div>
+      <div class="rc-bottom">
+        <div class="rc-price-block">
+          <span class="from">From</span>
+          <span class="amount">$125<span class="per"> / night</span></span>
+        </div>
+        <div class="rc-ctas">
+          <button class="rc-details-btn" onclick="openModal('king_pool')">Details</button>
+          <a href="booking.html?room=king_pool" class="rc-book" id="book-king_pool">
+            <span>Book Now</span><span class="rc-book-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06: Junior Suite -->
+  <div class="rc-wrap rc-reversed" data-room="junior_suite">
+    <label class="rc-compare-toggle">
+      <input type="checkbox" class="compare-cb" value="junior_suite">
+      <span class="rc-toggle-box"></span>
+      Compare
+    </label>
+    <div class="rc-img">
+      <img src="images/DSC03513.JPG" alt="Junior Suite" loading="lazy">
+      <div class="rc-img-info">
+        <span class="rc-img-chip">3 Guests</span>
+        <span class="rc-img-chip">64m²</span>
+        <span class="rc-img-chip">Panoramic</span>
+      </div>
+      <div class="rc-img-hover-overlay">
+        <span onclick="openModal('junior_suite')">View Details</span>
+      </div>
+    </div>
+    <div class="rc-num">06</div>
+    <div class="rc-panel">
+      <span class="label">Refined Grandeur</span>
+      <h3>Junior Suite</h3>
+      <span class="rc-subtitle">Hand-selected. Bespoke. Unforgettable.</span>
+      <div class="rc-divider"></div>
+      <p>Separate sleeping and lounging quarters with premium amenities. Hand-selected materials, stone finishes, and bespoke furnishings define every corner of this extraordinary space.</p>
+      <div class="rc-highlights">
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Stone Bath</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Separate Lounge</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> King + Day Bed</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> 64m²</span>
+      </div>
+      <div class="rc-tags">
+        <span class="rc-tag">Complimentary Breakfast</span>
+        <span class="rc-tag">Swimming Pool</span>
+        <span class="rc-tag">Gym</span>
+        <span class="rc-tag">Property Tour</span>
+        <span class="rc-tag">Car Cleaning</span>
+        <span class="rc-tag">Bonfire (on request)</span>
+        <span class="rc-tag">Jacuzzi</span>
+        <span class="rc-tag">Gaming</span>
+        <span class="rc-tag">Farm Experience</span>
+        <span class="rc-tag">Kids Movie Room</span>
+        <span class="rc-tag">Yoga</span>
+      </div>
+      <div class="rc-bottom">
+        <div class="rc-price-block">
+          <span class="from">From</span>
+          <span class="amount">$190<span class="per"> / night</span></span>
+        </div>
+        <div class="rc-ctas">
+          <button class="rc-details-btn" onclick="openModal('junior_suite')">Details</button>
+          <a href="booking.html?room=junior_suite" class="rc-book" id="book-junior_suite">
+            <span>Book Now</span><span class="rc-book-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07: Ubuki Cottage -->
+  <div class="rc-wrap" data-room="ubuki_cottage">
+    <label class="rc-compare-toggle">
+      <input type="checkbox" class="compare-cb" value="ubuki_cottage">
+      <span class="rc-toggle-box"></span>
+      Compare
+    </label>
+    <div class="rc-img">
+      <img src="images/DSC03706.JPG" alt="Ubuki Cottage" loading="lazy">
+      <div class="rc-img-info">
+        <span class="rc-img-chip">4 Guests</span>
+        <span class="rc-img-chip">120m²</span>
+        <span class="rc-img-chip">Jacuzzi</span>
+      </div>
+      <div class="rc-img-hover-overlay">
+        <span onclick="openModal('ubuki_cottage')">View Details</span>
+      </div>
+    </div>
+    <div class="rc-num">07</div>
+    <div class="rc-panel">
+      <span class="label">The Pinnacle</span>
+      <h3>Ubuki Cottage</h3>
+      <span class="rc-subtitle">Grotta Resort's most immersive expression of luxury.</span>
+      <div class="rc-divider"></div>
+      <p>Two bedrooms, jacuzzi access and a dedicated butler: the most complete expression of the Grotta Resort experience. Nothing withheld, nothing ordinary.</p>
+      <div class="rc-highlights">
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Jacuzzi</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> Butler Service</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> 2 Bedrooms</span>
+        <span class="rc-highlight"><span class="rc-highlight-icon"></span> 120m²</span>
+      </div>
+      <div class="rc-tags">
+        <span class="rc-tag">Complimentary Breakfast</span>
+        <span class="rc-tag">Swimming Pool</span>
+        <span class="rc-tag">Gym</span>
+        <span class="rc-tag">Property Tour</span>
+        <span class="rc-tag">Car Cleaning</span>
+        <span class="rc-tag">Bonfire (on request)</span>
+        <span class="rc-tag">Jacuzzi</span>
+        <span class="rc-tag">Gaming</span>
+        <span class="rc-tag">Farm Experience</span>
+        <span class="rc-tag">Kids Movie Room</span>
+        <span class="rc-tag">Yoga</span>
+        <span class="rc-tag">Massage Chair</span>
+        <span class="rc-tag">Sauna</span>
+      </div>
+      <div class="rc-bottom">
+        <div class="rc-price-block">
+          <span class="from">From</span>
+          <span class="amount">$233<span class="per"> / night</span></span>
+        </div>
+        <div class="rc-ctas">
+          <button class="rc-details-btn" onclick="openModal('ubuki_cottage')">Details</button>
+          <a href="booking.html?room=ubuki_cottage" class="rc-book" id="book-ubuki_cottage">
+            <span>Book Now</span><span class="rc-book-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare CTA -->
+  <div style="text-align:center;padding:1rem 0 3rem;">
+    <button onclick="openCompare()" style="
+      font-family:var(--sans);font-size:.6rem;font-weight:500;
+      letter-spacing:.24em;text-transform:uppercase;
+      color:rgba(201,165,82,.7);background:transparent;border:1px solid rgba(201,165,82,.2);
+      padding:.8rem 2rem;cursor:pointer;
+      transition:border-color .3s ease,color .3s ease;">
+      Compare Selected Rooms
+    </button>
+  </div>
+
+</div>
+
+<!-- ══ WHY GUESTS CHOOSE GROTTA ══ -->
+<div style="background:#080805;padding:8rem 6vw;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.12) 30%,rgba(201,165,82,.12) 70%,transparent)"></div>
+  <div style="max-width:1260px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:5rem" class="fade-up">
+      <span style="font-family:var(--sans);font-size:.54rem;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:rgba(201,165,82,.5);display:block;margin-bottom:.9rem">The Grotta Difference</span>
+      <h2 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:#e8e0d0;line-height:1.06;letter-spacing:-.02em">Why Guests Choose<br>Grotta Resort</h2>
+      <div style="width:2rem;height:1px;background:rgba(201,165,82,.3);margin:1.2rem auto"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,165,82,.08)" class="fade-up">
+      <div style="background:#0c0b08;padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0c0b08'">
+        <div style="position:absolute;top:0;left:0;width:0;height:1px;background:#c9a552;transition:width .55s ease" class="hover-line"></div>
+        <div style="font-family:var(--serif);font-size:3.5rem;font-weight:300;color:rgba(201,165,82,.08);line-height:1;margin-bottom:1.5rem">01</div>
+        <div style="font-family:var(--serif);font-size:1.3rem;color:#e8e0d0;margin-bottom:.8rem;font-weight:300">Altitude & Silence</div>
+        <p style="font-size:.82rem;color:rgba(200,192,174,.48);line-height:1.9">Musanze's highland altitude creates a particular quality of quiet that most guests describe as transformative. It begins before you unpack.</p>
+      </div>
+      <div style="background:#0c0b08;padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0c0b08'">
+        <div style="font-family:var(--serif);font-size:3.5rem;font-weight:300;color:rgba(201,165,82,.08);line-height:1;margin-bottom:1.5rem">02</div>
+        <div style="font-family:var(--serif);font-size:1.3rem;color:#e8e0d0;margin-bottom:.8rem;font-weight:300">Volcanic Landscape</div>
+        <p style="font-size:.82rem;color:rgba(200,192,174,.48);line-height:1.9">Every room is positioned to engage with the volcanic highland landscape, with floor-to-ceiling windows facing ancient peaks.</p>
+      </div>
+      <div style="background:#0c0b08;padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0c0b08'">
+        <div style="font-family:var(--serif);font-size:3.5rem;font-weight:300;color:rgba(201,165,82,.08);line-height:1;margin-bottom:1.5rem">03</div>
+        <div style="font-family:var(--serif);font-size:1.3rem;color:#e8e0d0;margin-bottom:.8rem;font-weight:300">No Compromise</div>
+        <p style="font-size:.82rem;color:rgba(200,192,174,.48);line-height:1.9">From the Standard Room to the Ubuki Cottage each category is designed around the complete experience of its guest, with nothing withheld.</p>
+      </div>
+      <div style="background:#0c0b08;padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0c0b08'">
+        <div style="font-family:var(--serif);font-size:3.5rem;font-weight:300;color:rgba(201,165,82,.08);line-height:1;margin-bottom:1.5rem">04</div>
+        <div style="font-family:var(--serif);font-size:1.3rem;color:#e8e0d0;margin-bottom:.8rem;font-weight:300">Cave & Wellness</div>
+        <p style="font-size:.82rem;color:rgba(200,192,174,.48);line-height:1.9">Ancient volcanic caves, highland jacuzzi, sauna, and yoga a wellness environment that uses the landscape itself as part of the restoration ritual.</p>
+      </div>
+      <div style="background:#0c0b08;padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0c0b08'">
+        <div style="font-family:var(--serif);font-size:3.5rem;font-weight:300;color:rgba(201,165,82,.08);line-height:1;margin-bottom:1.5rem">05</div>
+        <div style="font-family:var(--serif);font-size:1.3rem;color:#e8e0d0;margin-bottom:.8rem;font-weight:300">Family & Groups</div>
+        <p style="font-size:.82rem;color:rgba(200,192,174,.48);line-height:1.9">From connecting King Rooms for families, on request, to the Junior Suite's farm experience and the Ubuki Cottage's butler service every type of guest finds something designed specifically for them.</p>
+      </div>
+      <div style="background:#0c0b08;padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .35s ease" onmouseover="this.style.background='#131109'" onmouseout="this.style.background='#0c0b08'">
+        <div style="font-family:var(--serif);font-size:3.5rem;font-weight:300;color:rgba(201,165,82,.08);line-height:1;margin-bottom:1.5rem">06</div>
+        <div style="font-family:var(--serif);font-size:1.3rem;color:#e8e0d0;margin-bottom:.8rem;font-weight:300">Gorilla Country</div>
+        <p style="font-size:.82rem;color:rgba(200,192,174,.48);line-height:1.9">Minutes from Volcanoes National Park. Grotta Resort offers the most refined base for gorilla trekking in Rwanda comfort before and recovery after.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RECOMMENDED FOR ══ -->
+<div style="background:#0a0906;padding:7rem 6vw;border-top:1px solid rgba(201,165,82,.08)">
+  <div style="max-width:1260px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(201,165,82,.08)" class="fade-up">
+      <div style="background:#0e0c09;padding:3rem 2.5rem;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,rgba(201,165,82,.4),transparent)"></div>
+        <span style="font-family:var(--sans);font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,165,82,.4);display:block;margin-bottom:1.2rem">For Couples</span>
+        <h4 style="font-family:var(--serif);font-size:1.6rem;font-weight:300;color:#e8e0d0;margin-bottom:1rem;line-height:1.1">King Volcano View<br>or King Pool View</h4>
+        <p style="font-size:.8rem;color:rgba(200,192,174,.45);line-height:1.9;margin-bottom:1.5rem">Highland panorama, pool views, and jacuzzi access. The most romantic room configuration at Grotta.</p>
+        <a href="#rc-rooms" style="font-family:var(--sans);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,165,82,.6);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:color .3s ease" onmouseover="this.style.color='#c9a552'" onmouseout="this.style.color='rgba(201,165,82,.6)'">View Rooms →</a>
+      </div>
+      <div style="background:#0e0c09;padding:3rem 2.5rem;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,rgba(201,165,82,.4),transparent)"></div>
+        <span style="font-family:var(--sans);font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,165,82,.4);display:block;margin-bottom:1.2rem">For Families</span>
+        <h4 style="font-family:var(--serif);font-size:1.6rem;font-weight:300;color:#e8e0d0;margin-bottom:1rem;line-height:1.1">Junior Suite<br>or Connecting King Rooms</h4>
+        <p style="font-size:.8rem;color:rgba(200,192,174,.45);line-height:1.9;margin-bottom:1.5rem">Farm experience, kids movie room and gaming with the Junior Suite, or request a family configuration of connecting King Rooms, subject to confirmation and availability.</p>
+        <a href="#rc-rooms" style="font-family:var(--sans);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,165,82,.6);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:color .3s ease" onmouseover="this.style.color='#c9a552'" onmouseout="this.style.color='rgba(201,165,82,.6)'">View Rooms →</a>
+      </div>
+      <div style="background:#0e0c09;padding:3rem 2.5rem;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,rgba(201,165,82,.4),transparent)"></div>
+        <span style="font-family:var(--sans);font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,165,82,.4);display:block;margin-bottom:1.2rem">For Wellness</span>
+        <h4 style="font-family:var(--serif);font-size:1.6rem;font-weight:300;color:#e8e0d0;margin-bottom:1rem;line-height:1.1">Junior Suite<br>or Ubuki Cottage</h4>
+        <p style="font-size:.8rem;color:rgba(200,192,174,.45);line-height:1.9;margin-bottom:1.5rem">Yoga, massage chair, sauna, and full wellness facilities. The most complete recovery and restoration experience at altitude in Rwanda.</p>
+        <a href="#rc-rooms" style="font-family:var(--sans);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,165,82,.6);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:color .3s ease" onmouseover="this.style.color='#c9a552'" onmouseout="this.style.color='rgba(201,165,82,.6)'">View Rooms →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CURATED HIGHLAND LIVING — full bleed quote ══ -->
+<div style="position:relative;height:380px;overflow:hidden">
+  <div style="position:absolute;inset:-5%;background-image:url('images/AV7I5727.jpg');background-size:cover;background-position:center 35%;filter:brightness(.28) saturate(.65)" id="stay-quote-bg"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,5,.85) 0%,rgba(8,8,5,.25) 35%,rgba(8,8,5,.25) 65%,rgba(8,8,5,.85) 100%)"></div>
+  <div style="position:relative;z-index:5;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2rem">
+    <div class="fade-up">
+      <div style="font-family:var(--serif);font-size:4rem;color:rgba(201,165,82,.18);line-height:.8;margin-bottom:.5rem">"</div>
+      <blockquote style="font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.4rem);font-weight:300;font-style:italic;color:rgba(240,232,213,.7);line-height:1.55;max-width:700px;margin-bottom:1.5rem">The room we stayed in held the kind of quiet that makes you realise how long you have been living without it.</blockquote>
+      <span style="font-family:var(--sans);font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,165,82,.45)">A Grotta Resort Guest · Ubuki Cottage · 2024</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MEAL PLAN & PACKAGES ══ -->
+<div style="background:#0a0906;padding:6rem 6vw;border-top:1px solid rgba(201,165,82,.1)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:4rem">
+      <span style="font-family:var(--sans);font-size:.56rem;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:rgba(201,165,82,.5);display:block;margin-bottom:.9rem">Meal Plans & Packages</span>
+      <h2 style="font-family:var(--serif);font-size:clamp(2rem,3.5vw,3rem);font-weight:300;color:#e8e0d0;letter-spacing:-.01em">Elevate Your Stay</h2>
+      <div style="width:2rem;height:1px;background:rgba(201,165,82,.3);margin:1.2rem auto 1.5rem"></div>
+      <p style="font-size:.88rem;color:rgba(200,192,174,.5);max-width:500px;margin:0 auto;line-height:2">Every room includes breakfast. Upgrade to Half Board or Full Board for a complete highland experience.</p>
+    </div>
+
+    <!-- Package tiers -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,165,82,.08);margin-bottom:3rem">
+      <div style="background:#0e0c09;padding:2.5rem 2rem;text-align:center">
+        <span style="font-family:var(--sans);font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,165,82,.45);display:block;margin-bottom:.8rem">Bed & Breakfast</span>
+        <div style="font-family:var(--serif);font-size:2.2rem;color:#c9a552;line-height:1;margin-bottom:.4rem">Included</div>
+        <div style="font-size:.75rem;color:rgba(200,192,174,.4);margin-bottom:1.5rem">in all room rates</div>
+        <div style="font-size:.82rem;color:rgba(200,192,174,.52);line-height:1.85">Highland breakfast served daily. Early breakfast available for gorilla trekking guests ($35/adult · $18/child).</div>
+      </div>
+      <div style="background:#111009;padding:2.5rem 2rem;text-align:center;border:1px solid rgba(201,165,82,.15)">
+        <span style="font-family:var(--sans);font-size:.48rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#080805;background:#c9a552;padding:.22rem .75rem;display:inline-block;margin-bottom:.8rem">Half Board+</span>
+        <div style="font-family:var(--serif);font-size:2.2rem;color:#c9a552;line-height:1;margin-bottom:.4rem">+$45<span style="font-size:1rem"> adult</span></div>
+        <div style="font-size:.75rem;color:rgba(200,192,174,.4);margin-bottom:1.5rem">+$23 per child</div>
+        <div style="font-size:.82rem;color:rgba(200,192,174,.52);line-height:1.85">Breakfast + dinner. The most popular upgrade for guests staying two or more nights.</div>
+      </div>
+      <div style="background:#0e0c09;padding:2.5rem 2rem;text-align:center">
+        <span style="font-family:var(--sans);font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,165,82,.45);display:block;margin-bottom:.8rem">Full Board+</span>
+        <div style="font-family:var(--serif);font-size:2.2rem;color:#c9a552;line-height:1;margin-bottom:.4rem">+$90<span style="font-size:1rem"> adult</span></div>
+        <div style="font-size:.75rem;color:rgba(200,192,174,.4);margin-bottom:1.5rem">+$45 per child</div>
+        <div style="font-size:.82rem;color:rgba(200,192,174,.52);line-height:1.85">All meals included breakfast, lunch, and dinner. The complete Grotta Resort culinary experience.</div>
+      </div>
+    </div>
+
+    <!-- Room base rates (meal-package rates hidden until officially confirmed) -->
+    <div style="margin-bottom:3rem">
+      <div style="font-family:var(--sans);font-size:.56rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,165,82,.45);margin-bottom:1.5rem;display:flex;align-items:center;gap:1.2rem">
+        Room Rates per Night
+        <div style="flex:1;height:1px;background:linear-gradient(to right,rgba(201,165,82,.2),transparent)"></div>
+      </div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.78rem">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(201,165,82,.15)">
+              <th style="text-align:left;padding:.8rem 1rem;color:rgba(201,165,82,.5);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.56rem">Room</th>
+              <th style="text-align:center;padding:.8rem 1rem;color:rgba(201,165,82,.5);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.56rem">From / Night</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(201,165,82,.06)">
+              <td style="padding:.9rem 1rem;color:rgba(200,192,174,.7)">Standard</td>
+              <td style="text-align:center;padding:.9rem 1rem;font-family:var(--serif);color:#c9a552">$105</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(201,165,82,.06)">
+              <td style="padding:.9rem 1rem;color:rgba(200,192,174,.7)">King Room</td>
+              <td style="text-align:center;padding:.9rem 1rem;font-family:var(--serif);color:#c9a552">$120</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(201,165,82,.06)">
+              <td style="padding:.9rem 1rem;color:rgba(200,192,174,.7)">King Volcano View</td>
+              <td style="text-align:center;padding:.9rem 1rem;font-family:var(--serif);color:#c9a552">$125</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(201,165,82,.06)">
+              <td style="padding:.9rem 1rem;color:rgba(200,192,174,.7)">King Pool View</td>
+              <td style="text-align:center;padding:.9rem 1rem;font-family:var(--serif);color:#c9a552">$125</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(201,165,82,.06)">
+              <td style="padding:.9rem 1rem;color:rgba(200,192,174,.7)">Junior Suite</td>
+              <td style="text-align:center;padding:.9rem 1rem;font-family:var(--serif);color:#c9a552">$190</td>
+            </tr>
+            <tr>
+              <td style="padding:.9rem 1rem;color:rgba(200,192,174,.7)">Ubuki Cottage</td>
+              <td style="text-align:center;padding:.9rem 1rem;font-family:var(--serif);color:#c9a552">$233</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Individual meal prices -->
+    <div style="margin-bottom:2rem">
+      <div style="font-family:var(--sans);font-size:.56rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,165,82,.45);margin-bottom:1.5rem;display:flex;align-items:center;gap:1.2rem">
+        Individual Meal Prices
+        <div style="flex:1;height:1px;background:linear-gradient(to right,rgba(201,165,82,.2),transparent)"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;background:rgba(201,165,82,.06)">
+        <div style="padding:1.1rem 1.4rem;border-bottom:1px solid rgba(201,165,82,.07);border-right:1px solid rgba(201,165,82,.07);display:flex;justify-content:space-between">
+          <span style="font-size:.82rem;color:rgba(200,192,174,.62)">Breakfast</span>
+          <span style="font-family:var(--serif);color:#c9a552">$35 adult · $18 child</span>
+        </div>
+        <div style="padding:1.1rem 1.4rem;border-bottom:1px solid rgba(201,165,82,.07);display:flex;justify-content:space-between">
+          <span style="font-size:.82rem;color:rgba(200,192,174,.62)">Lunch</span>
+          <span style="font-family:var(--serif);color:#c9a552">$45 adult · $23 child</span>
+        </div>
+        <div style="padding:1.1rem 1.4rem;border-bottom:1px solid rgba(201,165,82,.07);border-right:1px solid rgba(201,165,82,.07);display:flex;justify-content:space-between">
+          <span style="font-size:.82rem;color:rgba(200,192,174,.62)">Dinner</span>
+          <span style="font-family:var(--serif);color:#c9a552">$45 adult · $23 child</span>
+        </div>
+        <div style="padding:1.1rem 1.4rem;border-bottom:1px solid rgba(201,165,82,.07);display:flex;justify-content:space-between">
+          <span style="font-size:.82rem;color:rgba(200,192,174,.62)">Packed Lunch</span>
+          <span style="font-family:var(--serif);color:#c9a552">$35 adult · $18 child</span>
+        </div>
+        <div style="padding:1.1rem 1.4rem;border-right:1px solid rgba(201,165,82,.07);display:flex;justify-content:space-between">
+          <span style="font-size:.82rem;color:rgba(200,192,174,.62)">Early Breakfast</span>
+          <span style="font-family:var(--serif);color:#c9a552">$35 adult · $18 child</span>
+        </div>
+        <div style="padding:1.1rem 1.4rem;display:flex;justify-content:space-between">
+          <span style="font-size:.82rem;color:rgba(200,192,174,.62)">Tea / Coffee Break</span>
+          <span style="font-family:var(--serif);color:#c9a552">$15 adult · $8 child</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seasonal note -->
+    <div style="background:rgba(201,165,82,.04);border-left:2px solid rgba(201,165,82,.25);padding:1.2rem 1.8rem;margin-bottom:1rem">
+      <p style="font-size:.8rem;color:rgba(200,192,174,.5);line-height:1.9"><strong style="color:rgba(201,165,82,.6);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase">Seasonal Pricing Note &nbsp;&nbsp;</strong>Rates may vary during public holidays, long weekends, festive periods, and high-demand dates. Premium pricing and minimum-stay requirements may apply. Final rates are confirmed at booking.</p>
+    </div>
+
+    <!-- Extra person note -->
+    <div style="background:rgba(201,165,82,.04);border-left:2px solid rgba(201,165,82,.25);padding:1.2rem 1.8rem;margin-bottom:1rem">
+      <p style="font-size:.8rem;color:rgba(200,192,174,.5);line-height:1.9"><strong style="color:rgba(201,165,82,.6);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase">Extra Person Charge &nbsp;&nbsp;</strong>An additional $35 per night applies for each guest beyond standard room occupancy.</p>
+    </div>
+
+    <!-- Bonfire note -->
+    <div style="background:rgba(201,165,82,.04);border-left:2px solid rgba(201,165,82,.25);padding:1.2rem 1.8rem">
+      <p style="font-size:.8rem;color:rgba(200,192,174,.5);line-height:1.9"><strong style="color:rgba(201,165,82,.6);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase">Bonfire &nbsp;&nbsp;</strong>Bonfire available subject to weather, occupancy, and prior arrangement.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FINAL CTA ══ -->
+<div style="position:relative;min-height:480px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center">
+  <div style="position:absolute;inset:0;background-image:url('images/DSC03618.JPG');background-size:cover;background-position:center 30%;filter:brightness(.28) saturate(.65)" id="stay-final-bg"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(8,8,5,.4) 0%,rgba(8,8,5,.88) 100%)"></div>
+  <div style="position:relative;z-index:5;max-width:600px;padding:5rem 2rem" class="fade-up">
+    <span style="font-family:var(--sans);font-size:.54rem;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:rgba(201,165,82,.5);display:block;margin-bottom:1.2rem">Reserve Your Stay</span>
+    <h2 style="font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;color:#f0e8d5;line-height:1.04;letter-spacing:-.025em;margin-bottom:1.2rem">The Highland<br>Awaits You</h2>
+    <div style="display:flex;align-items:center;gap:1.2rem;justify-content:center;max-width:200px;margin:0 auto 1.5rem">
+      <div style="flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(201,165,82,.25))"></div>
+      <span style="font-size:.6rem;color:rgba(201,165,82,.4)">✦</span>
+      <div style="flex:1;height:1px;background:linear-gradient(to left,transparent,rgba(201,165,82,.25))"></div>
+    </div>
+    <p style="font-size:.88rem;color:rgba(232,224,208,.45);line-height:2;margin-bottom:2.8rem;max-width:440px;margin-left:auto;margin-right:auto">Every room includes breakfast. Every stay includes the landscape. Some things cannot be replicated — begin yours now.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="booking.html" class="rc-book" style="text-decoration:none"><span>Reserve a Room</span><span class="rc-book-arrow">→</span></a>
+      <button onclick="openCompare()" style="font-family:var(--sans);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(232,224,208,.6);background:transparent;border:1px solid rgba(232,224,208,.22);padding:.95rem 2rem;cursor:pointer;transition:border-color .3s ease,color .3s ease" onmouseover="this.style.borderColor='#c9a552';this.style.color='#c9a552'" onmouseout="this.style.borderColor='rgba(232,224,208,.22)';this.style.color='rgba(232,224,208,.6)'">Compare Rooms</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMPARE MODAL ══ -->
+<div class="compare-modal" id="compare-modal">
+  <div class="compare-inner">
+    <div class="compare-header">
+      <h3>Room Comparison</h3>
+      <button class="compare-close" onclick="closeCompare()">Close ✕</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Standard</th>
+            <th>King Room</th>
+            <th>King Volcano</th>
+            <th>King Pool</th>
+            <th>Junior Suite</th>
+            <th>Ubuki Cottage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Size</td><td>32m²</td><td>44m²</td><td>48m²</td><td>48m²</td><td>64m²</td><td>120m²</td></tr>
+          <tr><td>Guests</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>4</td></tr>
+          <tr><td>Bed</td><td>King</td><td>Oversized King</td><td>Oversized King</td><td>Oversized King</td><td>King + Day Bed</td><td>2× King</td></tr>
+          <tr><td>View</td><td>Garden</td><td>Sunrise</td><td>Volcano</td><td>Pool</td><td>Panoramic</td><td>360°</td></tr>
+          <tr><td>Jacuzzi</td><td><span class="compare-x">✕</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>Gaming</td><td><span class="compare-x">✕</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>Farm Experience</td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>Kids Movie Room</td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>Yoga</td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>Massage Chair</td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>Sauna</td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>Butler Service</td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-x">✕</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr>
+            <td>Price / Night</td>
+            <td><span class="compare-price">$105</span></td>
+            <td><span class="compare-price">$120</span></td>
+            <td><span class="compare-price">$125</span></td>
+            <td><span class="compare-price">$125</span></td>
+            <td><span class="compare-price">$190</span></td>
+            <td><span class="compare-price">$233</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROOM DETAIL MODAL ══ -->
+<div class="room-modal" id="room-modal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="room-modal-inner">
+    <!-- Gallery -->
+    <div class="modal-gallery">
+      <div class="modal-gallery-track" id="modal-gallery-track"></div>
+      <button class="gallery-btn gallery-prev" onclick="galleryPrev()">‹</button>
+      <button class="gallery-btn gallery-next" onclick="galleryNext()">›</button>
+      <div class="modal-gallery-dots" id="modal-dots"></div>
+    </div>
+    <!-- Content -->
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ══ 360° TOUR VIEWER ══ -->
+<dialog class="tour-modal" id="tour-modal" aria-labelledby="tour-modal-title">
+  <div class="tour-modal-bar">
+    <div>
+      <span class="tour-modal-kicker">Step Inside · 360°</span>
+      <h2 class="tour-modal-title" id="tour-modal-title">Room</h2>
+    </div>
+    <div class="tour-modal-actions">
+      <a class="rc-book" data-tour-book href="booking.html"><span>Book Now</span><span class="rc-book-arrow" aria-hidden="true">→</span></a>
+      <button type="button" class="tour-modal-close" data-tour-close aria-label="Close the 360° tour"><span>Close</span><span aria-hidden="true">✕</span></button>
+    </div>
+  </div>
+  <div class="tour-modal-stage" data-state="loading">
+    <div class="tour-modal-frame"></div>
+    <div class="tour-modal-loader" aria-hidden="true">
+      <img class="tour-modal-poster" alt="" decoding="async">
+      <span class="tour-modal-kicker">Preparing your private tour</span>
+      <p data-tour-loading-name>Room</p>
+      <span class="tour-modal-line"></span>
+    </div>
+    <div class="tour-modal-fallback" hidden>
+      <p class="tour-modal-fallback-title">The 360° tour could not be opened just now.</p>
+      <p>Please check your connection and try again, or open the tour in a new tab.</p>
+      <div class="tour-modal-fallback-actions">
+        <button type="button" class="rc-book" data-tour-retry><span>Try Again</span><span class="rc-book-arrow" aria-hidden="true">→</span></button>
+        <a class="rc-details-btn" data-tour-direct href="#" target="_blank" rel="noopener">Open in a New Tab ↗</a>
+        <button type="button" class="rc-details-btn" data-tour-close>Back to Rooms</button>
+      </div>
+    </div>
+    <p class="tour-modal-announce" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+  </div>
+</dialog>
+
+<div id="footer-holder"></div>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+// ── Room data ─────────────────────────────────────────────────
+// `price` is the public "From" rate: the Base Rate (USD/night) from the official room-rate sheet
+// valid 24/09/2026–17/09/2028. OTA and Christmas rates are not displayed on this site.
+// `tour` is the room's Kuula 360° link; rooms without one show no tour actions until the media team supplies it.
+const roomData = {
+  standard: {
+    name: 'Standard Room', label: 'The Essential',
+    subtitle: 'Where simplicity becomes a statement.',
+    price: '$105', tagline: 'Crafted calm, from floor to sky.',
+    tour: 'https://kuula.co/share/collection/7dYf6?logo=-1&info=0&fs=1&vr=1&sd=1&thumbs=1',
+    guests: '2', size: '32m²', bed: 'King', view: 'Garden',
+    desc: 'Crafted from local stone and reclaimed wood, with floor-to-ceiling windows framing misty highland mornings. Every material in this room was chosen with restraint and intention. The light changes slowly here — and that is precisely the point.',
+    amenities: ['King Bed', 'Rain Shower', 'Wi-Fi', 'Garden View', 'In-room Safe', 'Air Conditioning', 'Smart TV', 'Minibar', 'Bathrobes & Slippers', 'Nightly Turndown'],
+    images: [
+      'images/DSC03400.JPG',
+      'images/DSC03590.JPG',
+      'images/DSC03444.JPG',
+    ]
+  },
+  king: {
+    name: 'King Room', label: 'Elevated Comfort',
+    subtitle: 'Space to breathe. Time to linger.',
+    price: '$120', tagline: 'More room for what matters.',
+    guests: '2', size: '44m²', bed: 'Oversized King', view: 'Sunrise',
+    desc: 'A separate lounge area creates natural space to unwind after a day in the highlands. Enhanced amenities and a generous footprint make this the choice for guests who refuse to rush. The windows face east — wake to light before the world does. Travelling as a family? A family configuration of connecting King Rooms may be requested with your reservation, subject to confirmation and availability.',
+    amenities: ['Oversized King Bed', 'Lounge Area', 'Minibar', 'Rainfall Shower', 'Jacuzzi Access', 'Gaming', 'Wi-Fi', 'Smart TV', 'In-room Safe', 'Air Conditioning', 'Bathrobes & Slippers', 'Nightly Turndown'],
+    images: [
+      'images/nkingroom.png',
+      'images/kingroom.png',
+    ]
+  },
+  king_volcano: {
+    name: 'King Volcano View', label: 'The Volcano Vista',
+    subtitle: 'Wake to ancient peaks and highland mist.',
+    price: '$125', tagline: 'The volcano at your window.',
+    tour: 'https://kuula.co/share/collection/7dYfN?logo=-1&info=0&fs=1&vr=1&sd=1&thumbs=1',
+    guests: '2', size: '48m²', bed: 'Oversized King', view: 'Volcano Panorama',
+    desc: 'Wake to panoramic mist rolling over the Virunga volcanic peaks. Floor-to-ceiling windows frame one of Rwanda\'s most dramatic landscapes — a view that shifts with every hour of light and never becomes ordinary.',
+    amenities: ['Oversized King Bed', 'Volcano Panorama', 'Jacuzzi Access', 'Gaming', 'Minibar', 'Wi-Fi', 'Smart TV', 'Air Conditioning', 'Bathrobes & Slippers', 'Nightly Turndown'],
+    images: [
+      'images/DSC03527.JPG',
+      'images/DSC03420.JPG',
+      'images/DSC03706.JPG',
+    ]
+  },
+  king_pool: {
+    name: 'King Pool View', label: 'The Pool Vista',
+    subtitle: 'Stillness, water, and highland light.',
+    price: '$125', tagline: 'Morning light across still water.',
+    tour: 'https://kuula.co/share/collection/7dYG4?logo=-1&info=0&fs=1&vr=1&sd=1&initload=1&thumbs=1',
+    guests: '2', size: '48m²', bed: 'Oversized King', view: 'Pool & Highlands',
+    desc: 'Overlooking the resort pool with the highland landscape stretching beyond. Morning light across the water, evenings of perfect stillness. A room designed for unhurried living at altitude.',
+    amenities: ['Oversized King Bed', 'Pool View', 'Jacuzzi Access', 'Gaming', 'Minibar', 'Wi-Fi', 'Smart TV', 'Air Conditioning', 'Bathrobes & Slippers', 'Nightly Turndown'],
+    images: [
+      'images/DSC03444.JPG',
+      'images/DSC03527.JPG',
+      'images/DSC03420.JPG',
+    ]
+  },
+  junior_suite: {
+    name: 'Junior Suite', label: 'Refined Grandeur',
+    subtitle: 'Hand-selected. Bespoke. Unforgettable.',
+    price: '$190', tagline: 'Every detail, considered.',
+    tour: 'https://kuula.co/share/collection/7dY08?logo=-1&info=0&fs=1&vr=1&sd=1&initload=1&thumbs=1',
+    guests: '3', size: '64m²', bed: 'King + Day Bed', view: 'Panoramic',
+    desc: 'Hand-selected materials, stone finishes, and bespoke furnishings define every corner of this extraordinary space. Separate sleeping and lounging quarters create a private world within the resort. Includes yoga access, farm experience, and full wellness facilities.',
+    amenities: ['King Bed + Day Bed', 'Stone Bath', 'Separate Lounge', 'Yoga Access', 'Farm Experience', 'Jacuzzi Access', 'Butler Call', 'Wi-Fi', 'Smart TV', 'Welcome Champagne'],
+    images: [
+      'images/DSC03542.JPG',
+      'images/DSC03527.JPG',
+      'images/DSC03420.JPG',
+    ]
+  },
+  ubuki_cottage: {
+    name: 'Ubuki Cottage', label: 'The Pinnacle',
+    subtitle: "Grotta Resort's  most immersive expression of luxury.",
+    price: '$233', tagline: 'Nothing withheld. Nothing ordinary.',
+    tour: 'https://kuula.co/share/collection/7dYGH?logo=-1&info=0&fs=1&vr=1&sd=1&thumbs=1',
+    guests: '4', size: '120m²', bed: '2× King Beds', view: '360° Highland',
+    desc: "Jacuzzi access, two bedrooms, and dedicated butler service. Includes massage chair, sauna access, and the complete wellness experience. This is not a room — it is a residence. Nothing in the Grotta Resort inventory surpasses what is offered here.",
+    amenities: ['2× King Beds', 'Jacuzzi Access', 'Butler Service', 'Massage Chair', 'Sauna Access', 'Stone Bath', 'Yoga Access', 'Farm Experience', 'Multiple Smart TVs', 'Welcome Hamper'],
+    images: [
+      'images/DSC03706.JPG',
+      'images/DSC03542.JPG',
+      'images/DSC03527.JPG',
+    ]
+  }
+};
+
+// ── Modal ─────────────────────────────────────────────────────
+let currentSlide = 0;
+let currentRoom = null;
+
+function openModal(roomKey) {
+  const room = roomData[roomKey];
+  currentRoom = roomKey;
+  currentSlide = 0;
+
+  // Gallery
+  const track = document.getElementById('modal-gallery-track');
+  const dots = document.getElementById('modal-dots');
+  track.innerHTML = room.images.map(src =>
+    `<div class="modal-gallery-slide"><img src="${src}" alt="${room.name}"></div>`
+  ).join('');
+  dots.innerHTML = room.images.map((_, i) =>
+    `<div class="gallery-dot ${i===0?'active':''}" onclick="goToSlide(${i})"></div>`
+  ).join('');
+
+  // Content
+  document.getElementById('modal-content').innerHTML = `
+    <span class="label">${room.label}</span>
+    <h2>${room.name}</h2>
+    <span class="modal-tagline">${room.tagline}</span>
+    <div class="modal-highlights">
+      <div class="modal-highlight">
+        <span class="modal-highlight-icon" style="font-size:.55rem;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,165,82,.5);display:block;margin-bottom:.4rem">Guests</span>
+        <span class="modal-highlight-value">${room.guests}</span>
+        <span class="modal-highlight-label">Guests</span>
+      </div>
+      <div class="modal-highlight">
+        <span class="modal-highlight-icon" style="font-size:.55rem;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,165,82,.5);display:block;margin-bottom:.4rem">Size</span>
+        <span class="modal-highlight-value">${room.size}</span>
+        <span class="modal-highlight-label">Room Size</span>
+      </div>
+      <div class="modal-highlight">
+        <span class="modal-highlight-icon" style="font-size:.55rem;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,165,82,.5);display:block;margin-bottom:.4rem">Bed</span>
+        <span class="modal-highlight-value" style="font-size:.9rem">${room.bed}</span>
+        <span class="modal-highlight-label">Bed Type</span>
+      </div>
+      <div class="modal-highlight">
+        <span class="modal-highlight-icon" style="font-size:.55rem;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,165,82,.5);display:block;margin-bottom:.4rem">View</span>
+        <span class="modal-highlight-value" style="font-size:.85rem">${room.view}</span>
+        <span class="modal-highlight-label">View</span>
+      </div>
+    </div>
+    <div class="modal-divider"></div>
+    <p class="modal-desc">${room.desc}</p>
+    <div class="modal-amenities">
+      ${room.amenities.map(a => `<div class="modal-amenity">${a}</div>`).join('')}
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-price-row">
+      <div>
+        <div class="modal-price">${room.price}</div>
+        <span class="modal-price-label">per night · taxes included</span>
+      </div>
+      <a href="booking.html" class="rc-book" style="text-decoration:none;">
+        <span>Book This Room</span><span class="rc-book-arrow">→</span>
+      </a>
+    </div>
+  `;
+
+  document.getElementById('room-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('room-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function goToSlide(i) {
+  currentSlide = i;
+  const track = document.getElementById('modal-gallery-track');
+  track.style.transform = `translateX(-${i * 100}%)`;
+  document.querySelectorAll('.gallery-dot').forEach((d, idx) => {
+    d.classList.toggle('active', idx === i);
+  });
+}
+
+function galleryPrev() {
+  const room = roomData[currentRoom];
+  const total = room ? room.images.length : 1;
+  goToSlide((currentSlide - 1 + total) % total);
+}
+function galleryNext() {
+  const room = roomData[currentRoom];
+  const total = room ? room.images.length : 1;
+  goToSlide((currentSlide + 1) % total);
+}
+
+// Close on backdrop
+document.getElementById('room-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ── Compare ───────────────────────────────────────────────────
+function openCompare() {
+  document.getElementById('compare-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCompare() {
+  document.getElementById('compare-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('compare-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeCompare();
+});
+
+
+// ── Scroll reveal ─────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.documentElement.classList.add('rc-anim');
+document.querySelectorAll('.rc-wrap').forEach(card => {
+  card.style.transition =
+    'opacity .85s cubic-bezier(.25,.46,.45,.94), transform .85s cubic-bezier(.25,.46,.45,.94), filter .55s ease';
+  revealObs.observe(card);
+});
+
+// ── Parallax ──────────────────────────────────────────────────
+const stayHeroBg = document.getElementById('stay-hero-bg');
+const stayQuoteBg = document.getElementById('stay-quote-bg');
+const stayFinalBg = document.getElementById('stay-final-bg');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (stayHeroBg) stayHeroBg.style.transform = `translateY(${y * 0.22}px)`;
+  if (stayQuoteBg) {
+    const el = stayQuoteBg.parentElement;
+    const r = el.getBoundingClientRect();
+    stayQuoteBg.style.transform = `translateY(${(window.innerHeight/2 - r.top - r.height/2) * .15}px)`;
+  }
+  if (stayFinalBg) {
+    const el = stayFinalBg.parentElement;
+    const r = el.getBoundingClientRect();
+    stayFinalBg.style.transform = `translateY(${(window.innerHeight/2 - r.top - r.height/2) * .14}px)`;
+  }
+}, { passive: true });
+
+// ── Keyboard close ────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeCompare(); }
+});
+</script>
+<script>
+// ── 360° tours, opened from each room card ────────────────────
+// A room shows tour actions only when its roomData entry has a `tour` URL;
+// add the media team's Kuula link there and the card picks it up.
+(function () {
+  const modal = document.getElementById('tour-modal');
+  if (!modal || typeof roomData === 'undefined') return;
+
+  // A cross-origin iframe cannot report whether Kuula rendered, so the viewer is revealed only once
+  // its document has loaded AND kuula.co has answered a lightweight reachability request.
+  const READY_TIMEOUT = 15000;
+  const SETTLE_DELAY = 450;
+  const REACHABILITY_URL = 'https://kuula.co/favicon.ico';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const stage = modal.querySelector('.tour-modal-stage');
+  const frame = modal.querySelector('.tour-modal-frame');
+  const fallback = modal.querySelector('.tour-modal-fallback');
+  const poster = modal.querySelector('.tour-modal-poster');
+  const title = modal.querySelector('#tour-modal-title');
+  const loadingName = modal.querySelector('[data-tour-loading-name]');
+  const book = modal.querySelector('[data-tour-book]');
+  const direct = modal.querySelector('[data-tour-direct]');
+  const retryBtn = modal.querySelector('[data-tour-retry]');
+  const closeBtn = modal.querySelector('.tour-modal-close');
+  const announcer = modal.querySelector('.tour-modal-announce');
+
+  let current = null, iframe = null, attempt = 0, timers = [], probe = null, opener = null;
+
+  function onOffline() { fail(attempt); }
+
+  // Ends the current attempt: any late callback carrying an older token is ignored.
+  function endAttempt() {
+    attempt++;
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (probe) { probe.abort(); probe = null; }
+    window.removeEventListener('offline', onOffline);
+    if (iframe) { iframe.src = 'about:blank'; iframe.remove(); iframe = null; }
+  }
+
+  function fail(token) {
+    if (token !== attempt || !current) return;
+    endAttempt();
+    stage.dataset.state = 'error';
+    fallback.hidden = false;
+    announcer.textContent = 'The 360° tour of the ' + roomData[current].name + ' could not be opened.';
+    retryBtn.focus({ preventScroll: true });
+  }
+
+  function load() {
+    endAttempt();
+    const token = attempt;
+    const room = roomData[current];
+    stage.dataset.state = 'loading';
+    fallback.hidden = true;
+    announcer.textContent = 'Preparing the 360° tour of the ' + room.name + '.';
+    if (navigator.onLine === false) { fail(token); return; }
+
+    let loaded = false, reachable = false;
+    const maybeReveal = () => {
+      if (token !== attempt || !loaded || !reachable) return;
+      timers.push(setTimeout(() => {
+        if (token !== attempt) return;
+        timers.forEach(clearTimeout); timers = [];
+        window.removeEventListener('offline', onOffline);
+        stage.dataset.state = 'ready';
+        announcer.textContent = 'Showing the 360° tour of the ' + room.name + '.';
+      }, SETTLE_DELAY));
+    };
+
+    iframe = document.createElement('iframe');
+    iframe.title = '360° virtual tour of the ' + room.name + ': drag to look around, zoom, and move between viewpoints';
+    iframe.allow = 'xr-spatial-tracking; gyroscope; accelerometer; fullscreen';
+    iframe.allowFullscreen = true;
+    iframe.setAttribute('frameborder', '0');
+    iframe.addEventListener('load', () => { loaded = true; maybeReveal(); }, { once: true });
+    iframe.src = room.tour;
+    frame.appendChild(iframe);
+
+    probe = new AbortController();
+    fetch(REACHABILITY_URL, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: probe.signal })
+      .then(() => { if (token === attempt) { reachable = true; maybeReveal(); } })
+      .catch(err => { if (err.name !== 'AbortError') fail(token); });
+
+    window.addEventListener('offline', onOffline);
+    timers.push(setTimeout(() => fail(token), READY_TIMEOUT));
+  }
+
+  function open(key, trigger) {
+    const room = roomData[key];
+    if (!room || !room.tour) return;
+    current = key;
+    opener = trigger || document.activeElement;
+    title.textContent = room.name;
+    loadingName.textContent = room.name;
+    const img = document.querySelector(`.rc-wrap[data-room="${key}"] .rc-img img`);
+    if (img) poster.src = img.getAttribute('src'); else poster.removeAttribute('src');
+    const bookLink = document.getElementById('book-' + key);
+    if (bookLink) book.href = bookLink.href;
+    book.setAttribute('aria-label', 'Book Now: ' + room.name);
+    direct.href = room.tour;
+
+    modal.showModal();
+    document.body.classList.add('stay-tour-live');
+    closeBtn.focus({ preventScroll: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('is-shown')));
+    load();
+  }
+
+  function close() {
+    if (!modal.open) return;
+    endAttempt();
+    modal.classList.remove('is-shown');
+    const finish = () => {
+      modal.close();
+      document.body.classList.remove('stay-tour-live');
+      stage.dataset.state = 'loading';
+      current = null;
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+    };
+    if (reduceMotion.matches) finish(); else setTimeout(finish, 500);
+  }
+
+  // Escape: let the closing transition play instead of the dialog's instant close.
+  modal.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  modal.querySelectorAll('[data-tour-close]').forEach(b => b.addEventListener('click', close));
+  retryBtn.addEventListener('click', load);
+  window.addEventListener('pagehide', () => { if (modal.open) { endAttempt(); modal.close(); } });
+
+  // Give every room that has a tour its 360° actions; other cards keep their existing actions.
+  document.querySelectorAll('.rc-wrap[data-room]').forEach(card => {
+    const key = card.dataset.room;
+    const room = roomData[key];
+    if (!room || !room.tour) return;
+
+    const overlay = card.querySelector('.rc-img-hover-overlay');
+    const photoBtn = document.createElement('button');
+    photoBtn.type = 'button';
+    photoBtn.className = 'rc-img-tour';
+    photoBtn.setAttribute('aria-label', 'Step inside the ' + room.name + ' in 360°');
+    photoBtn.innerHTML = '<span class="rc-img-tour-ring" aria-hidden="true">360°</span><span class="rc-img-tour-label" aria-hidden="true">Step Inside</span>';
+    photoBtn.addEventListener('click', () => open(key, photoBtn));
+    if (overlay) overlay.replaceWith(photoBtn); else card.querySelector('.rc-img').appendChild(photoBtn);
+
+    const details = card.querySelector('.rc-details-btn');
+    const tourBtn = document.createElement('button');
+    tourBtn.type = 'button';
+    tourBtn.className = 'rc-tour-btn';
+    tourBtn.setAttribute('aria-label', 'Explore the ' + room.name + ' in 360°');
+    tourBtn.innerHTML = '<span class="rc-tour-btn-glyph" aria-hidden="true"></span><span>Explore in 360°</span>';
+    tourBtn.addEventListener('click', () => open(key, tourBtn));
+    if (details) details.replaceWith(tourBtn);
+  });
+})();
+</script>
+</body>
+</html>
+   

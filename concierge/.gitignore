@@ -1,0 +1,4 @@
+# Never commit a real configuration, credentials or runtime data
+config/config.php
+config/*.local.php
+var/

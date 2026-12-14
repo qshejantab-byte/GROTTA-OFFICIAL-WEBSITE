@@ -1,0 +1,261 @@
+{
+ "meta": {
+  "kb_version": "0.2.0-draft",
+  "source_sha256": "f0a0331600991041d891a7bd42a4b48dc3cec0679e1e1b7c2a65e7e41fa800e1"
+ },
+ "journeys": [
+  {
+   "id": "wellness-escape",
+   "name": "The Wellness Escape",
+   "short": "Wellness Escape",
+   "label": "At Grotta Resort",
+   "nights": "2–4 nights",
+   "price_display": "From $210 per night",
+   "permit_excluded": false,
+   "note": null,
+   "description": "Sauna at dawn. Pool in the morning stillness. Yoga in the mist. Slow meals designed around nourishment. A recalibration disguised as a holiday.",
+   "inclusions": [
+    {
+     "text": "Infra-red sauna + outdoor jacuzzi",
+     "kind": "catalogued",
+     "catalogue_ids": [
+      "infrared-sauna",
+      "pool-jacuzzi"
+     ],
+     "status": "pending",
+     "unverified_parts": []
+    },
+    {
+     "text": "Guided yoga & meditation",
+     "kind": "not-in-catalogue",
+     "catalogue_ids": [],
+     "status": "UNVERIFIED",
+     "unverified_parts": []
+    },
+    {
+     "text": "King or Deluxe Room",
+     "kind": "accommodation",
+     "catalogue_ids": [],
+     "status": "pending",
+     "unverified_parts": []
+    }
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 124
+   }
+  },
+  {
+   "id": "wildlife-explorer",
+   "name": "The Wildlife Explorer",
+   "short": "Wildlife Explorer",
+   "label": "Beyond Grotta Resort",
+   "nights": "3–5 nights",
+   "price_display": "From $325 per night",
+   "permit_excluded": true,
+   "note": "Gorilla trekking permit not included",
+   "description": "Gorilla trekking at dawn. Golden monkey encounters. Cave exploration. E-bike trails. Recovery at Grotta Resort each evening.",
+   "inclusions": [
+    {
+     "text": "Gorilla trek + permit assistance",
+     "kind": "catalogued",
+     "catalogue_ids": [
+      "gorilla-trekking"
+     ],
+     "status": "pending",
+     "unverified_parts": []
+    },
+    {
+     "text": "Cave exploration + E-bike",
+     "kind": "catalogued",
+     "catalogue_ids": [
+      "cave-exploration",
+      "ebike-tour"
+     ],
+     "status": "pending",
+     "unverified_parts": []
+    },
+    {
+     "text": "Deluxe or Executive Room",
+     "kind": "accommodation",
+     "catalogue_ids": [],
+     "status": "pending",
+     "unverified_parts": []
+    }
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 129
+   }
+  },
+  {
+   "id": "romance-journey",
+   "name": "The Romance Journey",
+   "short": "Romance Journey",
+   "label": "For Two",
+   "nights": "2–4 nights",
+   "price_display": "From $260 per couple/night",
+   "permit_excluded": false,
+   "note": null,
+   "description": "Private firelit evenings. Cave dinner. Jacuzzi under open sky. Sunrise on the volcano. Everything for two people to be entirely present.",
+   "inclusions": [
+    {
+     "text": "Private cave dinner",
+     "kind": "not-in-catalogue",
+     "catalogue_ids": [],
+     "status": "UNVERIFIED",
+     "unverified_parts": []
+    },
+    {
+     "text": "Rooftop stargazing + jacuzzi",
+     "kind": "not-in-catalogue",
+     "catalogue_ids": [],
+     "status": "UNVERIFIED",
+     "unverified_parts": []
+    },
+    {
+     "text": "King Volcano or Pool View",
+     "kind": "accommodation",
+     "catalogue_ids": [],
+     "status": "pending",
+     "unverified_parts": []
+    }
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 134
+   }
+  },
+  {
+   "id": "family-discovery",
+   "name": "The Family Discovery",
+   "short": "Family Discovery",
+   "label": "For Families",
+   "nights": "3–5 nights",
+   "price_display": "From $176 per night",
+   "permit_excluded": false,
+   "note": null,
+   "description": "Farm mornings. Garden walks. Cinema nights. Cave exploration. Something for everyone — all in one highland world.",
+   "inclusions": [
+    {
+     "text": "Farm experience + cave exploration",
+     "kind": "catalogued",
+     "catalogue_ids": [
+      "farm-experience",
+      "cave-exploration"
+     ],
+     "status": "pending",
+     "unverified_parts": []
+    },
+    {
+     "text": "Movie room + game room",
+     "kind": "partly-catalogued",
+     "catalogue_ids": [
+      "movie-room"
+     ],
+     "status": "pending",
+     "unverified_parts": [
+      "game room"
+     ]
+    },
+    {
+     "text": "Family or Deluxe Room",
+     "kind": "accommodation",
+     "catalogue_ids": [],
+     "status": "pending",
+     "unverified_parts": []
+    }
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 139
+   }
+  },
+  {
+   "id": "adventure-journey",
+   "name": "The Adventure Journey",
+   "short": "Adventure Journey",
+   "label": "Active",
+   "nights": "3–5 nights",
+   "price_display": "From $176 per night",
+   "permit_excluded": false,
+   "note": null,
+   "description": "Volcano sunrise hikes. E-bike trails. Kayaking. Sunset cliffside moments. The landscape moved through, not just looked at.",
+   "inclusions": [
+    {
+     "text": "Volcano hiking + E-bike tours",
+     "kind": "catalogued",
+     "catalogue_ids": [
+      "volcano-hiking",
+      "ebike-tour"
+     ],
+     "status": "pending",
+     "unverified_parts": []
+    },
+    {
+     "text": "Kayaking + sunset trails",
+     "kind": "catalogued",
+     "catalogue_ids": [
+      "kayaking",
+      "sunset-trails"
+     ],
+     "status": "pending",
+     "unverified_parts": []
+    },
+    {
+     "text": "King or Deluxe Room",
+     "kind": "accommodation",
+     "catalogue_ids": [],
+     "status": "pending",
+     "unverified_parts": []
+    }
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 144
+   }
+  },
+  {
+   "id": "ultimate-rwanda",
+   "name": "The Ultimate Rwanda",
+   "short": "Ultimate Rwanda",
+   "label": "The Complete Experience",
+   "nights": "5–7 nights",
+   "price_display": "From $325, custom quote",
+   "permit_excluded": true,
+   "note": "Gorilla trekking permit not included",
+   "description": "Everything. Gorillas. Volcanoes. Culture. Wellness. Cuisine. Fire. Rwanda as a complete world, curated from your highland basecamp.",
+   "inclusions": [
+    {
+     "text": "Gorilla trek + cultural immersion",
+     "kind": "partly-catalogued",
+     "catalogue_ids": [
+      "gorilla-trekking"
+     ],
+     "status": "pending",
+     "unverified_parts": [
+      "cultural immersion"
+     ]
+    },
+    {
+     "text": "Full wellness programme",
+     "kind": "not-in-catalogue",
+     "catalogue_ids": [],
+     "status": "UNVERIFIED",
+     "unverified_parts": []
+    },
+    {
+     "text": "Executive Room",
+     "kind": "accommodation",
+     "catalogue_ids": [],
+     "status": "pending",
+     "unverified_parts": []
+    }
+   ],
+   "source": {
+    "file": "js/experiences-data.js",
+    "line": 149
+   }
+  }
+ ]
+}

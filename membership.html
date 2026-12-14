@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership — GROTTA RESORT</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════
+   MEMBERSHIP — Cinematic Lifestyle
+   Volcanic luxury · quiet belonging
+══════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #080805;
+  color: #e8e0d0;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  pointer-events: none; opacity: .55;
+}
+
+.reveal {
+  opacity: 0; transform: translateY(34px);
+  transition: opacity .95s cubic-bezier(.25,.46,.45,.94),
+              transform .95s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal.from-left  { transform: translateX(-42px); }
+.reveal.from-right { transform: translateX(42px); }
+.reveal.visible    { opacity: 1 !important; transform: translate(0,0) !important; }
+.reveal.d1 { transition-delay: .1s; }
+.reveal.d2 { transition-delay: .22s; }
+.reveal.d3 { transition-delay: .34s; }
+.reveal.d4 { transition-delay: .46s; }
+
+.mb-label {
+  font-family: 'Jost', sans-serif;
+  font-size: .55rem; font-weight: 500;
+  letter-spacing: .38em; text-transform: uppercase;
+  color: rgba(201,165,82,.48); display: block; margin-bottom: .9rem;
+}
+.mb-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 300; color: #e8e0d0;
+  line-height: 1.06; letter-spacing: -.02em;
+}
+.mb-rule {
+  width: 2rem; height: 1px;
+  background: rgba(201,165,82,.28); margin: 1.3rem 0;
+}
+.mb-body {
+  font-size: .9rem; font-weight: 300;
+  color: rgba(232,224,208,.52); line-height: 2.1;
+}
+.mb-ornament {
+  display: flex; align-items: center; gap: 1.2rem;
+  justify-content: center; margin: 2rem auto;
+  max-width: 220px;
+}
+.mb-ornament::before, .mb-ornament::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,165,82,.22));
+}
+.mb-ornament::after { background: linear-gradient(to left, transparent, rgba(201,165,82,.22)); }
+.mb-ornament-dot { font-size: .6rem; color: rgba(201,165,82,.38); }
+
+.mb-btn-gold {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font-family: 'Jost', sans-serif; font-size: .58rem;
+  font-weight: 500; letter-spacing: .24em; text-transform: uppercase;
+  color: #080805; background: #c9a552;
+  border: none; cursor: pointer; padding: 1.1rem 2.6rem;
+  position: relative; overflow: hidden;
+  transition: transform .25s ease, box-shadow .3s ease;
+  text-decoration: none;
+}
+.mb-btn-gold::before {
+  content: ''; position: absolute; inset: 0;
+  background: #e2c97e; transform: scaleX(0);
+  transform-origin: left; transition: transform .4s cubic-bezier(.25,.46,.45,.94); z-index: 0;
+}
+.mb-btn-gold span { position: relative; z-index: 1; }
+.mb-btn-gold:hover::before { transform: scaleX(1); }
+.mb-btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(201,165,82,.3); }
+
+.mb-btn-outline {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font-family: 'Jost', sans-serif; font-size: .58rem;
+  font-weight: 400; letter-spacing: .24em; text-transform: uppercase;
+  color: rgba(232,224,208,.7); background: transparent;
+  border: 1px solid rgba(232,224,208,.28); cursor: pointer;
+  padding: 1.05rem 2.4rem; text-decoration: none;
+  transition: border-color .3s ease, color .3s ease, transform .25s ease;
+}
+.mb-btn-outline:hover { border-color: #c9a552; color: #c9a552; transform: translateY(-2px); }
+
+.mb-hero {
+  position: relative; height: 100vh; min-height: 680px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; text-align: center;
+}
+
+.mb-hero-bg {
+  position: absolute; inset: -5%;
+  background-image: url('images/Gemini_Generated_Image_4ykw4y4ykw4y4ykw.png');
+  background-size: cover; background-position: center 35%;
+  filter: brightness(.4) saturate(.72);
+  animation: mb-ken 28s cubic-bezier(.25,.46,.45,.94) forwards;
+  will-change: transform;
+}
+@keyframes mb-ken {
+  from { transform: scale(1.07); }
+  to   { transform: scale(1); }
+}
+
+.mb-hero-overlay {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90% 65% at 50% 45%,
+      rgba(201,130,40,.05) 0%, transparent 60%),
+    linear-gradient(to bottom,
+      rgba(8,8,5,.3) 0%,
+      rgba(8,8,5,.08) 28%,
+      rgba(8,8,5,.55) 68%,
+      rgba(8,8,5,1) 100%);
+}
+
+.mb-hero-bloom {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 55%,
+    rgba(201,160,80,.04) 0%, transparent 65%);
+  animation: mb-bloom 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes mb-bloom {
+  from { opacity: .5; transform: scale(1); }
+  to   { opacity: 1; transform: scale(1.06); }
+}
+
+.mb-hero-content {
+  position: relative; z-index: 10;
+  max-width: 740px; padding: 0 2rem;
+}
+.mb-hero-content .mb-label {
+  opacity: 0; animation: mb-up .85s ease .35s forwards;
+  margin-bottom: 1.5rem;
+}
+.mb-hero-content h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  font-weight: 300; color: #f0e8d5;
+  line-height: 1.02; letter-spacing: -.03em;
+  margin-bottom: 1.2rem;
+  opacity: 0; transform: translateY(26px);
+  animation: mb-rise 1.1s cubic-bezier(.34,1.06,.64,1) .55s forwards;
+}
+.mb-hero-sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-weight: 300; font-style: italic;
+  color: rgba(232,224,208,.58); margin-bottom: .9rem; display: block;
+  opacity: 0; filter: blur(3px);
+  animation: mb-blur .9s ease .95s forwards;
+}
+.mb-hero-desc {
+  font-size: .9rem; color: rgba(232,224,208,.45);
+  line-height: 2; max-width: 460px; margin: 0 auto 3rem;
+  opacity: 0; animation: mb-blur .9s ease 1.2s forwards;
+}
+.mb-hero-ctas {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: mb-up .8s ease 1.6s forwards;
+}
+
+@keyframes mb-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes mb-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes mb-blur {
+  from { opacity: 0; filter: blur(3px); transform: translateY(8px); }
+  to   { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+.mb-hero-scroll {
+  position: absolute; bottom: 2.2rem; left: 50%;
+  transform: translateX(-50%); z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  opacity: 0; animation: mb-up .8s ease 2.1s forwards;
+}
+.mb-hero-scroll span {
+  font-family: 'Jost', sans-serif; font-size: .5rem;
+  letter-spacing: .32em; text-transform: uppercase;
+  color: rgba(201,165,82,.32);
+}
+.mb-scroll-line {
+  width: 1px; height: 38px;
+  background: linear-gradient(to bottom, rgba(201,165,82,.38), transparent);
+  animation: mb-scroll 2.4s ease-in-out infinite;
+}
+@keyframes mb-scroll {
+  0%,100% { opacity: .4; transform: scaleY(1); transform-origin: top; }
+  50% { opacity: .8; transform: scaleY(1.18); }
+}
+
+.mb-purpose {
+  background: #080805; padding: 9rem 0;
+  position: relative; overflow: hidden;
+}
+.mb-purpose::before {
+  content: ''; position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(201,165,82,.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.mb-purpose-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: center;
+}
+
+.mb-purpose-text .mb-title { margin-bottom: 1.4rem; }
+.mb-purpose-text .mb-body { margin-bottom: 1.8rem; }
+
+.mb-concepts { display: flex; flex-direction: column; gap: 1px; background: rgba(201,165,82,.08); }
+.mb-concept {
+  background: #0e0c09; padding: 1.8rem 2rem;
+  display: flex; gap: 1.4rem; align-items: flex-start;
+  transition: background .35s ease;
+}
+.mb-concept:hover { background: #131109; }
+.mb-concept-icon {
+  font-size: 1.2rem; flex-shrink: 0;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(201,165,82,.15); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .35s ease;
+}
+.mb-concept:hover .mb-concept-icon { border-color: rgba(201,165,82,.35); }
+.mb-concept-body {}
+.mb-concept-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.05rem; font-weight: 400; color: #e8e0d0;
+  margin-bottom: .3rem; transition: color .3s ease;
+}
+.mb-concept:hover .mb-concept-title { color: #fff; }
+.mb-concept-desc {
+  font-size: .78rem; color: rgba(200,192,174,.45);
+  line-height: 1.8; transition: color .3s ease;
+}
+.mb-concept:hover .mb-concept-desc { color: rgba(200,192,174,.65); }
+
+.mb-purpose-img {
+  position: relative; height: 520px; overflow: hidden;
+}
+.mb-purpose-img img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.65) saturate(.8);
+  transition: transform 1.4s cubic-bezier(.25,.46,.45,.94);
+}
+.mb-purpose-img:hover img { transform: scale(1.04); }
+.mb-purpose-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(8,8,5,.2) 0%, transparent 55%),
+              linear-gradient(to bottom, transparent 50%, rgba(8,8,5,.5) 100%);
+  pointer-events: none;
+}
+.mb-purpose-img::before {
+  content: ''; position: absolute; bottom: 0; right: 0;
+  width: 48px; height: 48px;
+  border-right: 1px solid rgba(201,165,82,.3);
+  border-bottom: 1px solid rgba(201,165,82,.3);
+  z-index: 2; pointer-events: none;
+}
+
+.mb-included {
+  background: #0a0906; padding: 8rem 0;
+  position: relative;
+}
+.mb-included::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,165,82,.12) 30%, rgba(201,165,82,.12) 70%, transparent);
+}
+
+.mb-included-header {
+  text-align: center; max-width: 560px;
+  margin: 0 auto 5rem; padding: 0 2rem;
+}
+.mb-included-header .mb-rule { margin: 1.2rem auto; }
+
+.mb-access-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: rgba(201,165,82,.08);
+  max-width: 1400px; margin: 0 auto;
+}
+
+.mb-access-card {
+  position: relative; min-height: 520px;
+  overflow: hidden; cursor: default;
+  display: flex; align-items: flex-end;
+}
+.mb-access-card img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.42) saturate(.72);
+  transition: filter 1.4s ease, transform 1.8s cubic-bezier(.25,.46,.45,.94);
+}
+.mb-access-card:hover img { filter: brightness(.58) saturate(.88); transform: scale(1.06); }
+
+.mb-access-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top,
+    rgba(8,8,5,.98) 0%,
+    rgba(8,8,5,.5) 40%,
+    rgba(8,8,5,.08) 70%,
+    transparent 100%);
+  pointer-events: none;
+  transition: background .55s ease;
+}
+.mb-access-card:hover::after {
+  background: linear-gradient(to top,
+    rgba(8,8,5,1) 0%,
+    rgba(8,8,5,.65) 45%,
+    rgba(8,8,5,.15) 75%,
+    transparent 100%);
+}
+
+.mb-access-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 0; height: 2px; background: rgba(201,165,82,.6); z-index: 5;
+  transition: width .65s cubic-bezier(.25,.46,.45,.94);
+}
+.mb-access-card:hover::before { width: 100%; }
+
+.mb-access-badge {
+  position: absolute; top: 1.4rem; left: 1.4rem; z-index: 5;
+  font-family: 'Jost', sans-serif; font-size: .46rem;
+  font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: #080805; background: rgba(201,165,82,.9);
+  padding: .25rem .75rem;
+}
+
+.mb-access-text {
+  position: relative; z-index: 3; padding: 2.2rem 2rem; width: 100%;
+}
+.mb-access-text .mb-label { font-size: .48rem; color: rgba(201,165,82,.38); margin-bottom: .5rem; }
+.mb-access-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 300; color: #f0e8d5; line-height: 1.1;
+  margin-bottom: .65rem; transition: color .3s ease;
+}
+.mb-access-card:hover .mb-access-name { color: #fff; }
+.mb-access-desc {
+  font-size: .78rem; font-style: italic;
+  color: rgba(232,224,208,.42); line-height: 1.8;
+  max-height: 0; overflow: hidden; opacity: 0; transform: translateY(8px);
+  transition: max-height .55s ease, opacity .5s ease .05s, transform .5s ease .05s;
+}
+.mb-access-card:hover .mb-access-desc { max-height: 5rem; opacity: 1; transform: translateY(0); }
+
+.mb-optional {
+  background: #080805; padding: 8rem 0;
+}
+
+.mb-optional-header {
+  text-align: center; max-width: 520px;
+  margin: 0 auto 4.5rem; padding: 0 2rem;
+}
+.mb-optional-header .mb-rule { margin: 1.2rem auto; }
+
+.mb-opt-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: rgba(201,165,82,.06);
+  max-width: 1100px; margin: 0 auto;
+}
+
+.mb-opt-card {
+  background: #0c0b08; padding: 2.8rem 2.5rem;
+  position: relative; overflow: hidden;
+  transition: background .35s ease;
+}
+.mb-opt-card:hover { background: #101009; }
+.mb-opt-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 0; height: 1px; background: rgba(201,165,82,.3);
+  transition: width .55s cubic-bezier(.25,.46,.45,.94);
+}
+.mb-opt-card:hover::before { width: 55%; }
+
+.mb-opt-icon {
+  font-size: 1.4rem; display: block; margin-bottom: 1.3rem;
+  opacity: .7; transition: opacity .3s ease;
+}
+.mb-opt-card:hover .mb-opt-icon { opacity: 1; }
+.mb-opt-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.3rem; font-weight: 300; color: #e8e0d0;
+  margin-bottom: .55rem; letter-spacing: -.01em;
+  transition: color .3s ease;
+}
+.mb-opt-card:hover .mb-opt-name { color: #fff; }
+.mb-opt-desc {
+  font-size: .8rem; color: rgba(200,192,174,.42);
+  line-height: 1.85; font-style: italic;
+  transition: color .3s ease;
+}
+.mb-opt-card:hover .mb-opt-desc { color: rgba(200,192,174,.62); }
+
+.mb-opt-tag {
+  display: inline-block; margin-top: 1.1rem;
+  font-family: 'Jost', sans-serif; font-size: .5rem;
+  font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(201,165,82,.75);
+  border: 1px solid rgba(201,165,82,.28);
+  padding: .3rem .7rem;
+}
+
+.mb-opt-note {
+  text-align: center; margin-top: 3rem;
+  font-family: 'Jost', sans-serif; font-size: .72rem;
+  color: rgba(200,192,174,.35); font-style: italic;
+}
+
+.mb-lifestyle {
+  background: #0a0906; padding: 8rem 0;
+  position: relative; overflow: hidden;
+}
+.mb-lifestyle::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,165,82,.1) 30%, rgba(201,165,82,.1) 70%, transparent);
+}
+
+.mb-lifestyle-inner {
+  max-width: 1300px; margin: 0 auto; padding: 0 2rem;
+}
+
+.mb-lifestyle-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center; margin-bottom: 4rem;
+}
+.mb-lifestyle-text .mb-title { margin-bottom: 1.4rem; }
+
+.mb-lifestyle-images {
+  position: relative; height: 480px;
+}
+.mb-ls-img-1 {
+  position: absolute; top: 0; left: 0; right: 15%;
+  height: 340px; overflow: hidden;
+}
+.mb-ls-img-2 {
+  position: absolute; bottom: 0; right: 0; left: 30%;
+  height: 240px; overflow: hidden;
+}
+.mb-ls-img-1 img, .mb-ls-img-2 img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.65) saturate(.8);
+  transition: transform 1.4s cubic-bezier(.25,.46,.45,.94), filter .8s ease;
+}
+.mb-ls-img-1:hover img, .mb-ls-img-2:hover img {
+  transform: scale(1.05); filter: brightness(.78) saturate(.9);
+}
+.mb-ls-img-1::after, .mb-ls-img-2::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,8,5,.5) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.mb-ls-img-1::before {
+  content: ''; position: absolute;
+  top: -1px; left: -1px; right: -1px; bottom: -1px;
+  border: 1px solid rgba(201,165,82,.12); z-index: 2;
+  pointer-events: none;
+}
+
+.mb-lifestyle-strip {
+  height: 320px; overflow: hidden; position: relative;
+}
+.mb-lifestyle-strip img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.52) saturate(.75);
+  transition: transform 1.8s cubic-bezier(.25,.46,.45,.94);
+}
+.mb-lifestyle-strip:hover img { transform: scale(1.03); }
+.mb-lifestyle-strip::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, rgba(8,8,5,.8) 0%, rgba(8,8,5,.2) 35%, rgba(8,8,5,.2) 65%, rgba(8,8,5,.8) 100%),
+    linear-gradient(to bottom, rgba(8,8,5,.4) 0%, transparent 30%, rgba(8,8,5,.4) 100%);
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.mb-lifestyle-strip-text {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  pointer-events: none;
+}
+.mb-lifestyle-strip-text blockquote {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 300; font-style: italic; color: rgba(240,232,213,.72);
+  line-height: 1.5; max-width: 680px; padding: 0 2rem;
+}
+
+.mb-final {
+  position: relative; min-height: 600px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; text-align: center;
+}
+.mb-final-bg {
+  position: absolute; inset: 0;
+  background-image: url('images/AV7I5336.jpg');
+  background-size: cover; background-position: center 40%;
+  filter: brightness(.3) saturate(.65);
+  will-change: transform;
+}
+.mb-final-overlay {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%,
+    rgba(8,8,5,.4) 0%, rgba(8,8,5,.82) 100%);
+}
+.mb-final-bloom {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%,
+    rgba(201,140,60,.04) 0%, transparent 70%);
+  animation: mb-bloom 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.mb-final-content {
+  position: relative; z-index: 5;
+  max-width: 620px; padding: 0 2rem;
+}
+.mb-final-content .mb-label { margin-bottom: 1.3rem; }
+.mb-final-content h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-weight: 300; color: #f0e8d5;
+  line-height: 1.04; letter-spacing: -.025em; margin-bottom: 1.2rem;
+}
+.mb-final-sub {
+  font-size: .9rem; color: rgba(232,224,208,.48);
+  line-height: 2; margin-bottom: 3rem; display: block;
+}
+.mb-final-ctas {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+}
+
+.mb-modal-backdrop {
+  position: fixed; inset: 0; z-index: 800;
+  background: rgba(8,8,5,.88);
+  backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .45s ease;
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+}
+.mb-modal-backdrop.open { opacity: 1; pointer-events: all; }
+
+.mb-modal {
+  background: #0e0c09;
+  border: 1px solid rgba(201,165,82,.15);
+  max-width: 620px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  position: relative;
+  transform: translateY(30px) scale(.97);
+  transition: transform .5s cubic-bezier(.25,.46,.45,.94);
+  box-shadow: 0 40px 100px rgba(0,0,0,.7), 0 0 0 1px rgba(201,165,82,.06);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,165,82,.2) transparent;
+}
+.mb-modal::-webkit-scrollbar { width: 3px; }
+.mb-modal::-webkit-scrollbar-track { background: transparent; }
+.mb-modal::-webkit-scrollbar-thumb { background: rgba(201,165,82,.2); border-radius: 2px; }
+.mb-modal-backdrop.open .mb-modal { transform: translateY(0) scale(1); }
+
+.mb-modal-top {
+  padding: 2.8rem 3rem 0;
+  position: relative;
+}
+.mb-modal-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Jost', sans-serif; font-size: .55rem;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(200,192,174,.4);
+  padding: .4rem .9rem; border: 1px solid rgba(201,165,82,.15);
+  transition: color .3s ease, border-color .3s ease;
+}
+.mb-modal-close:hover { color: rgba(200,192,174,.8); border-color: rgba(201,165,82,.3); }
+
+.mb-modal-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem; font-weight: 300; color: #e8e0d0;
+  line-height: 1.1; margin-bottom: .5rem;
+}
+.mb-modal-sub {
+  font-size: .78rem; color: rgba(200,192,174,.45);
+  line-height: 1.85; margin-bottom: 0;
+}
+
+.mb-modal-divider {
+  height: 1px; margin: 2rem 3rem;
+  background: linear-gradient(to right, rgba(201,165,82,.2), transparent);
+}
+
+.mb-modal-form { padding: 0 3rem 3rem; }
+
+.mb-modal-field {
+  margin-bottom: 2rem; position: relative;
+}
+.mb-modal-label {
+  font-family: 'Jost', sans-serif; font-size: .52rem;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: rgba(201,165,82,.48); display: block; margin-bottom: .65rem;
+}
+.mb-modal-input, .mb-modal-textarea {
+  width: 100%; background: transparent;
+  border: none; border-bottom: 1px solid rgba(200,192,174,.14);
+  color: #e8e0d0; font-family: 'Jost', sans-serif;
+  font-size: .88rem; font-weight: 300;
+  padding: .65rem 0; outline: none; caret-color: #c9a552;
+  transition: border-color .35s ease;
+}
+.mb-modal-input::placeholder, .mb-modal-textarea::placeholder {
+  color: rgba(200,192,174,.22);
+}
+.mb-modal-input:focus, .mb-modal-textarea:focus { border-bottom-color: #c9a552; }
+
+.mb-modal-field::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; width: 0; height: 1px;
+  background: #c9a552;
+  transition: width .4s cubic-bezier(.25,.46,.45,.94);
+}
+.mb-modal-field:focus-within::after { width: 100%; }
+
+.mb-modal-textarea { min-height: 80px; resize: vertical; }
+
+.mb-interest-pills { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+.mb-interest-input { display: none; }
+.mb-interest-label {
+  font-family: 'Jost', sans-serif; font-size: .58rem;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(200,192,174,.42); border: 1px solid rgba(201,165,82,.14);
+  padding: .4rem 1.1rem; cursor: pointer;
+  transition: border-color .25s ease, color .25s ease, background .25s ease;
+}
+.mb-interest-input:checked + .mb-interest-label {
+  border-color: #c9a552; color: #c9a552; background: rgba(201,165,82,.05);
+}
+.mb-interest-label:hover { border-color: rgba(201,165,82,.35); color: rgba(201,165,82,.75); }
+
+.mb-modal-submit { width: 100%; padding: 1.1rem; margin-top: .5rem; }
+
+.mb-modal-confirm {
+  display: none; text-align: center; padding: 3.5rem 3rem;
+  animation: mb-up .6s ease;
+}
+.mb-modal-confirm.show { display: block; }
+.mb-modal-confirm-check {
+  width: 60px; height: 60px; border-radius: 50%;
+  border: 1px solid rgba(201,165,82,.3); background: rgba(201,165,82,.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin: 0 auto 2rem;
+  animation: mb-pop .6s cubic-bezier(.34,1.56,.64,1) .1s both;
+}
+@keyframes mb-pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.mb-modal-confirm h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.8rem; font-weight: 300; color: #e8e0d0; margin-bottom: .8rem;
+}
+.mb-modal-confirm p {
+  font-size: .82rem; color: rgba(200,192,174,.5);
+  line-height: 2; max-width: 380px; margin: 0 auto 1.4rem;
+}
+.mb-modal-confirm-note {
+  font-size: .68rem; color: rgba(201,165,82,.35);
+  font-style: italic; letter-spacing: .06em;
+}
+
+@media(max-width:1100px){
+  .mb-access-grid { grid-template-columns: repeat(2, 1fr); }
+  .mb-opt-grid { grid-template-columns: 1fr 1fr; }
+  .mb-lifestyle-top { grid-template-columns: 1fr; gap: 3rem; }
+  .mb-lifestyle-images { height: 340px; }
+  .mb-ls-img-1 { right: 0%; height: 240px; }
+  .mb-ls-img-2 { display: none; }
+  .mb-purpose-inner { grid-template-columns: 1fr; gap: 3.5rem; }
+  .mb-purpose-img { height: 340px; }
+}
+@media(max-width:700px){
+  .mb-hero-content h1 { font-size: clamp(3rem, 10vw, 4.5rem); }
+  .mb-access-grid { grid-template-columns: 1fr; }
+  .mb-access-card { min-height: 380px; }
+  .mb-opt-grid { grid-template-columns: 1fr; }
+  .mb-hero-ctas, .mb-final-ctas { flex-direction: column; align-items: center; }
+  .mb-modal { max-height: 95vh; }
+  .mb-modal-top, .mb-modal-form { padding-left: 1.8rem; padding-right: 1.8rem; }
+  .mb-modal-divider { margin-left: 1.8rem; margin-right: 1.8rem; }
+  .mb-lifestyle-strip { height: 240px; }
+}
+
+@media(min-width:1600px){
+  .hp-hero-content,.hp-section-header,
+  .hp-what-inner,.pk-intro-inner,
+  .er-hero-top,.er-featured-content,
+  .er-timeline-inner{max-width:1400px;margin-left:auto;margin-right:auto}
+}
+
+@media(max-width:1100px){
+  h1,h2{letter-spacing:-.02em}
+  .hp-ch-content{grid-template-columns:1fr!important;gap:2.5rem;padding:5rem 5vw}
+  .hp-ch-content.right{direction:ltr!important}
+  .hp-ch-img-wrap{height:clamp(260px,40vw,420px);transform:none!important}
+  .hp-ch-num{font-size:clamp(5rem,10vw,9rem)}
+  .hp-cave-content{max-width:100%;padding:4rem 5vw}
+  .wg-pkg-grid{grid-template-columns:1fr 1fr!important}
+  .wg-hero-h1{font-size:clamp(3rem,6vw,6rem)}
+}
+
+@media(max-width:900px){
+  section,.er-season,.er-atmosphere,.er-timeline,
+  .er-testimonials,.er-private,.er-featured,
+  .pk-intro,.pk-inclusions,.pk-rhythm,
+  .hp-packages,.hp-rooms,.hp-what{padding:5rem 0}
+  .hp-hero{min-height:100svh}
+  .er-hero{min-height:100svh}
+  .hp-hero-content{padding:0 5vw;margin-bottom:220px}
+  .hp-hero-content h1{font-size:clamp(2.4rem,8vw,4rem)}
+  .hp-hero-content p{font-size:clamp(.85rem,2.5vw,1rem)}
+  .booking-bar{width:96vw;flex-wrap:wrap;height:auto;bottom:0}
+  .bb-field{flex:1 1 45%;height:52px;border-right:none;border-bottom:1px solid rgba(201,165,82,.1)}
+  .bb-book{flex:1 1 100%;height:48px}
+  .hp-packages-grid{grid-template-columns:1fr}
+  .hp-rooms-grid{grid-template-columns:1fr 1fr}
+  .hp-pkg-card{min-height:320px}
+  .er-event{grid-template-columns:1fr!important;direction:ltr!important}
+  .er-event-img{height:280px}
+  .er-event-img-fade{display:none}
+  .er-event-body{padding:2rem 1.5rem}
+  .er-featured-content{grid-template-columns:1fr!important;padding:5rem 5vw;gap:3rem}
+  .er-atm-grid{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important}
+  .er-atm-item{height:220px!important}
+  .er-atm-item:nth-child(1){grid-row:auto!important;grid-column:1/-1!important;height:280px!important}
+  .er-atm-item:nth-child(5){grid-column:auto!important}
+  .pk-panel{grid-template-columns:1fr!important;direction:ltr!important}
+  .pk-panel.rev{direction:ltr!important}
+  .pk-panel-img{height:280px}
+  .pk-panel-img-fade{display:none!important}
+  .pk-panel-body{padding:2.5rem 1.8rem}
+  .pk-rhythm-grid{grid-template-columns:1fr 1fr!important}
+  .pk-booking-inner{grid-template-columns:1fr!important}
+  .pk-inc-split{grid-template-columns:1fr!important;gap:1.5rem}
+  .pk-gallery-grid{grid-template-columns:1fr 1fr!important}
+  .pk-testi-grid{grid-template-columns:1fr!important}
+  .rc-wrap,.rc-wrap.rc-reversed{flex-direction:column!important;width:96%!important}
+  .rc-img{width:100%!important;height:260px!important}
+  .rc-panel{margin:0!important;padding:2rem 1.5rem!important}
+  .rc-ctas{flex-direction:column;gap:.5rem}
+  .rc-details-btn,.rc-book{width:100%;justify-content:center;text-align:center}
+  [style*="repeat(6,1fr)"]{grid-template-columns:repeat(3,1fr)!important}
+  .wg-pkg-grid{grid-template-columns:1fr!important}
+  .wg-hero-h1{font-size:clamp(2.8rem,7vw,5rem)}
+  .wg-why-grid{grid-template-columns:1fr 1fr!important}
+  .mb-hero-h1{font-size:clamp(2.8rem,7vw,5rem)}
+  .mb-tiers-grid{grid-template-columns:1fr!important}
+  .cv-featured{grid-template-columns:1fr!important}
+  .cv-gallery-grid{grid-template-columns:1fr 1fr!important}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+
+@media(max-width:600px){
+  body{overflow-x:hidden}
+  section,.er-season,.er-atmosphere,.er-timeline,
+  .er-testimonials,.er-private,.er-featured,
+  .pk-intro,.pk-inclusions,.pk-rhythm,
+  .hp-packages,.hp-rooms,.hp-what{padding:4rem 0}
+  .hp-hero-content h1{font-size:clamp(2rem,9vw,3.2rem);line-height:1.1}
+  .er-hero-h1{font-size:clamp(2.8rem,11vw,4.5rem)!important}
+  .hp-cave-h2,.er-final-h2,.er-private-h2,
+  .pk-intro-h2,.wg-hero-h1,.mb-hero-h1{font-size:clamp(2.2rem,8vw,3.5rem)!important}
+  .er-featured-h2,.er-season-h2{font-size:clamp(2rem,7vw,3rem)!important}
+  .hp-ch-title{font-size:clamp(2.2rem,8vw,3.2rem)!important}
+  .hp-hero-content{margin-bottom:300px;padding:0 5vw}
+  .hp-hero-ctas{flex-direction:column;align-items:center;width:100%}
+  .hp-btn-primary,.hp-btn-secondary{width:100%;max-width:280px;justify-content:center;text-align:center}
+  .booking-bar{width:100%;flex-direction:column;border-radius:0;bottom:0}
+  .bb-field{flex:1 1 100%;height:52px;border-right:none;border-bottom:1px solid rgba(201,165,82,.1);padding:0 1.2rem}
+  .bb-book{width:100%;height:52px;border-radius:0;font-size:.62rem}
+  .hp-ch{min-height:auto!important}
+  .hp-ch-content{padding:4rem 5vw!important;gap:2rem!important}
+  .hp-ch-img-wrap{height:240px!important}
+  .hp-ch-glow{display:none}
+  .hp-exp-header-clean{padding:5rem 5vw 3rem}
+  .hp-exp-header-clean h2{font-size:clamp(2rem,7vw,3rem)}
+  .pk-nav-panel-inner{grid-template-columns:1fr!important;padding-top:0}
+  .pk-guest-toggle{position:static;transform:none;margin:.8rem 1rem;width:auto}
+  .pk-hero-right{flex-wrap:wrap!important;border-top:1px solid rgba(201,165,82,.08);padding:1rem}
+  [style*="repeat(6,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
+  [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
+  .hp-rooms-grid{grid-template-columns:1fr!important}
+  .pk-form{padding:1.8rem 1.2rem}
+  .pk-form-row{grid-template-columns:1fr!important}
+  .mb-form{padding:1.8rem 1.2rem}
+  .er-final-ctas,.er-hero-ctas,.er-private-ctas,
+  .pk-final-ctas,.wg-final-ctas,.hp-final-ctas,
+  .er-featured-left>div,.pk-hero-ctas{flex-direction:column!important;align-items:center!important}
+  .er-btn-gold,.er-btn-outline,.pk-btn-gold,
+  .pk-btn-outline,.wg-btn-gold,.wg-btn-outline{width:100%;max-width:280px;justify-content:center}
+  .er-cal-topbar{flex-wrap:wrap;padding:.7rem .9rem .6rem}
+  .er-cal-topbar-right{width:100%;gap:.4rem;justify-content:flex-start}
+  .er-view-switcher{order:-1}
+  .er-cal-legend{display:none}
+  .er-cal-day-name{font-size:.28rem;letter-spacing:.06em}
+  .er-cal-date-num{font-size:.58rem}
+  .er-month-col{min-height:50px}
+  .er-month-event-name{font-size:.26rem}
+  .er-sv-item{grid-template-columns:68px 1px 1fr!important;gap:0 1rem!important;padding:1.2rem 0}
+  .er-sv-day{font-size:1.2rem}
+  .er-sv-desc{display:none}
+  .menu-modal{border-radius:2px 2px 0 0;border-bottom:none}
+  .menu-modal-body{padding:1.2rem 1.2rem 2rem}
+  .menu-modal-header{padding:1.2rem 1.2rem .9rem}
+  .mb-modal{max-width:100%;margin:0;border-radius:2px 2px 0 0;border-bottom:none}
+  .footer-grid{grid-template-columns:1fr!important;gap:2rem}
+  .footer-bottom{flex-direction:column;gap:.8rem;align-items:flex-start}
+  .footer-legal{flex-wrap:wrap;gap:1rem}
+  .er-season-header,.er-atm-header{grid-template-columns:1fr!important}
+  .er-tl-item{grid-template-columns:1fr!important;gap:.6rem}
+  .er-testi-grid{grid-template-columns:1fr!important}
+  .wg-why-grid{grid-template-columns:1fr!important}
+  .wg-pkg-grid{grid-template-columns:1fr!important}
+  .wg-private-types{flex-direction:column!important}
+  .wg-testi-grid{grid-template-columns:1fr!important}
+}
+
+@media(max-width:480px){
+  .hp-hero-content h1{font-size:clamp(1.9rem,9vw,2.8rem)}
+  .hp-hero-content{margin-bottom:340px}
+  .er-hero-h1{font-size:clamp(2.4rem,12vw,4rem)!important}
+  .hp-ch-title{font-size:clamp(1.9rem,8vw,2.8rem)!important}
+  .hp-ch-num{font-size:clamp(4rem,16vw,7rem)!important}
+  .hp-ch-content{padding:3.5rem 4vw!important}
+  .er-atm-grid{grid-template-columns:1fr!important}
+  .er-atm-item{height:200px!important;grid-column:auto!important;grid-row:auto!important}
+  .pk-nav-panel-inner{grid-template-columns:1fr!important}
+  .pk-rhythm-grid{grid-template-columns:1fr!important}
+  .pk-gallery-grid{grid-template-columns:1fr!important}
+  .pk-gal-item{height:220px!important;grid-column:auto!important;grid-row:auto!important}
+  .er-month-tooltip{display:none}
+  .booking-bar .bb-label{display:none}
+}
+
+@media(max-width:380px){
+  .hp-hero-content h1{font-size:clamp(1.7rem,9vw,2.4rem)}
+  .hp-hero-content{margin-bottom:380px}
+  .er-hero-h1{font-size:clamp(2rem,11vw,3.2rem)!important}
+  .navbar{padding:0 4vw}
+  .grotta-wordmark{font-size:1.1rem!important}
+  .hp-ch-content{padding:3rem 4vw!important}
+  .er-cal-filter{font-size:.34rem;padding:.18rem .4rem}
+}
+
+@media(max-width:900px) and (orientation:landscape){
+  .hp-hero{min-height:100vw}
+  .er-hero{min-height:100vw}
+  .hp-hero-content{margin-bottom:160px}
+  .hp-hero-content h1{font-size:clamp(2rem,6vw,3rem)}
+}
+
+@media(hover:none){
+  .nav-links a,.footer-col a,.er-cal-filter,
+  .pk-guest-btn,.er-view-btn,.pk-nav-item{
+    min-height:44px;display:flex;align-items:center
+  }
+  .hp-btn-primary,.hp-btn-secondary,.er-btn-gold,
+  .er-btn-outline,.pk-btn-gold,.pk-btn-outline,
+  .wg-btn-gold{min-height:52px}
+}
+
+.mb-concept-icon.ms,.mb-opt-icon.ms{font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;font-variation-settings:"FILL" 0,"wght" 200,"GRAD" 0,"opsz" 24;font-size:1.1rem;display:flex;align-items:center;justify-content:center;line-height:1;}
+</style>
+</head>
+<body>
+<div id="nav-holder"></div>
+
+<div class="mb-hero" id="mb-hero">
+  <div class="mb-hero-bg" id="mb-hero-bg"></div>
+  <div class="mb-hero-overlay"></div>
+  <div class="mb-hero-bloom"></div>
+
+  <div class="mb-hero-content">
+    <span class="mb-label">For Those Who Return</span>
+    <h1>The Grotta Resort<br>Membership</h1>
+    <span class="mb-hero-sub">"A more continuous way to experience Grotta."</span>
+    <p class="mb-hero-desc">Designed for those who return, the membership offers ongoing access to selected spaces and experiences across the property.</p>
+    <div class="mb-hero-ctas">
+      <button class="mb-btn-gold" onclick="openModal()"><span>Apply for Membership</span></button>
+      <button class="mb-btn-outline" onclick="document.getElementById('mb-purpose').scrollIntoView({behavior:'smooth'})">Learn More</button>
+    </div>
+  </div>
+
+  <div class="mb-hero-scroll">
+    <span>Discover</span>
+    <div class="mb-scroll-line"></div>
+  </div>
+</div>
+
+<div class="mb-purpose" id="mb-purpose">
+  <div class="mb-purpose-inner">
+
+    <div class="mb-purpose-text reveal from-left">
+      <span class="mb-label">The Idea</span>
+      <h2 class="mb-title">A Space<br>to Return To</h2>
+      <div class="mb-rule"></div>
+      <p class="mb-body">The Grotta Membership Resort is built around two ideas — continuity and community. It offers a way to experience the property beyond a single visit, with access to spaces designed for everyday use and meaningful connection.</p>
+      <p class="mb-body" style="margin-top:.9rem">Not a transaction. A rhythm.</p>
+      <div class="mb-concepts" style="margin-top:2.5rem">
+        <div class="mb-concept">
+          <div class="mb-concept-icon ms">autorenew</div>
+          <div class="mb-concept-body">
+            <div class="mb-concept-title">Recurring Access</div>
+            <div class="mb-concept-desc">The property becomes familiar — a place you return to, not just visit.</div>
+          </div>
+        </div>
+        <div class="mb-concept">
+          <div class="mb-concept-icon ms">spa</div>
+          <div class="mb-concept-body">
+            <div class="mb-concept-title">Community Presence</div>
+            <div class="mb-concept-desc">A small, considered group of members who share the space and its atmosphere.</div>
+          </div>
+        </div>
+        <div class="mb-concept">
+          <div class="mb-concept-icon ms">landscape</div>
+          <div class="mb-concept-body">
+            <div class="mb-concept-title">Familiar Environment</div>
+            <div class="mb-concept-desc">The gardens, the café, the stillness — they become part of your regular life.</div>
+          </div>
+        </div>
+        <div class="mb-concept">
+          <div class="mb-concept-icon ms">compare_arrows</div>
+          <div class="mb-concept-body">
+            <div class="mb-concept-title">Different From a Stay</div>
+            <div class="mb-concept-desc">Packages are booked for a specific visit, with a defined arrival and departure. Membership has no dates — it's ongoing access to the property between stays, all year round.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-purpose-img reveal from-right">
+      <img src="images/AV7I5656.jpg" alt="Grotta highlands" loading="lazy">
+    </div>
+
+  </div>
+</div>
+
+<div class="mb-included">
+  <div class="mb-included-header reveal">
+    <span class="mb-label">Membership Access</span>
+    <h2 class="mb-title">What You<br>Return To</h2>
+    <div class="mb-rule" style="margin:1.2rem auto"></div>
+    <p class="mb-body" style="max-width:420px;margin:0 auto">Each space is chosen for how it feels across seasons, across moods, across visits. These are included with every membership — no booking, no extra cost.</p>
+  </div>
+  <div class="mb-access-grid">
+    <div class="mb-access-card reveal d2">
+      <img src="images/DSC02586.JPG" alt="Kids Area" loading="lazy">
+      <span class="mb-access-badge">Included</span>
+      <div class="mb-access-text">
+        <span class="mb-label">Kids Area</span>
+        <div class="mb-access-name">Family Gardens</div>
+        <p class="mb-access-desc">"Space designed for children to roam freely while the wider property stays calm and unhurried."</p>
+      </div>
+    </div>
+
+    <div class="mb-access-card reveal d3">
+      <img src="images/AV7I4470.jpg" alt="Garden Trails" loading="lazy">
+      <span class="mb-access-badge">Included</span>
+      <div class="mb-access-text">
+        <span class="mb-label">Nature & Stillness</span>
+        <div class="mb-access-name">Garden Trails</div>
+        <p class="mb-access-desc">"Curated paths through highland greenery. No agenda. Just the kind of quiet that arrives without asking."</p>
+      </div>
+    </div>
+
+    <div class="mb-access-card reveal d4">
+      <img src="images/AV7I5717.jpg" alt="Café" loading="lazy">
+      <span class="mb-access-badge">Included</span>
+      <div class="mb-access-text">
+        <span class="mb-label">Social & Ritual</span>
+        <div class="mb-access-name">Café Access</div>
+        <p class="mb-access-desc">"A familiar place to begin the day or pause in the afternoon. The same corner. The same light. Yours."</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="mb-optional">
+  <div class="mb-optional-header reveal">
+    <span class="mb-label">At Your Discretion</span>
+    <h2 class="mb-title">Optional<br>Enhancements</h2>
+    <div class="mb-rule" style="margin:1.2rem auto"></div>
+    <p class="mb-body" style="max-width:400px;margin:0 auto">Available as part of an extended experience, whenever the moment calls for it — booked separately and billed in addition to membership.</p>
+  </div>
+
+  <div class="mb-opt-grid reveal">
+    <div class="mb-opt-card">
+      <span class="mb-opt-icon ms">water</span>
+      <div class="mb-opt-name">Pool</div>
+      <p class="mb-opt-desc">"Water, light, and the open highland air. An afternoon that asks nothing of you in return."</p>
+      <span class="mb-opt-tag">Booking required · Additional charge</span>
+    </div>
+    <div class="mb-opt-card">
+      <span class="mb-opt-icon ms">volcano</span>
+      <div class="mb-opt-name">Sauna</div>
+      <p class="mb-opt-desc">"Infra-red sauna sessions available by booking, billed separately."</p>
+      <span class="mb-opt-tag">Booking required · Additional charge</span>
+    </div>
+    <div class="mb-opt-card">
+      <span class="mb-opt-icon ms">movie</span>
+      <div class="mb-opt-name">Movie Room</div>
+      <p class="mb-opt-desc">"Curated screenings under the highland sky. Blankets, warmth, and a carefully chosen title."</p>
+      <span class="mb-opt-tag">Booking required · Additional charge</span>
+    </div>
+  </div>
+
+  <p class="mb-opt-note reveal">Enhancements may be accessed individually and are not part of the core membership.</p>
+</div>
+
+<div class="mb-lifestyle">
+  <div class="mb-lifestyle-inner">
+
+    <div class="mb-lifestyle-top">
+      <div class="mb-lifestyle-text reveal from-left">
+        <span class="mb-label">The Rhythm</span>
+        <h2 class="mb-title">A Different Way<br>to Experience Grotta Resort</h2>
+        <div class="mb-rule"></div>
+        <p class="mb-body">From morning routines to evening gatherings, the membership integrates Grotta Resort into daily life — not just occasional visits. The property becomes a reference point. A place you know the light of in the early hours.</p>
+        <p class="mb-body" style="margin-top:1rem">It is, above all, a place to come back to.</p>
+      </div>
+      <div class="mb-lifestyle-images reveal from-right">
+        <div class="mb-ls-img-1">
+          <img src="images/AV7I5710.jpg" alt="Café morning" loading="lazy">
+        </div>
+        <div class="mb-ls-img-2">
+          <img src="images/DSC02819-1.JPG" alt="Evening fire" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-lifestyle-strip reveal">
+      <img src="images/DSC03706.JPG" alt="Volcanic landscape" loading="lazy">
+      <div class="mb-lifestyle-strip-text">
+        <blockquote>"The value of a place is in how it makes you feel when you return."</blockquote>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="mb-final" id="mb-final-cta">
+  <div class="mb-final-bg" id="mb-final-bg"></div>
+  <div class="mb-final-overlay"></div>
+  <div class="mb-final-bloom"></div>
+  <div class="mb-final-content reveal">
+    <span class="mb-label">The Next Step</span>
+    <h2>Become Part of<br>the Experience</h2>
+    <div class="mb-ornament" style="margin:1.8rem auto 1rem"><span class="mb-ornament-dot">✦</span></div>
+    <span class="mb-final-sub">Memberships are reviewed to ensure a balanced and considered community.</span>
+    <div class="mb-final-ctas">
+      <button class="mb-btn-gold" onclick="openModal()"><span>Apply for Membership</span></button>
+      <button class="mb-btn-outline" onclick="document.getElementById('mb-purpose').scrollIntoView({behavior:'smooth'})">Schedule a Visit</button>
+    </div>
+  </div>
+</div>
+
+<div class="mb-modal-backdrop" id="mb-modal-backdrop" onclick="handleBackdropClick(event)">
+  <div class="mb-modal" id="mb-modal">
+
+    <div id="mb-form-content">
+      <div class="mb-modal-top">
+        <button class="mb-modal-close" onclick="closeModal()">Close ✕</button>
+        <span class="mb-label">Membership Application</span>
+        <h2 class="mb-modal-title">Tell Us<br>About Yourself</h2>
+        <p class="mb-modal-sub">Our team reviews each application personally and will be in touch shortly.</p>
+      </div>
+
+      <div class="mb-modal-divider"></div>
+
+      <div class="mb-modal-form">
+        <div class="mb-modal-field">
+          <label class="mb-modal-label">Full Name</label>
+          <input class="mb-modal-input" type="text" id="mb-name" placeholder="Your name">
+        </div>
+        <div class="mb-modal-field">
+          <label class="mb-modal-label">Email</label>
+          <input class="mb-modal-input" type="email" id="mb-email" placeholder="your@email.com">
+        </div>
+        <div class="mb-modal-field">
+          <label class="mb-modal-label">Phone</label>
+          <input class="mb-modal-input" type="tel" id="mb-phone" placeholder="+250 ...">
+        </div>
+        <div class="mb-modal-field" style="margin-bottom:2rem">
+          <label class="mb-modal-label">Membership Interest</label>
+          <div class="mb-interest-pills">
+            <div>
+              <input type="radio" name="mb-interest" id="i-individual" class="mb-interest-input" value="Individual" checked>
+              <label class="mb-interest-label" for="i-individual">Individual</label>
+            </div>
+            <div>
+              <input type="radio" name="mb-interest" id="i-family" class="mb-interest-input" value="Family">
+              <label class="mb-interest-label" for="i-family">Family</label>
+            </div>
+            <div>
+              <input type="radio" name="mb-interest" id="i-corporate" class="mb-interest-input" value="Corporate">
+              <label class="mb-interest-label" for="i-corporate">Corporate</label>
+            </div>
+          </div>
+        </div>
+        <div class="mb-modal-field">
+          <label class="mb-modal-label">A Note (Optional)</label>
+          <textarea class="mb-modal-textarea" id="mb-note" placeholder="Tell us a little about how you imagine using Grotta Resort..."></textarea>
+        </div>
+        <button class="mb-btn-gold mb-modal-submit" onclick="submitMembership()">
+          <span>Submit Application</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mb-modal-confirm" id="mb-confirm">
+      <div class="mb-modal-confirm-check">✦</div>
+      <h3>Your request has been received.</h3>
+      <p>Our team will reach out to you shortly to begin a conversation about your membership.</p>
+      <p class="mb-modal-confirm-note">Memberships are reviewed to ensure a balanced community.</p>
+    </div>
+
+  </div>
+</div>
+
+<div id="footer-holder"></div>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+function openModal() {
+  document.getElementById('mb-modal-backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('mb-modal-backdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleBackdropClick(e) {
+  if (e.target === document.getElementById('mb-modal-backdrop')) closeModal();
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+function submitMembership() {
+  const name  = document.getElementById('mb-name').value.trim();
+  const email = document.getElementById('mb-email').value.trim();
+  if (!name || !email) {
+    document.getElementById('mb-email').style.borderBottomColor = 'rgba(201,80,60,.5)';
+    setTimeout(() => document.getElementById('mb-email').style.borderBottomColor = '', 1400);
+    return;
+  }
+  const phone    = document.getElementById('mb-phone').value.trim();
+  const note     = document.getElementById('mb-note').value.trim();
+  const interestEl = document.querySelector('input[name="mb-interest"]:checked');
+  const interest = interestEl ? interestEl.value : 'Not specified';
+
+  const subject = encodeURIComponent('Membership Application - ' + name);
+  const body = encodeURIComponent(
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n' +
+    'Phone: ' + (phone || 'Not provided') + '\n' +
+    'Membership Interest: ' + interest + '\n\n' +
+    'Note:\n' + (note || 'None')
+  );
+
+  window.location.href = 'mailto:reservation@grottaresort.rw?subject=' + subject + '&body=' + body;
+
+  document.getElementById('mb-form-content').style.display = 'none';
+  document.getElementById('mb-confirm').classList.add('show');
+}
+
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+const heroBg  = document.getElementById('mb-hero-bg');
+const finalBg = document.getElementById('mb-final-bg');
+const finalEl = document.getElementById('mb-final-cta');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (heroBg) heroBg.style.transform = `translateY(${y * 0.28}px)`;
+  if (finalBg && finalEl) {
+    const r = finalEl.getBoundingClientRect();
+    finalBg.style.transform = `translateY(${(window.innerHeight/2 - r.top - r.height/2) * .15}px)`;
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
